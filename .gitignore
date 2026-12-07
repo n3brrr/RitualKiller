@@ -37,3 +37,10 @@ coverage/
 
 # Bundle analysis output (pnpm analyze)
 reports/
+
+# Supabase CLI local state (holds the linked project)
+supabase/.temp/
+supabase/.branches/
+
+# Personal Claude Code settings
+.claude/settings.local.json
