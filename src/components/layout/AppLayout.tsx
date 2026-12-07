@@ -229,7 +229,7 @@ export const AppLayout: React.FC = () => {
             if (items.length === 0) return null
             return (
               <div key={group.id}>
-                <p className="mb-1 px-4 text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
+                <p className="mb-1 px-4 text-xs font-semibold text-zinc-400">
                   {t(group.labelKey)}
                 </p>
                 <div className="space-y-1">
@@ -265,14 +265,14 @@ export const AppLayout: React.FC = () => {
                   </span>
                 )}
               </div>
-              <div className="text-xs uppercase tracking-wider text-ritual-accent">
+              <div className="text-xs text-ritual-accent">
                 {translateRank(user.rank, t)}
               </div>
             </div>
           </NavLink>
 
           <div className="mb-3">
-            <div className="mb-1 flex justify-between text-xs uppercase tracking-wider text-zinc-400">
+            <div className="mb-1 flex justify-between text-xs text-zinc-400">
               <span>{t('shell.progress')}</span>
               <span>
                 {isTopRank
@@ -293,7 +293,7 @@ export const AppLayout: React.FC = () => {
             />
             {rituals.length > 0 && (
               <div className="mt-3">
-                <div className="mb-1 flex justify-between text-xs uppercase tracking-wider text-zinc-400">
+                <div className="mb-1 flex justify-between text-xs text-zinc-400">
                   <span>{t('dashboard.todayProgress')}</span>
                   <span>
                     {t('dashboard.todayCount', {
@@ -314,7 +314,7 @@ export const AppLayout: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="flex min-h-11 w-full items-center gap-2 border-t border-zinc-800/50 pt-2 text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:text-red-500"
+            className="flex min-h-11 w-full items-center gap-2 border-t border-zinc-800/50 pt-2 text-xs text-zinc-400 transition-colors hover:text-red-500"
           >
             <LogOut size={14} />
             <span>{t('auth.logout')}</span>
@@ -339,11 +339,11 @@ export const AppLayout: React.FC = () => {
         >
           <span className="flex items-center gap-2">
             <Skull className="text-ritual-accent" size={22} />
-            <span className="font-display text-sm font-semibold uppercase tracking-widest">
+            <span className="font-display text-sm font-semibold">
               RitualKiller
             </span>
           </span>
-          <span className="flex items-center gap-2 font-mono text-[11px]">
+          <span className="flex items-center gap-2 tabular-nums text-xs">
             <span
               aria-label={t('shell.essenceLabel', { count: user.essence })}
               className="inline-flex items-center gap-1 text-ritual-accent"
@@ -389,9 +389,7 @@ export const AppLayout: React.FC = () => {
             className="safe-pt absolute inset-y-0 left-0 w-[min(20rem,85vw)] animate-slide-in-left overflow-y-auto border-r border-zinc-800 bg-ritual-dark p-4 outline-none"
           >
             <div className="mb-6 flex items-center justify-between">
-              <span className="font-display font-semibold uppercase tracking-widest">
-                {t('shell.menu')}
-              </span>
+              <span className="font-semibold">{t('shell.menu')}</span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
@@ -408,7 +406,7 @@ export const AppLayout: React.FC = () => {
                 if (items.length === 0) return null
                 return (
                   <div key={group.id}>
-                    <p className="mb-1 px-4 text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
+                    <p className="mb-1 px-4 text-xs font-semibold text-zinc-400">
                       {t(group.labelKey)}
                     </p>
                     <div className="space-y-1">
@@ -465,9 +463,7 @@ export const AppLayout: React.FC = () => {
             }
           >
             {item.icon}
-            <span className="text-[11px] uppercase tracking-wide">
-              {t(item.labelKey)}
-            </span>
+            <span className="text-xs">{t(item.labelKey)}</span>
           </NavLink>
         ))}
         <button
@@ -481,9 +477,7 @@ export const AppLayout: React.FC = () => {
           }`}
         >
           <Menu size={20} />
-          <span className="text-[11px] uppercase tracking-wide">
-            {t('nav.more')}
-          </span>
+          <span className="text-xs">{t('nav.more')}</span>
         </button>
       </nav>
 

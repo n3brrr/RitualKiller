@@ -29,10 +29,7 @@ export function TextField({
   const errorId = error ? `${id}-error` : undefined
   return (
     <div className="space-y-1">
-      <label
-        htmlFor={id}
-        className="block text-xs font-semibold uppercase tracking-wider text-zinc-400"
-      >
+      <label htmlFor={id} className="block text-xs font-semibold text-zinc-400">
         {label}
       </label>
       <input
@@ -72,10 +69,7 @@ export function PasswordField({
   const errorId = error ? `${id}-error` : undefined
   return (
     <div className="space-y-1">
-      <label
-        htmlFor={id}
-        className="block text-xs font-semibold uppercase tracking-wider text-zinc-400"
-      >
+      <label htmlFor={id} className="block text-xs font-semibold text-zinc-400">
         {label}
       </label>
       <div className="relative">

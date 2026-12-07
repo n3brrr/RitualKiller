@@ -162,7 +162,7 @@ export default function AdminPage() {
       </div>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-300">
           <AlertTriangle
             size={16}
             className="text-yellow-500"
@@ -184,7 +184,7 @@ export default function AdminPage() {
                 <p className="text-zinc-300">
                   <strong>{report.reporterName}</strong>: {report.reason}
                 </p>
-                <p className="text-xs uppercase tracking-wider text-zinc-400">
+                <p className="text-xs text-zinc-400">
                   {report.postId
                     ? t('admin.reportPost')
                     : t('admin.reportUser')}{' '}
@@ -261,7 +261,7 @@ export default function AdminPage() {
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
             <Users size={16} aria-hidden="true" /> {t('admin.users')} (
             {usersTotal})
           </h2>
@@ -288,7 +288,7 @@ export default function AdminPage() {
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">{t('admin.users')}</caption>
             <thead>
-              <tr className="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400">
+              <tr className="border-b border-zinc-800 text-xs text-zinc-400">
                 <th scope="col" className="py-2 pr-3">
                   {t('admin.tableUser')}
                 </th>
@@ -327,7 +327,7 @@ export default function AdminPage() {
                         </span>
                       )}
                     </td>
-                    <td className="py-2 pr-3 font-mono text-ritual-accent">
+                    <td className="py-2 pr-3 tabular-nums text-ritual-accent">
                       {item.essence}
                     </td>
                     <td className="py-2 pr-3 text-zinc-400">
@@ -416,7 +416,7 @@ export default function AdminPage() {
       </section>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-3 text-sm font-semibold text-zinc-300">
           {t('admin.moderationLog')} ({moderationLog.length})
         </h2>
         {moderationLog.length === 0 ? (
@@ -436,16 +436,14 @@ export default function AdminPage() {
                     <>
                       {' · '}
                       {t('admin.moderationTarget')}{' '}
-                      <span className="font-mono">{entry.targetName}</span>
+                      <span>{entry.targetName}</span>
                     </>
                   )}
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-400">
                   {formatDateTime(entry.createdAt, locale)} ·{' '}
                   {t('admin.moderationBy')}{' '}
-                  <span className="font-mono normal-case">
-                    {entry.adminName ?? '—'}
-                  </span>
+                  <span>{entry.adminName ?? '—'}</span>
                 </p>
               </li>
             ))}
@@ -454,7 +452,7 @@ export default function AdminPage() {
       </section>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-3 text-sm font-semibold text-zinc-300">
           {t('admin.lastErrors')} ({errorLogs.length})
         </h2>
         {errorLogs.length === 0 ? (
@@ -469,12 +467,9 @@ export default function AdminPage() {
                 className="rounded-lg border border-zinc-900 p-3 text-sm"
               >
                 <p className="break-words text-zinc-300">{entry.message}</p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-400">
                   {formatDateTime(entry.createdAt, locale)} ·{' '}
-                  {t('admin.errorUser')}:{' '}
-                  <span className="font-mono normal-case">
-                    {entry.userId ?? '—'}
-                  </span>
+                  {t('admin.errorUser')}: <span>{entry.userId ?? '—'}</span>
                 </p>
                 {(entry.stack || Object.keys(entry.context).length > 0) && (
                   <details className="mt-2">
@@ -596,11 +591,9 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-      <div className="mb-1 text-xs uppercase tracking-wider text-zinc-400">
-        {label}
-      </div>
+      <div className="mb-1 text-xs text-zinc-400">{label}</div>
       <div
-        className={`font-mono text-2xl ${danger && value > 0 ? 'text-red-400' : 'text-white'}`}
+        className={`tabular-nums text-2xl ${danger && value > 0 ? 'text-red-400' : 'text-white'}`}
       >
         {value}
       </div>

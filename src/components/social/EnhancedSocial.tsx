@@ -291,12 +291,12 @@ export function EnhancedSocial() {
                       <span className="block truncate text-sm font-semibold text-white hover:text-ritual-accent">
                         {post.author}
                         {post.isSystem && (
-                          <span className="ml-2 text-xs uppercase text-zinc-400">
+                          <span className="ml-2 text-xs text-zinc-400">
                             {t('social.system')}
                           </span>
                         )}
                       </span>
-                      <span className="block text-xs uppercase tracking-wider text-zinc-400">
+                      <span className="block text-xs text-zinc-400">
                         {formatDateTime(post.createdAt, locale)}
                       </span>
                     </span>

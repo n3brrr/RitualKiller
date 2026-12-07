@@ -17,7 +17,7 @@ function CTA({ className = '' }: { className?: string }) {
   return (
     <Link
       to="/login"
-      className={`group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-ritual-accent px-6 py-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-ritual-accent transition-colors hover:text-black focus-visible:text-black ${className}`}
+      className={`group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-ritual-accent px-6 py-3 text-sm font-semibold text-ritual-accent transition-colors hover:text-black focus-visible:text-black ${className}`}
     >
       <span
         aria-hidden="true"
@@ -34,9 +34,7 @@ function Frame({ label, children }: { label: string; children: ReactNode }) {
     <div className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 shadow-[0_0_48px_rgba(34,197,94,0.04)] sm:p-5">
       <div className="mb-4 flex items-center gap-2 border-b border-zinc-900 pb-3">
         <Skull size={14} className="text-ritual-accent" aria-hidden="true" />
-        <span className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-zinc-400">
-          {label}
-        </span>
+        <span className="text-xs font-semibold text-zinc-400">{label}</span>
       </div>
       {children}
     </div>
@@ -66,7 +64,7 @@ function Section({
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[0.9fr_1.1fr] md:items-center md:py-24">
         <div className={flip ? 'md:order-2' : undefined}>
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-ritual-accent">
+          <span className="tabular-nums text-xs text-ritual-accent">
             {eyebrow}
           </span>
           <h2
@@ -168,7 +166,7 @@ export default function LandingPage() {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <Link
             to="/"
-            className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-widest text-white"
+            className="flex items-center gap-2 font-display text-sm font-semibold text-white"
           >
             <Skull
               size={22}
@@ -181,7 +179,7 @@ export default function LandingPage() {
             <LanguageSwitcher />
             <Link
               to="/login"
-              className="inline-flex min-h-11 items-center rounded-lg border border-zinc-800 px-4 font-display text-xs font-semibold uppercase tracking-widest text-zinc-300 transition-colors hover:border-ritual-accent hover:text-ritual-accent"
+              className="inline-flex min-h-11 items-center rounded-lg border border-zinc-800 px-4 text-xs font-semibold text-zinc-300 transition-colors hover:border-ritual-accent hover:text-ritual-accent"
             >
               {t('landing.enter')}
             </Link>
@@ -192,10 +190,7 @@ export default function LandingPage() {
       <main>
         <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-28 md:grid-cols-[1.05fr_0.95fr] md:items-center md:pb-24 md:pt-36">
           <div>
-            <p
-              data-hero
-              className="font-mono text-xs uppercase tracking-[0.32em] text-ritual-accent"
-            >
+            <p data-hero className="tabular-nums text-xs text-ritual-accent">
               RitualKiller
             </p>
             <h1
@@ -216,10 +211,7 @@ export default function LandingPage() {
             <div data-hero className="mt-8">
               <CTA />
             </div>
-            <p
-              data-hero
-              className="mt-4 text-xs uppercase tracking-widest text-zinc-400"
-            >
+            <p data-hero className="mt-4 text-xs text-zinc-400">
               {t('landing.tagline')}
             </p>
           </div>
@@ -228,18 +220,16 @@ export default function LandingPage() {
             <Frame label={t('landing.frame.altar')}>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     {t('landing.essence')}
                   </p>
-                  <p className="font-mono text-3xl font-semibold text-ritual-accent">
+                  <p className="tabular-nums text-3xl font-semibold text-ritual-accent">
                     {number(1850)}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs uppercase tracking-widest text-zinc-400">
-                    {t('landing.rank')}
-                  </p>
-                  <p className="font-display text-lg font-semibold text-white">
+                  <p className="text-xs text-zinc-400">{t('landing.rank')}</p>
+                  <p className="text-lg font-semibold text-white">
                     {t('rank.warlock')}
                   </p>
                 </div>
@@ -259,7 +249,7 @@ export default function LandingPage() {
                   className="text-yellow-500"
                   aria-hidden="true"
                 />
-                <span className="font-mono text-sm text-yellow-500">
+                <span className="tabular-nums text-sm text-yellow-500">
                   {t('landing.streakDays')}
                 </span>
               </div>
@@ -276,7 +266,7 @@ export default function LandingPage() {
                     {t('landing.doneToday')}
                   </p>
                 </div>
-                <span className="font-mono text-sm text-ritual-accent">
+                <span className="tabular-nums text-sm text-ritual-accent">
                   +15
                 </span>
               </div>
@@ -313,7 +303,7 @@ export default function LandingPage() {
                   >
                     {t(ritual.titleKey)}
                   </span>
-                  <span className="font-mono text-xs text-zinc-400">
+                  <span className="tabular-nums text-xs text-zinc-400">
                     {ritual.reward}
                   </span>
                 </li>
@@ -323,7 +313,7 @@ export default function LandingPage() {
               <span className="inline-flex items-center gap-2 text-yellow-500">
                 <Flame size={15} aria-hidden="true" /> {t('landing.streakDays')}
               </span>
-              <span className="font-mono text-xs text-ritual-accent">
+              <span className="tabular-nums text-xs text-ritual-accent">
                 {t('landing.rituals.essenceToday')}
               </span>
             </div>
@@ -347,7 +337,7 @@ export default function LandingPage() {
                   {t('landing.goals.due')}
                 </p>
               </div>
-              <span className="font-mono text-2xl font-semibold text-ritual-accent">
+              <span className="tabular-nums text-2xl font-semibold text-ritual-accent">
                 58%
               </span>
             </div>
@@ -377,7 +367,7 @@ export default function LandingPage() {
         >
           <Frame label={t('nav.social')}>
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 font-display font-semibold text-ritual-accent">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 font-semibold text-ritual-accent">
                 V
               </span>
               <div className="min-w-0 flex-1">
@@ -385,11 +375,13 @@ export default function LandingPage() {
                   <span className="font-semibold text-white">Vex</span>{' '}
                   {t('landing.coven.activity')}
                 </p>
-                <p className="text-xs uppercase tracking-wider text-zinc-400">
+                <p className="text-xs text-zinc-400">
                   {t('landing.coven.when')}
                 </p>
               </div>
-              <span className="font-mono text-xs text-ritual-accent">+15</span>
+              <span className="tabular-nums text-xs text-ritual-accent">
+                +15
+              </span>
             </div>
             <div className="mt-4 flex items-center gap-2 border-t border-zinc-900 pt-3 text-xs text-zinc-400">
               <Flame size={14} className="text-yellow-500" aria-hidden="true" />
@@ -413,7 +405,7 @@ export default function LandingPage() {
                   className="text-ritual-accent"
                   aria-hidden="true"
                 />
-                <span className="rounded border border-zinc-800 px-2 py-0.5 text-xs uppercase tracking-wider text-zinc-400">
+                <span className="rounded border border-zinc-800 px-2 py-0.5 text-xs text-zinc-400">
                   {t('rarity.rare')}
                 </span>
               </div>
@@ -424,10 +416,10 @@ export default function LandingPage() {
                 {t('landing.market.elixirDescription')}
               </p>
               <div className="mt-4 flex items-center justify-between border-t border-zinc-900 pt-3">
-                <span className="font-mono text-sm text-ritual-accent">
+                <span className="tabular-nums text-sm text-ritual-accent">
                   {t('landing.market.price')}
                 </span>
-                <span className="rounded-lg border border-ritual-accent/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ritual-accent">
+                <span className="rounded-lg border border-ritual-accent/40 px-3 py-1 text-xs font-semibold text-ritual-accent">
                   {t('shop.buy')}
                 </span>
               </div>
@@ -440,7 +432,7 @@ export default function LandingPage() {
                   className="text-ritual-accent"
                   aria-hidden="true"
                 />
-                <span className="rounded border border-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-400">
+                <span className="rounded border border-zinc-800 px-2 py-0.5 tabular-nums text-xs text-zinc-400">
                   x1
                 </span>
               </div>
@@ -451,10 +443,10 @@ export default function LandingPage() {
                 {t('landing.market.bought')}
               </p>
               <div className="mt-4 flex items-center justify-between border-t border-zinc-900 pt-3">
-                <span className="text-xs uppercase tracking-wider text-zinc-400">
+                <span className="text-xs text-zinc-400">
                   {t('landing.market.inInventory')}
                 </span>
-                <span className="rounded-lg border border-zinc-700 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                <span className="rounded-lg border border-zinc-700 px-3 py-1 text-xs font-semibold text-zinc-300">
                   {t('inventory.use')}
                 </span>
               </div>

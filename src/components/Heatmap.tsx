@@ -68,7 +68,7 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
         {t('heatmap.summary', { total, days: activeDays })}
       </p>
       <div className="flex gap-1" aria-hidden="true">
-        <div className="grid grid-rows-7 gap-1 pr-1 text-[10px] leading-none text-zinc-400">
+        <div className="grid grid-rows-7 gap-1 pr-1 text-xs leading-none text-zinc-400">
           {weekdayLabels.map((label, index) => (
             <span key={label} className="flex h-2.5 items-center sm:h-3">
               {index % 2 === 0 ? label : ''}
@@ -101,7 +101,7 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
         </div>
       </div>
       <div
-        className="flex items-center justify-end gap-1 text-xs uppercase tracking-wider text-zinc-400"
+        className="flex items-center justify-end gap-1 text-xs text-zinc-400"
         aria-hidden="true"
       >
         <span>{t('heatmap.less')}</span>

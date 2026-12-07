@@ -46,10 +46,7 @@ export function Modal({
         className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-zinc-800 bg-zinc-950 p-5 shadow-2xl outline-none sm:rounded-2xl"
       >
         <div className="mb-4 flex items-start justify-between gap-3">
-          <h2
-            id={titleId}
-            className="font-display text-xl font-semibold text-white"
-          >
+          <h2 id={titleId} className="text-xl font-semibold text-white">
             {title}
           </h2>
           <button

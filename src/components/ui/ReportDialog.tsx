@@ -80,7 +80,7 @@ export function ReportDialog({
       <form id={formId} onSubmit={handleSubmit}>
         <label
           htmlFor={`${formId}-reason`}
-          className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400"
+          className="mb-1 block text-xs font-semibold text-zinc-400"
         >
           {t('report.reason')}
         </label>

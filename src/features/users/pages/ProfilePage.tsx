@@ -124,7 +124,7 @@ export default function ProfilePage() {
             <h1 className="font-display text-2xl font-semibold text-white">
               {profile.username}
             </h1>
-            <p className="text-sm uppercase tracking-widest text-ritual-accent">
+            <p className="text-sm text-ritual-accent">
               {translateRank(profile.rank, t)}
             </p>
             {profile.shadowAmulet && (
@@ -178,10 +178,10 @@ export default function ProfilePage() {
             key={stat.label}
             className="rounded-xl border border-zinc-800 bg-zinc-950 p-4"
           >
-            <dt className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
+            <dt className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
               {stat.icon} {stat.label}
             </dt>
-            <dd className="font-mono text-2xl text-white">{stat.value}</dd>
+            <dd className="tabular-nums text-2xl text-white">{stat.value}</dd>
           </div>
         ))}
       </dl>

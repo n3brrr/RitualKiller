@@ -75,9 +75,7 @@ export function RitualLibrary({
     <section className="space-y-4" aria-label={t('library.label')}>
       <div className="flex items-center gap-2">
         <BookOpen className="text-ritual-accent" size={22} aria-hidden="true" />
-        <h2 className="font-display text-xl font-semibold">
-          {t('library.title')}
-        </h2>
+        <h2 className="text-xl font-semibold">{t('library.title')}</h2>
       </div>
 
       <div className="space-y-3">
@@ -102,7 +100,7 @@ export function RitualLibrary({
             type="button"
             onClick={() => setPopularOnly((value) => !value)}
             aria-pressed={popularOnly}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-xs uppercase tracking-wider ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-xs ${
               popularOnly
                 ? 'border-ritual-accent bg-ritual-accent/10 text-ritual-accent'
                 : 'border-zinc-800 bg-zinc-900 text-zinc-400'
@@ -166,7 +164,7 @@ export function RitualLibrary({
               </div>
               <p className="mb-3 flex-1 text-sm text-zinc-400">{description}</p>
 
-              <div className="mb-3 flex flex-wrap gap-1.5 text-xs uppercase tracking-wider">
+              <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
                 <span
                   className={`rounded border px-2 py-0.5 ${DIFFICULTY_STYLES[template.difficulty]}`}
                 >

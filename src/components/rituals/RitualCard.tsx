@@ -53,7 +53,7 @@ export function RitualCard({
           {ritual.streak > 1 && (
             <span
               aria-label={tn('habits.streakLabel', ritual.streak)}
-              className="inline-flex items-center gap-1 rounded border border-yellow-500/20 bg-yellow-500/10 px-2 py-0.5 font-mono text-xs text-yellow-500"
+              className="inline-flex items-center gap-1 rounded border border-yellow-500/20 bg-yellow-500/10 px-2 py-0.5 tabular-nums text-xs text-yellow-500"
             >
               <Zap size={10} fill="currentColor" aria-hidden="true" />
               {ritual.streak}
@@ -67,7 +67,7 @@ export function RitualCard({
           </p>
         )}
 
-        <div className="mt-2 flex flex-wrap gap-1.5 text-xs uppercase tracking-wider">
+        <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
           <span
             className={`rounded border px-2 py-0.5 ${DIFFICULTY_STYLES[ritual.difficulty]}`}
           >

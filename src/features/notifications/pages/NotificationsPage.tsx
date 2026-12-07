@@ -105,7 +105,7 @@ export default function NotificationsPage() {
                   <p className="mt-1 text-sm text-zinc-400">
                     {notificationText(notification, t).message}
                   </p>
-                  <p className="mt-1 text-xs uppercase tracking-wider text-zinc-400">
+                  <p className="mt-1 text-xs text-zinc-400">
                     {formatDateTime(notification.createdAt, locale)}
                   </p>
                 </div>

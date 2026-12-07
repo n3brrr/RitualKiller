@@ -56,7 +56,7 @@ export function AchievementsList() {
 
           return (
             <section key={category} aria-label={t(CATEGORY_LABELS[category])}>
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+              <h2 className="mb-3 text-xs font-semibold text-zinc-400">
                 {t(CATEGORY_LABELS[category])}
               </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -108,7 +108,7 @@ export function AchievementsList() {
                       </div>
 
                       <div className="mt-3">
-                        <div className="mb-1 flex justify-between text-xs uppercase tracking-wider text-zinc-400">
+                        <div className="mb-1 flex justify-between text-xs text-zinc-400">
                           <span>
                             {achievement.progress} / {achievement.target}
                           </span>

@@ -68,7 +68,7 @@ export function NotificationBell() {
           className="absolute right-0 z-[70] mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl outline-none"
         >
           <div className="flex items-center justify-between border-b border-zinc-800 p-4">
-            <h2 className="font-display font-semibold text-white">
+            <h2 className="font-semibold text-white">
               {t('notifications.title')}
             </h2>
             <div className="flex items-center gap-1">

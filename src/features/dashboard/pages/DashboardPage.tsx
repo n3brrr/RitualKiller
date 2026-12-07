@@ -92,12 +92,10 @@ export default function DashboardPage() {
           <h1 className="mb-2 font-display text-2xl font-semibold text-white sm:text-3xl">
             {t('dashboard.title')}
           </h1>
-          <p className="text-sm italic text-ritual-accent/80">
-            "{t(quoteKey)}"
-          </p>
+          <p className="text-sm text-ritual-accent/80">"{t(quoteKey)}"</p>
         </div>
         <div className="text-left sm:text-right">
-          <div className="flex items-center gap-2 font-display text-3xl font-semibold text-zinc-200 sm:justify-end sm:text-4xl">
+          <div className="flex items-center gap-2 text-3xl font-semibold text-zinc-200 sm:justify-end sm:text-4xl">
             {bestStreak}
             <Flame
               size={28}
@@ -109,7 +107,7 @@ export default function DashboardPage() {
               aria-hidden="true"
             />
           </div>
-          <div className="text-xs uppercase tracking-widest text-zinc-400">
+          <div className="text-xs text-zinc-400">
             {t('dashboard.bestStreak')}
           </div>
         </div>
@@ -128,9 +126,9 @@ export default function DashboardPage() {
 
       {rituals.length > 0 && (
         <div className="rounded-xl border border-zinc-800/50 bg-zinc-900/40 p-4">
-          <div className="mb-2 flex items-center justify-between gap-2 text-xs uppercase tracking-wider text-zinc-400">
+          <div className="mb-2 flex items-center justify-between gap-2 text-xs text-zinc-400">
             <span>{t('dashboard.todayProgress')}</span>
-            <span className="font-mono text-ritual-accent">
+            <span className="tabular-nums text-ritual-accent">
               {t('dashboard.todayCount', {
                 done: completedCount,
                 total: rituals.length,
@@ -148,7 +146,7 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <section className="rounded-2xl border border-zinc-900 bg-zinc-950/50 p-4 sm:p-6 lg:col-span-2">
-          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold text-zinc-400">
             <Flame size={16} className="text-ritual-blood" aria-hidden="true" />
             {t('dashboard.consistency')}
           </h2>
@@ -162,7 +160,7 @@ export default function DashboardPage() {
         </section>
 
         <section className="flex h-full flex-col rounded-2xl border border-zinc-900 bg-zinc-950/50 p-4 sm:p-6">
-          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold text-zinc-400">
             <CheckCircle2
               size={16}
               className="text-ritual-accent"
@@ -218,7 +216,7 @@ export default function DashboardPage() {
           </div>
 
           {completedCount > 0 && (
-            <p className="mt-3 text-xs uppercase tracking-wider text-zinc-400">
+            <p className="mt-3 text-xs text-zinc-400">
               {tn('dashboard.completedTodayCount', completedCount)}
             </p>
           )}
@@ -245,12 +243,12 @@ function Stat({
 }) {
   return (
     <div className="rounded-xl border border-zinc-800/50 bg-zinc-900/40 p-4">
-      <div className="mb-1 flex items-center justify-between gap-2 text-xs uppercase tracking-wider text-zinc-400">
+      <div className="mb-1 flex items-center justify-between gap-2 text-xs text-zinc-400">
         {label}
         {icon}
       </div>
       <div
-        className={`font-mono text-xl sm:text-2xl ${accent ? 'text-ritual-accent' : 'text-white'}`}
+        className={`tabular-nums text-xl sm:text-2xl ${accent ? 'text-ritual-accent' : 'text-white'}`}
       >
         {value}
       </div>

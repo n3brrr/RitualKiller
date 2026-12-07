@@ -292,7 +292,7 @@ export default function HabitsPage() {
 
       {showCreator && (
         <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 shadow-xl sm:p-6">
-          <h2 className="mb-4 font-display text-lg font-semibold text-white">
+          <h2 className="mb-4 text-lg font-semibold text-white">
             {editTarget ? t('habits.editTitle') : t('habits.new')}
           </h2>
           {message && (
@@ -378,7 +378,7 @@ export default function HabitsPage() {
             <div className="flex items-center justify-between gap-3 border-t border-zinc-800 pt-3">
               <span className="text-sm text-zinc-400">
                 {t('habits.reward')}:{' '}
-                <strong className="font-mono text-ritual-accent">
+                <strong className="tabular-nums text-ritual-accent">
                   +{reward}
                 </strong>
               </span>
@@ -509,7 +509,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+      <span className="mb-1 block text-xs font-semibold text-zinc-400">
         {label}
       </span>
       {children}

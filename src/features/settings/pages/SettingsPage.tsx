@@ -257,7 +257,7 @@ export default function SettingsPage() {
         onSubmit={handleSaveProfile}
         className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6"
       >
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="text-sm font-semibold text-zinc-300">
           {t('settings.profile')}
         </h2>
         <TextField
@@ -289,11 +289,11 @@ export default function SettingsPage() {
       </form>
 
       <section className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="text-sm font-semibold text-zinc-300">
           {t('settings.preferences')}
         </h2>
         <fieldset>
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <legend className="mb-2 text-xs font-semibold text-zinc-400">
             {t('settings.language')}
           </legend>
           <div className="flex gap-2">
@@ -304,7 +304,7 @@ export default function SettingsPage() {
                 onClick={() => void handleLanguage(value)}
                 aria-pressed={locale === value}
                 lang={value}
-                className={`min-h-11 flex-1 rounded-lg border text-sm font-semibold uppercase ${
+                className={`min-h-11 flex-1 rounded-lg border text-sm font-semibold ${
                   locale === value
                     ? 'border-ritual-accent bg-ritual-accent/10 text-ritual-accent'
                     : 'border-zinc-800 text-zinc-400'
@@ -362,7 +362,7 @@ export default function SettingsPage() {
         onSubmit={handlePassword}
         className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6"
       >
-        <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
           <KeyRound size={16} aria-hidden="true" /> {t('settings.security')}
         </h2>
         {/* Hidden username helps password managers update the right entry. */}
@@ -400,7 +400,7 @@ export default function SettingsPage() {
       </form>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6">
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-4 text-sm font-semibold text-zinc-300">
           {t('settings.data')}
         </h2>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -441,7 +441,7 @@ export default function SettingsPage() {
       </section>
 
       <section className="rounded-xl border border-red-500/30 bg-red-500/5 p-4 sm:p-6">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-red-400">
+        <h2 className="mb-2 text-sm font-semibold text-red-400">
           {t('settings.deleteData')}
         </h2>
         <p className="mb-4 text-sm text-zinc-400">

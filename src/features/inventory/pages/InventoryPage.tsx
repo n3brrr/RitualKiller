@@ -99,7 +99,7 @@ export default function InventoryPage() {
 
       {buffs.length > 0 && (
         <section>
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+          <h2 className="mb-2 text-xs font-semibold text-zinc-400">
             {t('inventory.buffs')}
           </h2>
           <ul className="space-y-2">
@@ -186,7 +186,7 @@ export default function InventoryPage() {
                     : t('inventory.use')}
                 </button>
               ) : (
-                <p className="mt-3 rounded-lg border border-ritual-accent/30 bg-ritual-accent/5 p-2 text-center text-xs font-semibold uppercase tracking-wider text-ritual-accent">
+                <p className="mt-3 rounded-lg border border-ritual-accent/30 bg-ritual-accent/5 p-2 text-center text-xs font-semibold text-ritual-accent">
                   {t('inventory.passive')}
                 </p>
               )}

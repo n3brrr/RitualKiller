@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
         <div className="mb-6 flex items-center gap-2">
           <Skull className="text-ritual-accent" aria-hidden="true" />
-          <span className="font-display text-lg font-semibold uppercase tracking-widest">
+          <span className="font-display text-lg font-semibold">
             RitualKiller
           </span>
         </div>

@@ -166,11 +166,11 @@ export default function GoalsPage() {
           onSubmit={handleCreate}
           className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6"
         >
-          <h2 className="font-display text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-white">
             {editingId ? t('goals.editTitle') : t('goals.new')}
           </h2>
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <span className="mb-1 block text-xs font-semibold text-zinc-400">
               {t('goals.titleLabel')}
             </span>
             <input
@@ -186,7 +186,7 @@ export default function GoalsPage() {
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <span className="mb-1 block text-xs font-semibold text-zinc-400">
               {t('goals.description')}
             </span>
             <textarea
@@ -202,7 +202,7 @@ export default function GoalsPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              <span className="mb-1 block text-xs font-semibold text-zinc-400">
                 {t('goals.targetDate')}
               </span>
               <input
@@ -218,7 +218,7 @@ export default function GoalsPage() {
             </label>
 
             <label className="block">
-              <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              <span className="mb-1 block text-xs font-semibold text-zinc-400">
                 {t('goals.targetValue')}
               </span>
               <input
@@ -238,7 +238,7 @@ export default function GoalsPage() {
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <legend className="mb-2 text-xs font-semibold text-zinc-400">
               {t('goals.linked')}
             </legend>
             <p className="mb-2 text-xs text-zinc-400">
@@ -363,7 +363,7 @@ export default function GoalsPage() {
                   className="h-2"
                 />
 
-                <div className="mt-3 flex flex-wrap gap-3 text-xs uppercase tracking-wider text-zinc-400">
+                <div className="mt-3 flex flex-wrap gap-3 text-xs text-zinc-400">
                   <span className="inline-flex items-center gap-1">
                     <Calendar size={12} aria-hidden="true" /> {targetDate}
                   </span>

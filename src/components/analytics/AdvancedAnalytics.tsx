@@ -124,34 +124,34 @@ export function AdvancedAnalytics() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
+          <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
             <Target size={14} aria-hidden="true" /> {t('analytics.rate')}
           </div>
-          <div className="font-mono text-2xl text-ritual-accent">
+          <div className="tabular-nums text-2xl text-ritual-accent">
             {Math.round(completionRate)}%
           </div>
         </div>
         <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
+          <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
             <TrendingUp size={14} aria-hidden="true" />{' '}
             {t('analytics.completed')}
           </div>
-          <div className="font-mono text-2xl text-white">
+          <div className="tabular-nums text-2xl text-white">
             {filteredLogs.length}
           </div>
         </div>
         <div className="col-span-2 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:col-span-1">
-          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
+          <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
             <Calendar size={14} aria-hidden="true" /> {t('analytics.range')}
           </div>
-          <div className="font-mono text-2xl text-white">
+          <div className="tabular-nums text-2xl text-white">
             {tn('common.days', range)}
           </div>
         </div>
       </div>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-4 text-sm font-semibold text-zinc-300">
           {t('analytics.daily')}
         </h2>
         <ChartTable
@@ -165,8 +165,8 @@ export function AdvancedAnalytics() {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={dailySeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-              <XAxis dataKey="label" stroke="#71717a" fontSize={11} />
-              <YAxis allowDecimals={false} stroke="#71717a" fontSize={11} />
+              <XAxis dataKey="label" stroke="#71717a" fontSize={12} />
+              <YAxis allowDecimals={false} stroke="#71717a" fontSize={12} />
               <Tooltip
                 contentStyle={{
                   background: '#09090b',
@@ -188,7 +188,7 @@ export function AdvancedAnalytics() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+          <h2 className="mb-4 text-sm font-semibold text-zinc-300">
             {t('analytics.weekday')}
           </h2>
           <ChartTable
@@ -202,8 +202,8 @@ export function AdvancedAnalytics() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekdaySeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-                <XAxis dataKey="name" stroke="#71717a" fontSize={11} />
-                <YAxis allowDecimals={false} stroke="#71717a" fontSize={11} />
+                <XAxis dataKey="name" stroke="#71717a" fontSize={12} />
+                <YAxis allowDecimals={false} stroke="#71717a" fontSize={12} />
                 <Tooltip
                   contentStyle={{
                     background: '#09090b',
@@ -222,7 +222,7 @@ export function AdvancedAnalytics() {
         </section>
 
         <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
+          <h2 className="mb-4 text-sm font-semibold text-zinc-300">
             {t('analytics.byDifficulty')}
           </h2>
           {difficultySeries.length === 0 ? (
