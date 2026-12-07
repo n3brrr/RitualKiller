@@ -24,14 +24,20 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { ReportDialog } from '@/components/ui/ReportDialog'
 import { Avatar } from '@/components/ui/Avatar'
+import { Alert } from '@/components/ui/Alert'
+import { Button } from '@/components/ui/Button'
+import { IconButton } from '@/components/ui/IconButton'
+import { Input } from '@/components/ui/Input'
+import { INPUT_CLASS } from '@/components/ui/inputClass'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { useToast } from '@/hooks/useToast'
 import type { Comment, SocialPost } from '@/types'
-
-type Feedback = { tone: 'success' | 'error'; text: string } | null
 
 export function EnhancedSocial() {
   const { user } = useAuth()
   const { t, tn, locale } = useI18n()
   const location = useLocation()
+  const toast = useToast()
   const [scope, setScope] = useState<FeedScope>('all')
   const {
     posts,
@@ -53,7 +59,7 @@ export function EnhancedSocial() {
   } = useSocial(scope)
 
   const [content, setContent] = useState('')
-  const [feedback, setFeedback] = useState<Feedback>(null)
+  const [postError, setPostError] = useState<string | null>(null)
   const [openComments, setOpenComments] = useState<string | null>(null)
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [reportTarget, setReportTarget] = useState<SocialPost | null>(null)
@@ -87,7 +93,7 @@ export function EnhancedSocial() {
   )
 
   const fail = (actionError: unknown) =>
-    setFeedback({ tone: 'error', text: errorMessage(actionError, t) })
+    toast.error(errorMessage(actionError, t))
 
   /** Runs a quick action (like, follow) with per-item busy state and errors. */
   const quick = async (key: string, action: () => Promise<unknown>) => {
@@ -103,19 +109,18 @@ export function EnhancedSocial() {
 
   const handlePublish = async (event: React.FormEvent) => {
     event.preventDefault()
-    setFeedback(null)
+    setPostError(null)
     try {
       await createPost(content)
       setContent('')
     } catch (publishError) {
-      fail(publishError)
+      setPostError(errorMessage(publishError, t))
     }
   }
 
   const handleComment = async (post: SocialPost) => {
     const draft = drafts[post.id]?.trim()
     if (!draft) return
-    setFeedback(null)
     try {
       await addComment({ postId: post.id, content: draft })
       setDrafts((current) => ({ ...current, [post.id]: '' }))
@@ -128,19 +133,18 @@ export function EnhancedSocial() {
     if (!reportTarget) return
     await reportPost({ postId: reportTarget.id, reason })
     setReportTarget(null)
-    setFeedback({ tone: 'success', text: t('social.reportSent') })
+    toast.success(t('social.reportSent'))
   }
 
   const sharePost = (post: SocialPost) => {
     const url = `${window.location.origin}/app/social#post-${post.id}`
     void navigator.clipboard
       ?.writeText(url)
-      .then(() => setFeedback({ tone: 'success', text: t('social.copied') }))
-      .catch(() => setFeedback({ tone: 'error', text: t('social.copyError') }))
+      .then(() => toast.success(t('social.copied')))
+      .catch(() => toast.error(t('social.copyError')))
   }
 
   const confirmDelete = async () => {
-    setFeedback(null)
     setDeleting(true)
     try {
       if (deleteTarget) await deletePost(deleteTarget.id)
@@ -164,12 +168,7 @@ export function EnhancedSocial() {
 
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="font-display text-2xl font-semibold sm:text-3xl">
-          {t('social.title')}
-        </h1>
-        <p className="text-sm text-zinc-400">{t('social.subtitle')}</p>
-      </header>
+      <PageHeader title={t('social.title')} subtitle={t('social.subtitle')} />
 
       {suspended && (
         <p
@@ -181,24 +180,16 @@ export function EnhancedSocial() {
         </p>
       )}
 
-      {feedback && (
-        <p
-          role={feedback.tone === 'success' ? 'status' : 'alert'}
-          className={`rounded-lg border p-3 text-sm ${
-            feedback.tone === 'success'
-              ? 'border-ritual-accent/30 bg-ritual-accent/10 text-ritual-accent'
-              : 'border-red-500/30 bg-red-500/10 text-red-400'
-          }`}
-        >
-          {feedback.text}
-        </p>
-      )}
-
       {!suspended && (
         <form
           onSubmit={handlePublish}
           className="rounded-xl border border-zinc-800 bg-zinc-950 p-4"
         >
+          {postError && (
+            <div className="mb-3">
+              <Alert tone="error">{postError}</Alert>
+            </div>
+          )}
           <label htmlFor="post-content" className="sr-only">
             {t('social.placeholder')}
           </label>
@@ -210,18 +201,17 @@ export function EnhancedSocial() {
             rows={3}
             placeholder={t('social.placeholder')}
             aria-describedby="post-content-count"
-            className="w-full resize-none rounded-lg border border-zinc-700 bg-black px-4 py-2 text-white outline-none focus:border-ritual-accent"
+            className={`${INPUT_CLASS} resize-none py-2`}
           />
           <div className="mt-2 flex items-center justify-between text-xs text-zinc-400">
             <span id="post-content-count">{content.length}/500</span>
-            <button
+            <Button
               type="submit"
               disabled={isPosting || content.trim().length === 0}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 font-semibold text-black hover:bg-emerald-400 disabled:opacity-50"
             >
-              <Send size={14} aria-hidden="true" />
+              <Send size={16} aria-hidden="true" />
               {isPosting ? t('common.saving') : t('social.post')}
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -254,8 +244,8 @@ export function EnhancedSocial() {
       {posts.length === 0 ? (
         <div className="rounded-xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-400">
           <Users
-            className="mx-auto mb-3 text-ritual-accent/60"
-            size={28}
+            className="mx-auto mb-3 text-zinc-500"
+            size={40}
             aria-hidden="true"
           />
           <p>
@@ -303,8 +293,8 @@ export function EnhancedSocial() {
                   </Link>
 
                   {!isOwn && !suspended && (
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
                       onClick={() =>
                         void quick(`follow-${post.authorId}`, () =>
                           toggleFollow({
@@ -315,19 +305,15 @@ export function EnhancedSocial() {
                       }
                       disabled={pendingAction === `follow-${post.authorId}`}
                       aria-pressed={isFollowing}
-                      className={`inline-flex min-h-11 items-center gap-1 rounded-lg border px-2 text-xs disabled:opacity-50 ${
-                        isFollowing
-                          ? 'border-zinc-700 text-zinc-400'
-                          : 'border-ritual-accent/40 text-ritual-accent'
-                      }`}
+                      className="shrink-0"
                     >
                       {isFollowing ? (
-                        <UserCheck size={14} aria-hidden="true" />
+                        <UserCheck size={16} aria-hidden="true" />
                       ) : (
-                        <UserPlus size={14} aria-hidden="true" />
+                        <UserPlus size={16} aria-hidden="true" />
                       )}
                       {isFollowing ? t('social.following') : t('social.follow')}
-                    </button>
+                    </Button>
                   )}
                 </div>
 
@@ -377,35 +363,30 @@ export function EnhancedSocial() {
                     {post.comments.length}
                   </button>
 
-                  <button
-                    type="button"
+                  <IconButton
+                    label={t('social.copyLink')}
                     onClick={() => sharePost(post)}
-                    aria-label={t('social.copyLink')}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-300"
                   >
                     <Share2 size={16} aria-hidden="true" />
-                  </button>
+                  </IconButton>
 
                   {!isOwn && !suspended && (
-                    <button
-                      type="button"
+                    <IconButton
+                      label={t('social.report')}
                       onClick={() => setReportTarget(post)}
-                      aria-label={t('social.report')}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-yellow-500"
                     >
                       <Flag size={16} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   )}
 
                   {isOwn && (
-                    <button
-                      type="button"
+                    <IconButton
+                      label={t('social.delete')}
+                      tone="danger"
                       onClick={() => setDeleteTarget(post)}
-                      aria-label={t('social.delete')}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-red-500"
                     >
                       <Trash2 size={16} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   )}
                 </div>
 
@@ -436,14 +417,13 @@ export function EnhancedSocial() {
                           </span>
                         </p>
                         {(comment.authorId === user.id || user.isAdmin) && (
-                          <button
-                            type="button"
+                          <IconButton
+                            label={t('social.deleteComment')}
+                            tone="danger"
                             onClick={() => setCommentTarget(comment)}
-                            aria-label={t('social.deleteComment')}
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:text-red-500"
                           >
-                            <Trash2 size={14} aria-hidden="true" />
-                          </button>
+                            <Trash2 size={16} aria-hidden="true" />
+                          </IconButton>
                         )}
                       </div>
                     ))}
@@ -456,7 +436,7 @@ export function EnhancedSocial() {
                         }}
                         className="flex gap-2"
                       >
-                        <input
+                        <Input
                           type="text"
                           value={drafts[post.id] ?? ''}
                           onChange={(event) =>
@@ -468,15 +448,15 @@ export function EnhancedSocial() {
                           maxLength={500}
                           placeholder={t('social.comment')}
                           aria-label={t('social.comment')}
-                          className="min-h-11 flex-1 rounded-lg border border-zinc-700 bg-black px-3 text-sm text-white outline-none focus:border-ritual-accent"
+                          className="flex-1"
                         />
-                        <button
+                        <IconButton
                           type="submit"
-                          aria-label={t('social.sendComment')}
-                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-zinc-700 px-3 text-zinc-300 hover:border-ritual-accent"
+                          label={t('social.sendComment')}
+                          className="border border-zinc-700"
                         >
                           <Send size={16} aria-hidden="true" />
-                        </button>
+                        </IconButton>
                       </form>
                     )}
                   </div>
@@ -488,14 +468,14 @@ export function EnhancedSocial() {
       )}
 
       {hasMore && (
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={() => void loadMore()}
           disabled={isLoadingMore}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-800 text-sm text-zinc-300 hover:border-ritual-accent disabled:opacity-50"
+          className="w-full"
         >
           {isLoadingMore ? t('common.loading') : t('social.loadMore')}
-        </button>
+        </Button>
       )}
 
       <ReportDialog
