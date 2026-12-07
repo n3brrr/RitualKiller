@@ -92,4 +92,12 @@ describe('RitualCard', () => {
     await user.click(screen.getByRole('button', { name: `Completar ${title}` }))
     expect(callbacks.onToggle).toHaveBeenCalled()
   })
+
+  it('scrolls the open menu into view, clear of the bottom bar', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    setup()
+    await userEvent.click(screen.getByRole('button', { name: /Más acciones/ }))
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest' })
+  })
 })

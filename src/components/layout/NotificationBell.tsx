@@ -68,21 +68,11 @@ export function NotificationBell() {
           tabIndex={-1}
           className="absolute right-0 z-[70] mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl outline-none"
         >
-          <div className="flex items-center justify-between border-b border-zinc-800 p-4">
-            <h2 className="font-semibold text-white">
-              {t('notifications.title')}
-            </h2>
-            <div className="flex items-center gap-1">
-              {unreadCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => void run(() => markAllRead())}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs text-zinc-400 hover:text-white"
-                >
-                  <CheckCheck size={16} aria-hidden="true" />{' '}
-                  {t('notifications.read')}
-                </button>
-              )}
+          <div className="border-b border-zinc-800 px-4 py-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-semibold text-white">
+                {t('notifications.title')}
+              </h2>
               <IconButton
                 label={t('notifications.close')}
                 onClick={() => setOpen(false)}
@@ -91,6 +81,16 @@ export function NotificationBell() {
                 <X size={18} aria-hidden="true" />
               </IconButton>
             </div>
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                onClick={() => void run(() => markAllRead())}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg text-xs text-zinc-400 hover:text-white"
+              >
+                <CheckCheck size={16} aria-hidden="true" />
+                {t('notifications.read')}
+              </button>
+            )}
           </div>
 
           <div className="max-h-80 overflow-y-auto">

@@ -24,9 +24,13 @@ export function RitualMenu({
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     if (!open) return undefined
+    // A touch scroll would close the menu, so it must open fully visible. At
+    // the end of the page it cannot scroll further: z-50 sits over the bar.
+    listRef.current?.scrollIntoView?.({ block: 'nearest' })
     const onPointerDown = (event: Event) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
     }
@@ -56,8 +60,9 @@ export function RitualMenu({
       </IconButton>
       {open && (
         <ul
+          ref={listRef}
           id={listId}
-          className="absolute right-0 top-full z-20 mt-1 w-48 rounded-lg border border-zinc-800 bg-zinc-900 p-1 shadow-xl"
+          className="absolute right-0 top-full z-50 mt-1 w-48 scroll-mb-24 rounded-lg border border-zinc-800 bg-zinc-900 p-1 shadow-xl"
         >
           {actions.map((action) => (
             <li key={action.label}>
