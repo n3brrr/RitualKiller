@@ -74,7 +74,7 @@ export default function ShopPage() {
                 : t('shop.purchaseError'),
         })
       } else {
-        setFeedback({ tone: 'success', text: `${t('shop.acquired')}: ${name}` })
+        setFeedback({ tone: 'success', text: t('shop.acquired', { name }) })
       }
     } catch (purchaseError) {
       setFeedback({

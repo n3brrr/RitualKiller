@@ -497,14 +497,7 @@ export default function AdminPage() {
       <ConfirmDialog
         open={Boolean(dialog)}
         title={dialog ? t(dialog.title) : ''}
-        description={
-          dialog && (
-            <>
-              {t(dialog.prompt)}{' '}
-              <strong className="text-zinc-200">{dialog.name}</strong>?
-            </>
-          )
-        }
+        description={dialog && t(dialog.prompt, { name: dialog.name })}
         confirmLabel={t(dialog?.label ?? 'common.confirm')}
         destructive={pending?.kind !== 'unsuspend'}
         busy={busy}

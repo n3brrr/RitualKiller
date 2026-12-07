@@ -134,7 +134,7 @@ export default function ProfilePage() {
               </p>
             )}
             <p className="mt-1 text-xs text-zinc-400">
-              {t('profile.since')} {since}
+              {t('profile.since', { date: since })}
             </p>
           </div>
 

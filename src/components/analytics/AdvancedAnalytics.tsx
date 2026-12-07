@@ -118,7 +118,7 @@ export function AdvancedAnalytics() {
           onClick={handleExport}
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 text-sm font-bold text-zinc-300 hover:border-ritual-accent hover:text-ritual-accent"
         >
-          <Download size={16} aria-hidden="true" /> {t('common.export')} CSV
+          <Download size={16} aria-hidden="true" /> {t('analytics.exportCsv')}
         </button>
       </div>
 
