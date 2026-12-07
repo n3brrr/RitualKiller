@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import type { RitualLog } from '@/types'
 import { useI18n } from '@/i18n'
 import { addDays, toDateKey } from '@/utils/dates'
@@ -48,6 +48,13 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
     return { cells: result, total: sum, activeDays: active }
   }, [logs])
 
+  // The year does not fit: start on the recent weeks, not on the oldest ones.
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth
+  }, [cells])
+
   const max = Math.max(1, ...cells.map((cell) => cell.count))
   const weekdayLabels = Array.from({ length: 7 }, (_, index) =>
     new Date(2024, 0, 1 + index).toLocaleDateString(locale, {
@@ -68,7 +75,10 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
             </span>
           ))}
         </div>
-        <div className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-1">
+        <div
+          ref={scrollerRef}
+          className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-1"
+        >
           {cells.map((cell) => {
             const level =
               cell.count === 0
