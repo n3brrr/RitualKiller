@@ -121,7 +121,6 @@ export const AppLayout: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [progressMounted, setProgressMounted] = useState(false)
   const menuRef = useFocusTrap<HTMLDivElement>(menuOpen, () =>
     setMenuOpen(false),
   )
@@ -129,10 +128,6 @@ export const AppLayout: React.FC = () => {
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname])
-
-  useEffect(() => {
-    setProgressMounted(true)
-  }, [])
 
   useEffect(() => {
     if (user && user.locale !== locale) setLocale(user.locale)
@@ -285,11 +280,9 @@ export const AppLayout: React.FC = () => {
             <ProgressBar
               label={t('shell.rankProgress')}
               value={
-                progressMounted
-                  ? isTopRank
-                    ? rank.next - rank.current
-                    : user.lifetimeEssence - rank.current
-                  : 0
+                isTopRank
+                  ? rank.next - rank.current
+                  : user.lifetimeEssence - rank.current
               }
               max={rank.next - rank.current}
             />
