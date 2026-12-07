@@ -212,7 +212,6 @@ export const es = {
   'report.error': 'No se pudo enviar el reporte.',
   'notifications.title': 'Notificaciones',
   'notifications.empty': 'No tienes notificaciones',
-  'notifications.markAll': 'Marcar todas como leídas',
   'notifications.markRead': 'Marcar como leída',
   'notifications.remove': 'Eliminar notificación',
   'notifications.errorTitle': 'No se pudieron cargar las notificaciones',

@@ -59,7 +59,7 @@ export default function NotificationsPage() {
               onClick={() => void run(() => markAllRead())}
             >
               <CheckCheck size={16} aria-hidden="true" />
-              {t('notifications.markAll')}
+              {t('notifications.read')}
             </Button>
           )
         }

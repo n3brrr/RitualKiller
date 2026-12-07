@@ -212,7 +212,6 @@ export const en: Record<TranslationKey, string> = {
   'report.error': 'Could not send the report.',
   'notifications.title': 'Notifications',
   'notifications.empty': 'You have no notifications',
-  'notifications.markAll': 'Mark all as read',
   'notifications.markRead': 'Mark as read',
   'notifications.remove': 'Delete notification',
   'notifications.errorTitle': 'Could not load notifications',
