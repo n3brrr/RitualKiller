@@ -4,7 +4,7 @@ const BASE =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-ritual-accent text-black hover:bg-emerald-400',
+  primary: 'bg-ritual-accent text-black hover:bg-ritual-accentHover',
   secondary:
     'border border-zinc-700 text-zinc-300 hover:border-zinc-500 hover:text-white',
   danger: 'bg-red-600 text-white hover:bg-red-700',

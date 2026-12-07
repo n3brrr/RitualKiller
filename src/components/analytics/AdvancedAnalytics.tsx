@@ -163,8 +163,8 @@ export function AdvancedAnalytics() {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={dailySeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-              <XAxis dataKey="label" stroke="#71717a" fontSize={12} />
-              <YAxis allowDecimals={false} stroke="#71717a" fontSize={12} />
+              <XAxis dataKey="label" stroke="#a1a1aa" fontSize={12} />
+              <YAxis allowDecimals={false} stroke="#a1a1aa" fontSize={12} />
               <Tooltip
                 contentStyle={{
                   background: '#09090b',
@@ -200,8 +200,8 @@ export function AdvancedAnalytics() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekdaySeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-                <XAxis dataKey="name" stroke="#71717a" fontSize={12} />
-                <YAxis allowDecimals={false} stroke="#71717a" fontSize={12} />
+                <XAxis dataKey="name" stroke="#a1a1aa" fontSize={12} />
+                <YAxis allowDecimals={false} stroke="#a1a1aa" fontSize={12} />
                 <Tooltip
                   contentStyle={{
                     background: '#09090b',

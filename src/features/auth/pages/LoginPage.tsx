@@ -195,7 +195,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('reset')}
-                className="min-h-11 hover:text-ritual-accent"
+                className="min-h-11 hover:text-white"
               >
                 {t('auth.forgot')}
               </button>
@@ -203,7 +203,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => switchMode(mode === 'signup' ? 'login' : 'signup')}
-              className="min-h-11 hover:text-ritual-accent"
+              className="min-h-11 hover:text-white"
             >
               {mode === 'signup' ? t('auth.hasAccount') : t('auth.noAccount')}
             </button>
@@ -211,7 +211,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="min-h-11 hover:text-ritual-accent"
+                className="min-h-11 hover:text-white"
               >
                 {t('common.back')}
               </button>
@@ -221,7 +221,7 @@ export default function LoginPage() {
 
         <Link
           to="/"
-          className="mt-6 block min-h-11 text-center text-sm text-zinc-400 hover:text-ritual-accent"
+          className="mt-6 block min-h-11 text-center text-sm text-zinc-400 hover:text-white"
         >
           {t('common.back')}
         </Link>

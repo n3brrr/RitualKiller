@@ -85,12 +85,12 @@ export default function InventoryPage() {
               return (
                 <li
                   key={buff.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-ritual-accent/30 bg-ritual-accent/5 p-3"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-zinc-950 p-3"
                 >
                   <span className="text-sm text-zinc-200">
                     {item ? t(shopItemKey(item.id, 'name')) : buff.itemId}
                   </span>
-                  <span className="text-xs text-ritual-accent">
+                  <span className="text-xs text-zinc-400">
                     {t('inventory.buffUntil', {
                       multiplier: buff.multiplier,
                       date: formatDateTime(buff.expiresAt, locale),

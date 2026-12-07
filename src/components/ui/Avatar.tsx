@@ -8,7 +8,7 @@ interface AvatarProps {
   name: string
   url: string | null
   size?: keyof typeof SIZES
-  /** Shadow Amulet owners get a darker, glowing frame. */
+  /** Shadow Amulet owners get a darker, purple frame. */
   shadow?: boolean
 }
 
@@ -26,8 +26,8 @@ export function Avatar({
     <span
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full border font-semibold ${SIZES[size]} ${
         shadow
-          ? 'border-purple-500/60 bg-black text-purple-300 shadow-[0_0_18px_rgba(168,85,247,0.35)]'
-          : 'border-zinc-700 bg-zinc-900 text-ritual-accent'
+          ? 'border-purple-500/60 bg-black text-purple-300'
+          : 'border-zinc-700 bg-zinc-900 text-zinc-200'
       }`}
     >
       {url ? (

@@ -110,7 +110,7 @@ export default function ShopPage() {
 
               <div className="mt-3 flex items-center justify-between gap-2">
                 <div className="text-xs text-zinc-400">
-                  <span className="tabular-nums text-ritual-accent">
+                  <span className="tabular-nums text-zinc-200">
                     {item.cost}
                   </span>{' '}
                   {t('dashboard.essenceUnit')}

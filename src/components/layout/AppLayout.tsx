@@ -195,7 +195,7 @@ export const AppLayout: React.FC = () => {
     `relative flex min-h-11 items-center gap-3 rounded-lg border px-4 transition-colors md:[@media(pointer:fine)]:min-h-9 ${
       isActive
         ? 'border-ritual-accent/20 bg-ritual-accent/10 text-ritual-accent before:absolute before:left-0 before:top-1/2 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-ritual-accent'
-        : 'border-transparent text-zinc-400 hover:border-ritual-accent/30 hover:bg-zinc-900 hover:text-zinc-200'
+        : 'border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
     }`
 
   const handleLogout = async () => {

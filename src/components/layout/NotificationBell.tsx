@@ -77,7 +77,7 @@ export function NotificationBell() {
                 <button
                   type="button"
                   onClick={() => void run(() => markAllRead())}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs text-zinc-400 hover:text-ritual-accent"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs text-zinc-400 hover:text-white"
                 >
                   <CheckCheck size={16} aria-hidden="true" />{' '}
                   {t('notifications.read')}
@@ -134,7 +134,7 @@ export function NotificationBell() {
           <Link
             to="/app/notifications"
             onClick={() => setOpen(false)}
-            className="block min-h-11 border-t border-zinc-800 p-3 text-center text-sm font-semibold text-ritual-accent"
+            className="block min-h-11 border-t border-zinc-800 p-3 text-center text-sm font-semibold text-zinc-200 hover:text-white"
           >
             {t('notifications.viewAll')}
           </Link>

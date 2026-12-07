@@ -116,7 +116,7 @@ export default function ResetPasswordPage() {
 
         <Link
           to="/login"
-          className="mt-4 block min-h-11 text-center text-sm text-zinc-400 hover:text-ritual-accent"
+          className="mt-4 block min-h-11 text-center text-sm text-zinc-400 hover:text-white"
         >
           {t('auth.backToLogin')}
         </Link>

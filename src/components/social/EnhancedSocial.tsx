@@ -278,7 +278,7 @@ export function EnhancedSocial() {
                       size="sm"
                     />
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-white hover:text-ritual-accent">
+                      <span className="block truncate text-sm font-semibold text-white hover:underline">
                         {post.author}
                         {post.isSystem && (
                           <span className="ml-2 text-xs text-zinc-400">
@@ -408,7 +408,7 @@ export function EnhancedSocial() {
                         <p className="min-w-0 break-words">
                           <Link
                             to={`/app/profile/${encodeURIComponent(comment.author)}`}
-                            className="font-semibold text-zinc-300 hover:text-ritual-accent"
+                            className="font-semibold text-zinc-300 hover:underline"
                           >
                             {comment.author}
                           </Link>

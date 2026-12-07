@@ -164,7 +164,7 @@ export default function AdminPage() {
         <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-300">
           <AlertTriangle
             size={16}
-            className="text-yellow-500"
+            className="text-zinc-400"
             aria-hidden="true"
           />
           {t('admin.reports')} ({pendingReports.length})
@@ -193,7 +193,7 @@ export default function AdminPage() {
                   · {formatDateTime(report.createdAt, locale)}
                 </p>
                 {report.postId && (
-                  <blockquote className="whitespace-pre-wrap break-words rounded-lg border-l-2 border-yellow-500/50 bg-zinc-900/60 p-2 text-zinc-200">
+                  <blockquote className="whitespace-pre-wrap break-words rounded-lg border-l-2 border-zinc-700 bg-zinc-900/60 p-2 text-zinc-200">
                     {report.postContent ?? t('admin.postRemoved')}
                   </blockquote>
                 )}
@@ -562,7 +562,7 @@ function ActionButton({
 }) {
   const tones = {
     neutral: 'border-zinc-700 text-zinc-300',
-    accent: 'border-ritual-accent/40 text-ritual-accent',
+    accent: 'border-zinc-600 text-white',
     danger: 'border-red-500/40 text-red-400',
   } as const
   return (

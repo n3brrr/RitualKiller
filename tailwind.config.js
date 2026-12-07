@@ -10,6 +10,7 @@ export default {
           dark: '#121212',
           gray: '#27272a',
           accent: '#22c55e',
+          accentHover: '#4ade80',
           accentDim: 'rgba(34, 197, 94, 0.2)',
           bone: '#e4e4e7',
           blood: '#9f1239',
