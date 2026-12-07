@@ -2,6 +2,8 @@ import { isRouteErrorResponse, Link, useRouteError } from 'react-router-dom'
 import { AlertCircle, RefreshCw } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { isChunkLoadError } from '@/lib/lazyWithRetry'
+import { Button } from './Button'
+import { buttonClass } from './buttonClass'
 
 /**
  * Router-level error screen. Technical messages are not shown to users (they
@@ -22,7 +24,7 @@ export function RouteError() {
       <div className="w-full max-w-md rounded-xl border border-red-500/30 bg-zinc-950 p-6 text-center">
         <AlertCircle
           className="mx-auto mb-3 text-red-500"
-          size={32}
+          size={40}
           aria-hidden="true"
         />
         <h1 className="mb-2 text-xl font-semibold text-white">
@@ -30,18 +32,11 @@ export function RouteError() {
         </h1>
         <p className="mb-6 break-words text-sm text-zinc-400">{message}</p>
         {outdated ? (
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 py-2 font-semibold text-black"
-          >
+          <Button onClick={() => window.location.reload()}>
             <RefreshCw size={16} aria-hidden="true" /> {t('error.reload')}
-          </button>
+          </Button>
         ) : (
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-ritual-accent px-4 py-2 font-semibold text-black"
-          >
+          <Link to="/" className={buttonClass('primary')}>
             {t('route.home')}
           </Link>
         )}

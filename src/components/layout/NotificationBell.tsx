@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useNotifications } from '@/hooks/useNotifications'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useI18n } from '@/i18n'
+import { IconButton } from '@/components/ui/IconButton'
 import { errorMessage } from '@/lib/errors'
 import { useToast } from '@/hooks/useToast'
 import { notificationText } from '@/utils/notificationText'
@@ -78,18 +79,17 @@ export function NotificationBell() {
                   onClick={() => void run(() => markAllRead())}
                   className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs text-zinc-400 hover:text-ritual-accent"
                 >
-                  <CheckCheck size={14} /> {t('notifications.read')}
+                  <CheckCheck size={16} aria-hidden="true" />{' '}
+                  {t('notifications.read')}
                 </button>
               )}
-              <button
-                type="button"
+              <IconButton
+                label={t('notifications.close')}
                 onClick={() => setOpen(false)}
-                aria-label={t('notifications.close')}
                 data-autofocus
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
               >
-                <X size={18} />
-              </button>
+                <X size={18} aria-hidden="true" />
+              </IconButton>
             </div>
           </div>
 
@@ -109,12 +109,12 @@ export function NotificationBell() {
                   setOpen(false)
                   navigate('/app/notifications')
                 }}
-                className={`block w-full border-b border-zinc-900 p-4 text-left last:border-0 hover:bg-zinc-900/60 ${
-                  notification.read ? 'opacity-60' : ''
-                }`}
+                className="block w-full border-b border-zinc-900 p-4 text-left last:border-0 hover:bg-zinc-900/60"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-semibold text-white">
+                  <span
+                    className={`text-sm font-semibold ${notification.read ? 'text-zinc-400' : 'text-white'}`}
+                  >
                     {notificationText(notification, t).title}
                   </span>
                   {!notification.read && (

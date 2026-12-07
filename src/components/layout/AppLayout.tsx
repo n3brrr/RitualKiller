@@ -483,9 +483,11 @@ export const AppLayout: React.FC = () => {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-20 sm:px-6 md:ml-64 md:px-8 md:pb-10 md:pt-8"
+        className="min-w-0 flex-1 px-4 pb-28 pt-20 sm:px-6 md:ml-64 md:px-8 md:pb-10 md:pt-8"
       >
-        <Outlet />
+        <div className="mx-auto w-full max-w-5xl">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

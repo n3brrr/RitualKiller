@@ -78,13 +78,11 @@ export default function HabitsPage() {
   if (isLoading) return <Loading />
   if (error) {
     return (
-      <div className="mx-auto max-w-3xl">
-        <ErrorState
-          title={t('habits.errorTitle')}
-          message={errorMessage(error, t)}
-          onRetry={() => void refetch()}
-        />
-      </div>
+      <ErrorState
+        title={t('habits.errorTitle')}
+        message={errorMessage(error, t)}
+        onRetry={() => void refetch()}
+      />
     )
   }
 
