@@ -145,15 +145,6 @@ export interface UserSettings {
   timezone: string
 }
 
-export interface ProductivityMetrics {
-  dailyEfficiency: number
-  weeklyEfficiency: number
-  averageCompletionRate: number
-  bestDay: string
-  ritualsCompleted: number
-  streakDays: number
-}
-
 export interface Report {
   id: string
   reporterId: string

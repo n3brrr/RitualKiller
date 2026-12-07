@@ -14,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { Calendar, Download, TrendingUp, Target } from 'lucide-react'
+import { Download, TrendingUp, Target } from 'lucide-react'
 import { useRituals } from '@/hooks/useRituals'
 import { difficultyKeys, useI18n } from '@/i18n'
 import { DIFFICULTY_COLORS } from '@/data/difficulty'
@@ -120,7 +120,7 @@ export function AdvancedAnalytics() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3">
         <Card>
           <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
             <Target size={16} aria-hidden="true" /> {t('analytics.rate')}
@@ -136,14 +136,6 @@ export function AdvancedAnalytics() {
           </div>
           <div className="text-2xl tabular-nums text-white">
             {filteredLogs.length}
-          </div>
-        </Card>
-        <Card className="col-span-2 sm:col-span-1">
-          <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
-            <Calendar size={16} aria-hidden="true" /> {t('analytics.range')}
-          </div>
-          <div className="text-2xl tabular-nums text-white">
-            {tn('common.days', range)}
           </div>
         </Card>
       </div>
