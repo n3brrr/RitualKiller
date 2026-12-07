@@ -131,7 +131,7 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
                   <td
                     key={dateKey}
                     aria-current={isToday ? 'date' : undefined}
-                    className={`relative aspect-square rounded-md border p-0 align-middle text-xs ${
+                    className={`relative h-10 rounded-md border p-0 pt-1.5 align-top text-xs ${
                       isToday ? 'border-ritual-accent/60' : 'border-zinc-900'
                     } ${completed > 0 ? 'bg-ritual-accent/10 text-zinc-100' : 'text-zinc-400'}`}
                   >

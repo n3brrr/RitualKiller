@@ -212,9 +212,9 @@ export const AppLayout: React.FC = () => {
 
       {/* Desktop sidebar */}
       <aside className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r border-zinc-900 bg-ritual-dark/95 backdrop-blur md:flex">
-        <div className="flex items-center gap-3 p-6">
-          <Skull className="h-8 w-8 text-ritual-accent" />
-          <span className="flex-1 font-display text-xl font-bold tracking-wider text-white">
+        <div className="flex items-center gap-2 p-4">
+          <Skull className="h-8 w-8 shrink-0 text-ritual-accent" />
+          <span className="min-w-0 flex-1 font-display text-lg font-bold text-white">
             RitualKiller
           </span>
           <NotificationBell />
