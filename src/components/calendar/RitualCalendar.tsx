@@ -63,11 +63,11 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
 
   return (
     <section aria-label={t('calendar.label')}>
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2">
         <h3 className="text-sm font-semibold text-zinc-300">
           {t('calendar.title')}
         </h3>
-        <div className="flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
             onClick={() => shiftMonth(-1)}
@@ -78,7 +78,7 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
           </button>
           <span
             aria-live="polite"
-            className="min-w-32 text-center text-xs text-zinc-400"
+            className="min-w-24 text-center text-xs text-zinc-400"
           >
             {monthLabel}
           </span>

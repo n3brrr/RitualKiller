@@ -121,8 +121,8 @@ export default function DashboardPage() {
         </>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Card as="section" className="lg:col-span-2">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <Card as="section" className="xl:col-span-2">
               <div className="mb-2 flex items-baseline justify-between gap-3">
                 <h2 className="text-sm font-semibold text-zinc-300">
                   {t('dashboard.pending')}
