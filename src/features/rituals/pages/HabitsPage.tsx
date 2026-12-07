@@ -64,7 +64,7 @@ export default function HabitsPage() {
     undoRitual,
     isPending,
   } = useRituals()
-  const { t } = useI18n()
+  const { t, tn } = useI18n()
   const toast = useToast()
 
   const [showCreator, setShowCreator] = useState(false)
@@ -250,8 +250,8 @@ export default function HabitsPage() {
           </h1>
           <p className="text-sm text-zinc-400">
             {t('habits.summary', {
-              pending: pending.length,
-              completed: completed.length,
+              pending: tn('habits.pendingCount', pending.length),
+              completed: tn('habits.completedCount', completed.length),
             })}
           </p>
         </div>

@@ -54,7 +54,8 @@ export const en: Record<TranslationKey, string> = {
   'route.home': 'Back home',
   'auth.loginTitle': 'Log in',
   'profile.title': 'Profile',
-  'landing.title': 'RitualKiller — Turn your discipline into a ritual',
+  'landing.title':
+    'RitualKiller — Discipline is not promised. It is ritualised.',
   'common.export': 'Export',
   'common.import': 'Import',
   'common.search': 'Search',
@@ -195,7 +196,7 @@ export const en: Record<TranslationKey, string> = {
   'social.noComments': 'No comments yet.',
   'social.reportSent': 'Report sent to moderation.',
   'social.copyLink': 'Copy post link',
-  'social.copied': 'Profile link copied.',
+  'social.copied': 'Link copied',
   'social.copyError': 'Could not copy the link.',
   'social.delete': 'Delete post',
   'social.deleteTitle': 'Delete post',
@@ -260,7 +261,7 @@ export const en: Record<TranslationKey, string> = {
   'dashboard.pending': 'Pending sacrifices',
   'dashboard.allDone': 'All done. Rest now, initiate.',
   'dashboard.noRituals': 'No rituals. Visit the Grimoire.',
-  'dashboard.essence': 'Total essence',
+  'dashboard.essence': 'Available essence',
   'dashboard.active': 'Active rituals',
   'dashboard.bestStreak': 'Best streak',
   'dashboard.inventory': 'Inventory',
@@ -508,7 +509,7 @@ export const en: Record<TranslationKey, string> = {
   'productivity.completedCount.other': '{count} completed',
   'habits.streakLabel.one': 'Current streak: {count}',
   'habits.streakLabel.other': 'Current streak: {count}',
-  'habits.summary': '{pending} pending · {completed} completed',
+  'habits.summary': '{pending} · {completed}',
   'habits.archivePrompt':
     'Archive “{name}”? It will no longer appear, but its history stays in your statistics.',
   'social.likesLabel.one': '{count} like',
@@ -607,7 +608,7 @@ export const en: Record<TranslationKey, string> = {
   'landing.rituals.copy':
     'Define your rituals, complete them and watch the streak hold what you promised. If you fail, the altar knows.',
   'landing.rituals.frame': 'Rituals · Today',
-  'landing.rituals.essenceToday': '+45 essence today',
+  'landing.rituals.essenceToday': '+25 essence today',
   'landing.goals.eyebrow': '02 · Goals',
   'landing.goals.title': 'A goal without a bar is a wish.',
   'landing.goals.copy':
@@ -680,4 +681,8 @@ export const en: Record<TranslationKey, string> = {
   'achievements.progressLabel': 'Progress of {name}',
   'analytics.tableCaption': 'Chart data: {title}',
   'analytics.tableLabel': 'Label',
+  'habits.pendingCount.one': '{count} pending',
+  'habits.pendingCount.other': '{count} pending',
+  'habits.completedCount.one': '{count} completed',
+  'habits.completedCount.other': '{count} completed',
 }

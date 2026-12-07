@@ -418,7 +418,7 @@ export default function LandingPage() {
                 </span>
               </div>
               <p className="mt-3 text-sm font-bold text-white">
-                Elixir de disciplina
+                {t('item.potion_discipline.name')}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                 {t('landing.market.elixirDescription')}
@@ -445,7 +445,7 @@ export default function LandingPage() {
                 </span>
               </div>
               <p className="mt-3 text-sm font-bold text-white">
-                Elixir de disciplina
+                {t('item.potion_discipline.name')}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                 {t('landing.market.bought')}

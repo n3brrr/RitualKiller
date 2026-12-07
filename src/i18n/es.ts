@@ -53,7 +53,7 @@ export const es = {
   'route.home': 'Volver al inicio',
   'auth.loginTitle': 'Entrar',
   'profile.title': 'Perfil',
-  'landing.title': 'RitualKiller — Convierte tu disciplina en un ritual',
+  'landing.title': 'RitualKiller — La disciplina no se promete. Se ritualiza.',
   'common.export': 'Exportar',
   'common.import': 'Importar',
   'common.search': 'Buscar',
@@ -196,7 +196,7 @@ export const es = {
   'social.noComments': 'Sin comentarios todavía.',
   'social.reportSent': 'Reporte enviado a moderación.',
   'social.copyLink': 'Copiar enlace de la publicación',
-  'social.copied': 'Enlace de perfil copiado.',
+  'social.copied': 'Enlace copiado',
   'social.copyError': 'No se pudo copiar el enlace.',
   'social.delete': 'Eliminar publicación',
   'social.deleteTitle': 'Eliminar publicación',
@@ -261,7 +261,7 @@ export const es = {
   'dashboard.pending': 'Sacrificios pendientes',
   'dashboard.allDone': 'Todo completado. Descansa, iniciado.',
   'dashboard.noRituals': 'No hay rituales. Visita el Grimorio.',
-  'dashboard.essence': 'Esencia total',
+  'dashboard.essence': 'Esencia disponible',
   'dashboard.active': 'Rituales activos',
   'dashboard.bestStreak': 'Mejor racha',
   'dashboard.inventory': 'Inventario',
@@ -509,7 +509,7 @@ export const es = {
   'productivity.completedCount.other': '{count} completados',
   'habits.streakLabel.one': 'Racha actual: {count}',
   'habits.streakLabel.other': 'Racha actual: {count}',
-  'habits.summary': '{pending} pendientes · {completed} completados',
+  'habits.summary': '{pending} · {completed}',
   'habits.archivePrompt':
     '¿Archivar «{name}»? Dejará de aparecer, pero su historial se conserva en tus estadísticas.',
   'social.likesLabel.one': '{count} me gusta',
@@ -610,7 +610,7 @@ export const es = {
   'landing.rituals.copy':
     'Define tus rituales, complétalos y mira cómo la racha sostiene lo que prometiste. Si fallas, el altar lo sabe.',
   'landing.rituals.frame': 'Rituales · Hoy',
-  'landing.rituals.essenceToday': '+45 esencia hoy',
+  'landing.rituals.essenceToday': '+25 esencia hoy',
   'landing.goals.eyebrow': '02 · Objetivos',
   'landing.goals.title': 'Una meta sin barra es un deseo.',
   'landing.goals.copy':
@@ -683,4 +683,8 @@ export const es = {
   'achievements.progressLabel': 'Progreso de {name}',
   'analytics.tableCaption': 'Datos del gráfico: {title}',
   'analytics.tableLabel': 'Etiqueta',
+  'habits.pendingCount.one': '{count} pendiente',
+  'habits.pendingCount.other': '{count} pendientes',
+  'habits.completedCount.one': '{count} completado',
+  'habits.completedCount.other': '{count} completados',
 } as const
