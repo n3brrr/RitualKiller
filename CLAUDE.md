@@ -24,7 +24,7 @@ Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_
 
 ## Architecture
 
-Client-only React 19 + TypeScript SPA (Vite, Tailwind 3, React Router 7, TanStack Query). There is no custom backend: Supabase provides auth, Postgres, authorization and Edge Functions. The `@` alias maps to `src/`.
+Client-only React 19 + TypeScript SPA (Vite, Tailwind 4 with the theme in `src/styles/main.css`, React Router 7, TanStack Query). There is no custom backend: Supabase provides auth, Postgres, authorization and Edge Functions. The `@` alias maps to `src/`.
 
 **Layering (follow it when adding a feature):**
 `features/<domain>/pages/*Page.tsx` (lazy-loaded with `lazyWithRetry` in `src/App.tsx`) → `hooks/use*.ts` (TanStack Query wrappers; mutations invalidate related keys such as `rituals`, `profile`, `goals`, `achievements`, `stats`, `notifications`, keyed by `userId`) → `services/*Service.ts` (the only place that talks to `supabase`, maps DB rows to `src/types`) → Supabase. Shared UI lives in `components/` (`ui/` primitives such as `Button`, `IconButton`, `Input`, `Card`, `Alert`, `PageHeader`, `Modal`, `ConfirmDialog`, `FormField`, `ProgressBar`, `Avatar`, `ToastProvider`), pure helpers in `utils/` and static content in `data/` (achievement metrics, shop icons, difficulty colors, library keys).

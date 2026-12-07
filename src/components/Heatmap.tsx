@@ -92,7 +92,7 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
                     ? undefined
                     : tn('heatmap.cell', cell.count, { date: cell.date })
                 }
-                className={`h-2.5 w-2.5 rounded-sm sm:h-3 sm:w-3 ${
+                className={`h-2.5 w-2.5 rounded-xs sm:h-3 sm:w-3 ${
                   cell.future ? 'bg-transparent' : INTENSITY[level]
                 }`}
               />
@@ -106,7 +106,7 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
       >
         <span>{t('heatmap.less')}</span>
         {INTENSITY.map((className, index) => (
-          <span key={index} className={`h-2.5 w-2.5 rounded-sm ${className}`} />
+          <span key={index} className={`h-2.5 w-2.5 rounded-xs ${className}`} />
         ))}
         <span>{t('heatmap.more')}</span>
       </div>

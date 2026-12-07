@@ -473,7 +473,7 @@ export default function AdminPage() {
                     <summary className="min-h-11 cursor-pointer text-xs text-zinc-400 hover:text-zinc-200">
                       {t('admin.details')}
                     </summary>
-                    <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded bg-black p-2 text-xs text-zinc-400">
+                    <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-sm bg-black p-2 text-xs text-zinc-400">
                       {entry.stack}
                       {Object.keys(entry.context).length > 0 &&
                         `\n${JSON.stringify(entry.context, null, 2)}`}

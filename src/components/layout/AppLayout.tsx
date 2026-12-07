@@ -209,7 +209,7 @@ export const AppLayout: React.FC = () => {
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r border-zinc-900 bg-ritual-dark/95 backdrop-blur md:flex">
+      <aside className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r border-zinc-900 bg-ritual-dark/95 backdrop-blur-sm md:flex">
         <div className="flex items-center gap-2 p-4">
           <Skull className="h-8 w-8 shrink-0 text-ritual-accent" />
           <span className="min-w-0 flex-1 font-display text-lg font-semibold text-white">
@@ -300,7 +300,7 @@ export const AppLayout: React.FC = () => {
       </aside>
 
       {/* Mobile header */}
-      <header className="safe-pt fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-zinc-900 bg-ritual-dark/95 px-4 py-2 backdrop-blur md:hidden">
+      <header className="safe-pt fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-zinc-900 bg-ritual-dark/95 px-4 py-2 backdrop-blur-sm md:hidden">
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -356,7 +356,7 @@ export const AppLayout: React.FC = () => {
           <button
             type="button"
             aria-label={t('shell.closeMenu')}
-            className="absolute inset-0 animate-fade-in bg-black/80 backdrop-blur-sm"
+            className="absolute inset-0 animate-fade-in bg-black/80 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
           />
           <div
@@ -365,7 +365,7 @@ export const AppLayout: React.FC = () => {
             aria-modal="true"
             aria-label={t('shell.menu')}
             tabIndex={-1}
-            className="safe-pt absolute inset-y-0 left-0 w-[min(20rem,85vw)] animate-slide-in-left overflow-y-auto border-r border-zinc-800 bg-ritual-dark p-4 outline-none"
+            className="safe-pt absolute inset-y-0 left-0 w-[min(20rem,85vw)] animate-slide-in-left overflow-y-auto border-r border-zinc-800 bg-ritual-dark p-4 outline-hidden"
           >
             <div className="mb-6 flex items-center justify-between">
               <span className="font-semibold">{t('shell.menu')}</span>
@@ -427,7 +427,7 @@ export const AppLayout: React.FC = () => {
 
       {/* Mobile bottom nav */}
       <nav
-        className="safe-pb fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-zinc-900 bg-ritual-dark/95 px-2 pt-1 backdrop-blur md:hidden"
+        className="safe-pb fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-zinc-900 bg-ritual-dark/95 px-2 pt-1 backdrop-blur-sm md:hidden"
         aria-label={t('shell.quickLinks')}
       >
         {MOBILE_QUICK.map((item) => (

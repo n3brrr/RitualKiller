@@ -48,7 +48,7 @@ function Feature({
 }) {
   return (
     <section className="flex flex-col">
-      <h2 className="font-display text-2xl font-semibold leading-tight text-white md:text-3xl">
+      <h2 className="font-display text-2xl font-semibold leading-tight text-white md:text-3xl md:leading-9">
         {title}
       </h2>
       <p className="mb-6 mt-3 max-w-md flex-1 text-zinc-400">{copy}</p>
@@ -105,7 +105,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-ritual-black text-zinc-100">
-      <header className="safe-pt fixed inset-x-0 top-0 z-50 border-b border-zinc-900 bg-ritual-dark/90 backdrop-blur">
+      <header className="safe-pt fixed inset-x-0 top-0 z-50 border-b border-zinc-900 bg-ritual-dark/90 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <Link
             to="/"
@@ -129,7 +129,7 @@ export default function LandingPage() {
 
       <main>
         <section className="mx-auto max-w-6xl animate-fade-in px-5 pb-16 pt-28 md:pb-24 md:pt-32">
-          <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
+          <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] text-white sm:text-5xl sm:leading-none md:text-6xl">
             {t('landing.headline')}
             <span className="mt-2 block text-ritual-accent">
               {t('landing.headlineAccent')}
@@ -213,7 +213,7 @@ export default function LandingPage() {
                 {HEATMAP.map((level, index) => (
                   <span
                     key={index}
-                    className={`aspect-square rounded-sm ${HEATMAP_STYLES[level]}`}
+                    className={`aspect-square rounded-xs ${HEATMAP_STYLES[level]}`}
                   />
                 ))}
               </div>
