@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/format'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
@@ -171,7 +172,9 @@ export default function ProfilePage() {
             <dt className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
               {stat.icon} {stat.label}
             </dt>
-            <dd className="tabular-nums text-2xl text-white">{stat.value}</dd>
+            <dd className="tabular-nums text-2xl text-white">
+              {formatNumber(stat.value, locale)}
+            </dd>
           </Card>
         ))}
       </dl>

@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/format'
 import { useState } from 'react'
 import { Check, Zap } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
@@ -24,7 +25,7 @@ export default function ShopPage() {
     error,
     refetch,
   } = useShop()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const toast = useToast()
   const [selected, setSelected] = useState<string | null>(null)
   // Purchases spend hundreds or thousands of essence: always confirm first.
@@ -80,7 +81,7 @@ export default function ShopPage() {
         actions={
           <p className="inline-flex min-h-11 items-center gap-2 text-lg tabular-nums text-white">
             <Zap size={18} className="text-zinc-400" aria-hidden="true" />
-            {user.essence}
+            {formatNumber(user.essence, locale)}
           </p>
         }
       />
@@ -111,7 +112,7 @@ export default function ShopPage() {
               <div className="mt-3 flex items-center justify-between gap-2">
                 <div className="text-xs text-zinc-400">
                   <span className="tabular-nums text-zinc-200">
-                    {item.cost}
+                    {formatNumber(item.cost, locale)}
                   </span>{' '}
                   {t('dashboard.essenceUnit')}
                   {owned > 0 && !ownedForever && (
@@ -148,8 +149,11 @@ export default function ShopPage() {
           confirmItem
             ? t('shop.confirmPrompt', {
                 name: confirmItem.name,
-                cost: confirmItem.cost,
-                remaining: user.essence - confirmItem.cost,
+                cost: formatNumber(confirmItem.cost, locale),
+                remaining: formatNumber(
+                  user.essence - confirmItem.cost,
+                  locale,
+                ),
               })
             : ''
         }

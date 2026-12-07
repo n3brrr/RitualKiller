@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/format'
 import { Flame } from 'lucide-react'
 import type { Ritual, RitualLog } from '@/types'
 import { Card } from '@/components/ui/Card'
@@ -17,7 +18,7 @@ export function ProductivityMetrics({
   logs,
   essence,
 }: ProductivityMetricsProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   // Totals come from the server: the client only holds a window of history.
   const { stats } = useStats()
   const bestStreak = Math.max(
@@ -31,10 +32,10 @@ export function ProductivityMetrics({
   const cards = [
     {
       label: t('dashboard.bestStreak'),
-      value: bestStreak,
+      value: formatNumber(bestStreak, locale),
       icon: <Flame size={18} className="text-orange-400" aria-hidden="true" />,
     },
-    { label: t('dashboard.essence'), value: essence },
+    { label: t('dashboard.essence'), value: formatNumber(essence, locale) },
     { label: t('productivity.weekly'), value: `${week}%` },
     { label: t('dashboard.active'), value: rituals.length },
   ]

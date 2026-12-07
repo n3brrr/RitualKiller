@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/format'
 import { Lock, Trophy, Unlock } from 'lucide-react'
 import { useAchievements } from '@/hooks/useAchievements'
 import {
@@ -108,7 +109,8 @@ export function AchievementsList() {
                       <div className="mt-3">
                         <div className="mb-1 flex justify-between text-xs text-zinc-400">
                           <span>
-                            {achievement.progress} / {achievement.target}
+                            {formatNumber(achievement.progress, locale)} /{' '}
+                            {formatNumber(achievement.target, locale)}
                           </span>
                           <span>{progress}%</span>
                         </div>

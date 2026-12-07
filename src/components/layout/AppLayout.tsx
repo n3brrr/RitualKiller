@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/format'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -277,8 +278,8 @@ export const AppLayout: React.FC = () => {
               <span>{t('shell.progress')}</span>
               <span>
                 {isTopRank
-                  ? user.lifetimeEssence
-                  : `${user.lifetimeEssence} / ${rank.next}`}
+                  ? formatNumber(user.lifetimeEssence, locale)
+                  : `${formatNumber(user.lifetimeEssence, locale)} / ${formatNumber(rank.next, locale)}`}
               </span>
             </div>
             <ProgressBar
@@ -328,11 +329,13 @@ export const AppLayout: React.FC = () => {
           </span>
           <span className="flex items-center gap-2 tabular-nums text-xs">
             <span
-              aria-label={t('shell.essenceLabel', { count: user.essence })}
+              aria-label={t('shell.essenceLabel', {
+                count: formatNumber(user.essence, locale),
+              })}
               className="inline-flex items-center gap-1 text-zinc-300"
             >
               <Zap size={16} aria-hidden="true" />
-              {user.essence}
+              {formatNumber(user.essence, locale)}
             </span>
             <span
               aria-label={t('shell.streakLabel', { count: bestStreak })}
