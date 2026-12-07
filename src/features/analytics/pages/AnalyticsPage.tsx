@@ -21,10 +21,7 @@ const AnalyticsPage = () => {
   const { t } = useI18n()
   return (
     <div className="space-y-6 animate-fade-in">
-      <PageHeader
-        title={t('analytics.title')}
-        subtitle={t('analytics.subtitle')}
-      />
+      <PageHeader title={t('analytics.title')} />
 
       {/* Renderiza el componente avanzado con fallback de carga */}
       <Suspense fallback={<Loading />}>

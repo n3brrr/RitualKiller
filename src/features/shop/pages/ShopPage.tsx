@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Zap } from 'lucide-react'
+import { Check, Zap } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
 import { useShop } from '@/hooks/useShop'
 import { rarityKeys, shopItemKey, useI18n } from '@/i18n'
@@ -114,29 +114,28 @@ export default function ShopPage() {
                     {item.cost}
                   </span>{' '}
                   {t('dashboard.essenceUnit')}
-                  {owned > 0 && (
+                  {owned > 0 && !ownedForever && (
                     <span className="ml-2 text-zinc-400">
-                      · {t('shop.owned')} {owned}
+                      · {t('shop.ownedCount', { count: owned })}
                     </span>
                   )}
                 </div>
-                <Button
-                  onClick={() =>
-                    setConfirmItem({ id: item.id, name, cost: item.cost })
-                  }
-                  disabled={
-                    cantAfford ||
-                    ownedForever ||
-                    isPurchasing ||
-                    selected === item.id
-                  }
-                >
-                  {selected === item.id
-                    ? t('shop.buying')
-                    : ownedForever
-                      ? t('shop.owned')
-                      : t('shop.buy')}
-                </Button>
+                {ownedForever ? (
+                  <p className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-300">
+                    <Check size={16} aria-hidden="true" /> {t('shop.owned')}
+                  </p>
+                ) : (
+                  <Button
+                    onClick={() =>
+                      setConfirmItem({ id: item.id, name, cost: item.cost })
+                    }
+                    disabled={
+                      cantAfford || isPurchasing || selected === item.id
+                    }
+                  >
+                    {selected === item.id ? t('shop.buying') : t('shop.buy')}
+                  </Button>
+                )}
               </div>
             </Card>
           )

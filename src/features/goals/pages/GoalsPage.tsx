@@ -143,7 +143,6 @@ export default function GoalsPage() {
     <div className="space-y-6">
       <PageHeader
         title={t('goals.title')}
-        subtitle={t('goals.subtitle')}
         actions={
           <Button
             onClick={() => (showCreator ? closeForm() : openCreator())}
