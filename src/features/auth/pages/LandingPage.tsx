@@ -86,9 +86,12 @@ const RITUALS: Array<{
 ]
 
 /** Five rows of a made-up history, steadier towards the end. */
-const HEATMAP = Array.from({ length: 70 }, (_, index) =>
-  Math.min(3, (index * 7 + (index % 5) * 3) % (index < 28 ? 3 : 5)),
-)
+const HEATMAP = Array.from({ length: 70 }, (_, index) => {
+  const roll = (index * 11 + 3) % 13
+  // Early days are patchy; later ones rarely stay empty.
+  if (roll < (index < 28 ? 7 : 2)) return 0
+  return 1 + (roll % 3)
+})
 
 const HEATMAP_STYLES = [
   'bg-zinc-900',

@@ -48,4 +48,12 @@ describe('LandingPage', () => {
     expect(screen.getAllByText('Ejemplo')).toHaveLength(5)
     expect(container.textContent).not.toMatch(/Comprar|Usar/)
   })
+
+  it('draws an example history that gets steadier towards the end', () => {
+    const { container } = show()
+    const cells = [...container.querySelectorAll('.aspect-square')]
+    const filled = (part: Element[]) =>
+      part.filter((cell) => !cell.classList.contains('bg-zinc-900')).length
+    expect(filled(cells.slice(-14))).toBeGreaterThan(filled(cells.slice(0, 14)))
+  })
 })
