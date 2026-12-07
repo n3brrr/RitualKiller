@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-pnpm 12 is the only supported package manager (Node 22+). CI runs `format:check → typecheck → lint → test → test:db → build` (`pnpm verify` runs the same locally).
+pnpm 12 is the only supported package manager (Node 22+). CI runs `format:check → typecheck → lint → test → test:db → build` (`pnpm verify` runs the same locally). It also builds and health-checks the Docker image and reviews new dependencies on pull requests; CodeQL runs in its own workflow. Actions are pinned to commit SHAs (Dependabot updates them).
 
 ```bash
 pnpm dev                 # Vite dev server on localhost:3000
