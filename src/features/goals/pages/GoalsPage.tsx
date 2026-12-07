@@ -9,6 +9,14 @@ import { addDays, daysUntil, toDateKey } from '@/utils/dates'
 import Loading from '@/components/animations/Loading'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { ErrorState } from '@/components/ui/ErrorState'
+import { Alert } from '@/components/ui/Alert'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { IconButton } from '@/components/ui/IconButton'
+import { Input } from '@/components/ui/Input'
+import { INPUT_CLASS } from '@/components/ui/inputClass'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { useToast } from '@/hooks/useToast'
 
 function emptyForm() {
   return {
@@ -25,6 +33,7 @@ export default function GoalsPage() {
     useGoals()
   const { rituals } = useRituals()
   const { t, tn, locale } = useI18n()
+  const toast = useToast()
 
   const [showCreator, setShowCreator] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
@@ -39,13 +48,11 @@ export default function GoalsPage() {
   if (isLoading) return <Loading />
   if (error) {
     return (
-      <div className="mx-auto max-w-3xl">
-        <ErrorState
-          title={t('goals.errorTitle')}
-          message={errorMessage(error, t)}
-          onRetry={() => void refetch()}
-        />
-      </div>
+      <ErrorState
+        title={t('goals.errorTitle')}
+        message={errorMessage(error, t)}
+        onRetry={() => void refetch()}
+      />
     )
   }
 
@@ -125,7 +132,7 @@ export default function GoalsPage() {
     try {
       await removeGoal(deleteTarget.id)
     } catch (deleteError) {
-      setFormError(errorMessage(deleteError, t))
+      toast.error(errorMessage(deleteError, t))
     } finally {
       setDeleting(false)
       setDeleteTarget(null)
@@ -133,47 +140,34 @@ export default function GoalsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">
-            {t('goals.title')}
-          </h1>
-          <p className="text-sm text-zinc-400">{t('goals.subtitle')}</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => (showCreator ? closeForm() : openCreator())}
-          aria-expanded={showCreator}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 font-bold text-black hover:bg-emerald-400"
-        >
-          <Plus size={16} aria-hidden="true" />
-          {showCreator ? t('common.close') : t('goals.new')}
-        </button>
-      </header>
-
-      {formError && (
-        <p
-          role="alert"
-          className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400"
-        >
-          {formError}
-        </p>
-      )}
+    <div className="space-y-6">
+      <PageHeader
+        title={t('goals.title')}
+        actions={
+          <Button
+            onClick={() => (showCreator ? closeForm() : openCreator())}
+            aria-expanded={showCreator}
+          >
+            <Plus size={16} aria-hidden="true" />
+            {showCreator ? t('common.close') : t('goals.new')}
+          </Button>
+        }
+      />
 
       {showCreator && (
         <form
           onSubmit={handleCreate}
-          className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6"
+          className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4"
         >
-          <h2 className="font-display text-lg font-bold text-white">
+          <h2 className="text-lg font-semibold text-white">
             {editingId ? t('goals.editTitle') : t('goals.new')}
           </h2>
+          {formError && <Alert tone="error">{formError}</Alert>}
           <label className="block">
-            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <span className="mb-1 block text-xs font-semibold text-zinc-400">
               {t('goals.titleLabel')}
             </span>
-            <input
+            <Input
               type="text"
               value={form.title}
               onChange={(event) =>
@@ -181,12 +175,11 @@ export default function GoalsPage() {
               }
               maxLength={120}
               required
-              className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <span className="mb-1 block text-xs font-semibold text-zinc-400">
               {t('goals.description')}
             </span>
             <textarea
@@ -196,16 +189,16 @@ export default function GoalsPage() {
               }
               maxLength={500}
               rows={2}
-              className="w-full rounded-lg border border-zinc-700 bg-black px-4 py-2 text-white outline-none focus:border-ritual-accent"
+              className={`${INPUT_CLASS} py-2`}
             />
           </label>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="mb-1 block text-xs font-semibold text-zinc-400">
                 {t('goals.targetDate')}
               </span>
-              <input
+              <Input
                 type="date"
                 value={form.targetDate}
                 min={editingId ? undefined : toDateKey()}
@@ -213,15 +206,14 @@ export default function GoalsPage() {
                   setForm({ ...form, targetDate: event.target.value })
                 }
                 required
-                className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent"
               />
             </label>
 
             <label className="block">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="mb-1 block text-xs font-semibold text-zinc-400">
                 {t('goals.targetValue')}
               </span>
-              <input
+              <Input
                 type="number"
                 min={1}
                 max={10000}
@@ -232,13 +224,12 @@ export default function GoalsPage() {
                     targetValue: Math.max(1, Number(event.target.value)),
                   })
                 }
-                className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent"
               />
             </label>
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <legend className="mb-2 text-xs font-semibold text-zinc-400">
               {t('goals.linked')}
             </legend>
             <p className="mb-2 text-xs text-zinc-400">
@@ -267,36 +258,32 @@ export default function GoalsPage() {
             </div>
           </fieldset>
 
-          <button
+          <Button
             type="submit"
             disabled={isSaving}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent px-5 font-bold text-black hover:bg-emerald-400 disabled:opacity-50 sm:w-auto"
+            className="w-full sm:w-auto"
           >
             {isSaving
               ? t('common.saving')
               : editingId
                 ? t('common.save')
                 : t('common.create')}
-          </button>
+          </Button>
         </form>
       )}
 
       {goals.length === 0 ? (
         <div className="rounded-xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-400">
           <Target
-            className="mx-auto mb-3 text-ritual-accent/60"
-            size={28}
+            className="mx-auto mb-3 text-zinc-500"
+            size={40}
             aria-hidden="true"
           />
           <p>{t('goals.empty')}</p>
           {!showCreator && (
-            <button
-              type="button"
-              onClick={openCreator}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-bold text-black transition-colors hover:bg-emerald-400"
-            >
+            <Button onClick={openCreator} className="mt-4">
               <Plus size={16} aria-hidden="true" /> {t('goals.new')}
-            </button>
+            </Button>
           )}
         </div>
       ) : (
@@ -317,13 +304,12 @@ export default function GoalsPage() {
             })
 
             return (
-              <article
-                key={goal.id}
-                className="rounded-xl border border-zinc-800 bg-zinc-950 p-4"
-              >
+              <Card as="article" key={goal.id}>
                 <div className="mb-2 flex items-start justify-between gap-2">
-                  <div>
-                    <h2 className="font-bold text-white">{goal.title}</h2>
+                  <div className="min-w-0">
+                    <h2 className="break-words font-semibold text-white">
+                      {goal.title}
+                    </h2>
                     {goal.description && (
                       <p className="mt-1 text-sm text-zinc-400">
                         {goal.description}
@@ -331,22 +317,19 @@ export default function GoalsPage() {
                     )}
                   </div>
                   <div className="flex shrink-0">
-                    <button
-                      type="button"
+                    <IconButton
+                      label={t('goals.editLabel', { name: goal.title })}
                       onClick={() => openEditor(goal)}
-                      aria-label={t('goals.editLabel', { name: goal.title })}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 hover:text-white"
                     >
                       <Pencil size={16} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
+                    </IconButton>
+                    <IconButton
+                      label={`${t('common.delete')} ${goal.title}`}
+                      tone="danger"
                       onClick={() => handleDelete(goal.id, goal.title)}
-                      aria-label={`${t('common.delete')} ${goal.title}`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 hover:text-red-500"
                     >
                       <Trash2 size={16} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   </div>
                 </div>
 
@@ -363,9 +346,9 @@ export default function GoalsPage() {
                   className="h-2"
                 />
 
-                <div className="mt-3 flex flex-wrap gap-3 text-xs uppercase tracking-wider text-zinc-400">
+                <div className="mt-3 flex flex-wrap gap-3 text-xs text-zinc-400">
                   <span className="inline-flex items-center gap-1">
-                    <Calendar size={12} aria-hidden="true" /> {targetDate}
+                    <Calendar size={16} aria-hidden="true" /> {targetDate}
                   </span>
                   <span className={remaining < 0 ? 'text-red-400' : ''}>
                     {remaining >= 0
@@ -373,13 +356,13 @@ export default function GoalsPage() {
                       : tn('goals.daysOverdue', Math.abs(remaining))}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Target size={12} aria-hidden="true" />{' '}
+                    <Target size={16} aria-hidden="true" />{' '}
                     {goal.ritual_ids.length === 0
                       ? t('goals.ritualsHint')
                       : tn('goals.linkedRituals', goal.ritual_ids.length)}
                   </span>
                 </div>
-              </article>
+              </Card>
             )
           })}
         </div>

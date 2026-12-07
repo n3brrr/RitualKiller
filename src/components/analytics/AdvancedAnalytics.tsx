@@ -14,9 +14,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { Calendar, Download, TrendingUp, Target } from 'lucide-react'
+import { Download, TrendingUp, Target } from 'lucide-react'
 import { useRituals } from '@/hooks/useRituals'
 import { difficultyKeys, useI18n } from '@/i18n'
+import { DIFFICULTY_COLORS } from '@/data/difficulty'
 import { errorMessage } from '@/lib/errors'
 import {
   buildDailySeries,
@@ -29,9 +30,10 @@ import { downloadFile, exportToCSV } from '@/utils/exportImport'
 import { csvLabels } from '@/utils/csvLabels'
 import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 
 const RANGES = [7, 30, 90] as const
-const COLORS = ['#22c55e', '#eab308', '#ef4444']
 
 export function AdvancedAnalytics() {
   const { rituals, archivedRituals, logs, isLoading, error, refetch } =
@@ -103,7 +105,7 @@ export function AdvancedAnalytics() {
               type="button"
               onClick={() => setRange(value)}
               aria-pressed={range === value}
-              className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${
+              className={`min-h-11 rounded-lg border px-4 text-sm font-semibold ${
                 range === value
                   ? 'border-ritual-accent bg-ritual-accent/10 text-ritual-accent'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white'
@@ -113,45 +115,33 @@ export function AdvancedAnalytics() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={handleExport}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 text-sm font-bold text-zinc-300 hover:border-ritual-accent hover:text-ritual-accent"
-        >
-          <Download size={16} aria-hidden="true" /> {t('common.export')} CSV
-        </button>
+        <Button variant="secondary" onClick={handleExport}>
+          <Download size={16} aria-hidden="true" /> {t('analytics.exportCsv')}
+        </Button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
-            <Target size={14} aria-hidden="true" /> {t('analytics.rate')}
+      <div className="grid grid-cols-2 gap-3">
+        <Card>
+          <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
+            <Target size={16} aria-hidden="true" /> {t('analytics.rate')}
           </div>
-          <div className="font-mono text-2xl text-ritual-accent">
+          <div className="text-2xl tabular-nums text-white">
             {Math.round(completionRate)}%
           </div>
-        </div>
-        <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
-            <TrendingUp size={14} aria-hidden="true" />{' '}
+        </Card>
+        <Card>
+          <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
+            <TrendingUp size={16} aria-hidden="true" />{' '}
             {t('analytics.completed')}
           </div>
-          <div className="font-mono text-2xl text-white">
+          <div className="text-2xl tabular-nums text-white">
             {filteredLogs.length}
           </div>
-        </div>
-        <div className="col-span-2 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:col-span-1">
-          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-400">
-            <Calendar size={14} aria-hidden="true" /> {t('analytics.range')}
-          </div>
-          <div className="font-mono text-2xl text-white">
-            {tn('common.days', range)}
-          </div>
-        </div>
+        </Card>
       </div>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">
+      <Card as="section">
+        <h2 className="mb-4 text-sm font-semibold text-zinc-300">
           {t('analytics.daily')}
         </h2>
         <ChartTable
@@ -165,8 +155,8 @@ export function AdvancedAnalytics() {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={dailySeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-              <XAxis dataKey="label" stroke="#71717a" fontSize={11} />
-              <YAxis allowDecimals={false} stroke="#71717a" fontSize={11} />
+              <XAxis dataKey="label" stroke="#a1a1aa" fontSize={12} />
+              <YAxis allowDecimals={false} stroke="#a1a1aa" fontSize={12} />
               <Tooltip
                 contentStyle={{
                   background: '#09090b',
@@ -184,11 +174,11 @@ export function AdvancedAnalytics() {
             </LineChart>
           </ResponsiveContainer>
         </div>
-      </section>
+      </Card>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <Card as="section">
+          <h2 className="mb-4 text-sm font-semibold text-zinc-300">
             {t('analytics.weekday')}
           </h2>
           <ChartTable
@@ -202,8 +192,8 @@ export function AdvancedAnalytics() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekdaySeries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
-                <XAxis dataKey="name" stroke="#71717a" fontSize={11} />
-                <YAxis allowDecimals={false} stroke="#71717a" fontSize={11} />
+                <XAxis dataKey="name" stroke="#a1a1aa" fontSize={12} />
+                <YAxis allowDecimals={false} stroke="#a1a1aa" fontSize={12} />
                 <Tooltip
                   contentStyle={{
                     background: '#09090b',
@@ -219,10 +209,10 @@ export function AdvancedAnalytics() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </section>
+        </Card>
 
-        <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <Card as="section">
+          <h2 className="mb-4 text-sm font-semibold text-zinc-300">
             {t('analytics.byDifficulty')}
           </h2>
           {difficultySeries.length === 0 ? (
@@ -249,10 +239,10 @@ export function AdvancedAnalytics() {
                       outerRadius={80}
                       paddingAngle={3}
                     >
-                      {difficultySeries.map((entry, index) => (
+                      {difficultySeries.map((entry) => (
                         <Cell
-                          key={entry.name}
-                          fill={COLORS[index % COLORS.length]}
+                          key={entry.difficulty}
+                          fill={DIFFICULTY_COLORS[entry.difficulty]}
                         />
                       ))}
                     </Pie>
@@ -268,7 +258,7 @@ export function AdvancedAnalytics() {
               </div>
             </>
           )}
-        </section>
+        </Card>
       </div>
     </div>
   )

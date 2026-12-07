@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import type { RitualLog } from '@/types'
 import { useI18n } from '@/i18n'
 import { addDays, toDateKey } from '@/utils/dates'
@@ -48,6 +48,13 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
     return { cells: result, total: sum, activeDays: active }
   }, [logs])
 
+  // The year does not fit: start on the recent weeks, not on the oldest ones.
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth
+  }, [cells])
+
   const max = Math.max(1, ...cells.map((cell) => cell.count))
   const weekdayLabels = Array.from({ length: 7 }, (_, index) =>
     new Date(2024, 0, 1 + index).toLocaleDateString(locale, {
@@ -61,14 +68,17 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
         {t('heatmap.summary', { total, days: activeDays })}
       </p>
       <div className="flex gap-1" aria-hidden="true">
-        <div className="grid grid-rows-7 gap-1 pr-1 text-[10px] leading-none text-zinc-400">
+        <div className="grid grid-rows-7 gap-1 pr-1 text-xs leading-none text-zinc-400">
           {weekdayLabels.map((label, index) => (
             <span key={label} className="flex h-2.5 items-center sm:h-3">
               {index % 2 === 0 ? label : ''}
             </span>
           ))}
         </div>
-        <div className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-1">
+        <div
+          ref={scrollerRef}
+          className="grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-1"
+        >
           {cells.map((cell) => {
             const level =
               cell.count === 0
@@ -82,7 +92,7 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
                     ? undefined
                     : tn('heatmap.cell', cell.count, { date: cell.date })
                 }
-                className={`h-2.5 w-2.5 rounded-sm sm:h-3 sm:w-3 ${
+                className={`h-2.5 w-2.5 rounded-xs sm:h-3 sm:w-3 ${
                   cell.future ? 'bg-transparent' : INTENSITY[level]
                 }`}
               />
@@ -91,12 +101,12 @@ export function Heatmap({ logs }: { logs: RitualLog[] }) {
         </div>
       </div>
       <div
-        className="flex items-center justify-end gap-1 text-xs uppercase tracking-wider text-zinc-400"
+        className="flex items-center justify-end gap-1 text-xs text-zinc-400"
         aria-hidden="true"
       >
         <span>{t('heatmap.less')}</span>
         {INTENSITY.map((className, index) => (
-          <span key={index} className={`h-2.5 w-2.5 rounded-sm ${className}`} />
+          <span key={index} className={`h-2.5 w-2.5 rounded-xs ${className}`} />
         ))}
         <span>{t('heatmap.more')}</span>
       </div>

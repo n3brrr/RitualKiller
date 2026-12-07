@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/format'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -11,6 +12,7 @@ import {
   Shield,
   Crown,
   Zap,
+  ChartColumn,
   ShieldCheck,
   Package,
   Settings,
@@ -52,55 +54,55 @@ const NAV_ITEMS: NavItem[] = [
   {
     to: '/app/dashboard',
     labelKey: 'nav.dashboard',
-    icon: <LayoutDashboard size={20} />,
+    icon: <LayoutDashboard size={18} />,
     group: 'main',
   },
   {
     to: '/app/habits',
     labelKey: 'nav.habits',
-    icon: <CheckSquare size={20} />,
+    icon: <CheckSquare size={18} />,
     group: 'main',
   },
   {
     to: '/app/goals',
     labelKey: 'nav.goals',
-    icon: <Target size={20} />,
+    icon: <Target size={18} />,
     group: 'main',
   },
   {
     to: '/app/social',
     labelKey: 'nav.social',
-    icon: <Users size={20} />,
+    icon: <Users size={18} />,
     group: 'circle',
   },
   {
     to: '/app/shop',
     labelKey: 'nav.shop',
-    icon: <ShoppingBag size={20} />,
+    icon: <ShoppingBag size={18} />,
     group: 'circle',
   },
   {
     to: '/app/inventory',
     labelKey: 'nav.inventory',
-    icon: <Package size={20} />,
+    icon: <Package size={18} />,
     group: 'circle',
   },
   {
     to: '/app/analytics',
     labelKey: 'nav.analytics',
-    icon: <Zap size={20} />,
+    icon: <ChartColumn size={18} />,
     group: 'record',
   },
   {
     to: '/app/achievements',
     labelKey: 'nav.achievements',
-    icon: <Crown size={20} />,
+    icon: <Crown size={18} />,
     group: 'record',
   },
   {
     to: '/app/settings',
     labelKey: 'nav.settings',
-    icon: <Settings size={20} />,
+    icon: <Settings size={18} />,
     group: 'account',
   },
 ]
@@ -119,7 +121,6 @@ export const AppLayout: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [progressMounted, setProgressMounted] = useState(false)
   const menuRef = useFocusTrap<HTMLDivElement>(menuOpen, () =>
     setMenuOpen(false),
   )
@@ -127,10 +128,6 @@ export const AppLayout: React.FC = () => {
   useEffect(() => {
     setMenuOpen(false)
   }, [location.pathname])
-
-  useEffect(() => {
-    setProgressMounted(true)
-  }, [])
 
   useEffect(() => {
     if (user && user.locale !== locale) setLocale(user.locale)
@@ -183,17 +180,18 @@ export const AppLayout: React.FC = () => {
         {
           to: '/app/admin',
           labelKey: 'nav.admin' as const,
-          icon: <ShieldCheck size={20} />,
+          icon: <ShieldCheck size={18} />,
           group: 'account' as const,
         },
       ]
     : NAV_ITEMS
 
+  // 36 px rows with a mouse, 44 px wherever the pointer is a finger.
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `relative flex min-h-11 items-center gap-3 rounded-xl border px-4 py-2.5 transition-colors ${
+    `relative flex min-h-11 items-center gap-3 rounded-lg border px-4 transition-colors md:[@media(pointer:fine)]:min-h-9 ${
       isActive
-        ? 'border-ritual-accent/20 bg-ritual-accent/10 text-ritual-accent before:absolute before:left-0 before:top-1/2 before:h-6 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-ritual-accent'
-        : 'border-transparent text-zinc-400 hover:border-ritual-accent/30 hover:bg-zinc-900 hover:text-zinc-200'
+        ? 'border-ritual-accent/20 bg-ritual-accent/10 text-ritual-accent before:absolute before:left-0 before:top-1/2 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-ritual-accent'
+        : 'border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
     }`
 
   const handleLogout = async () => {
@@ -205,23 +203,23 @@ export const AppLayout: React.FC = () => {
     <div className="min-h-screen bg-ritual-black text-zinc-100 flex">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ritual-accent focus:px-4 focus:py-2 focus:font-bold focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ritual-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-black"
       >
         {t('shell.skipToContent')}
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r border-zinc-900 bg-ritual-dark/95 backdrop-blur md:flex">
-        <div className="flex items-center gap-3 p-6">
-          <Skull className="h-8 w-8 text-ritual-accent" />
-          <span className="flex-1 font-display text-xl font-bold tracking-wider text-white">
+      <aside className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r border-zinc-900 bg-ritual-dark/95 backdrop-blur-sm md:flex">
+        <div className="flex items-center gap-2 p-4">
+          <Skull className="h-8 w-8 shrink-0 text-ritual-accent" />
+          <span className="min-w-0 flex-1 font-display text-lg font-semibold text-white">
             RitualKiller
           </span>
           <NotificationBell />
         </div>
 
         <nav
-          className="flex-1 space-y-4 overflow-y-auto px-4 pb-2"
+          className="flex-1 space-y-3 overflow-y-auto px-4 pb-2"
           aria-label={t('shell.primaryNav')}
         >
           {NAV_GROUPS.map((group) => {
@@ -229,10 +227,10 @@ export const AppLayout: React.FC = () => {
             if (items.length === 0) return null
             return (
               <div key={group.id}>
-                <p className="mb-1 px-4 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                <p className="mb-1 px-4 text-xs font-semibold text-zinc-400">
                   {t(group.labelKey)}
                 </p>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {items.map((item) => (
                     <NavLink key={item.to} to={item.to} className={navClass}>
                       {item.icon}
@@ -245,10 +243,10 @@ export const AppLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="border-t border-zinc-900 bg-zinc-950/30 p-4">
+        <div className="border-t border-zinc-900 px-4 py-3">
           <NavLink
             to={`/app/profile/${encodeURIComponent(user.username)}`}
-            className="mb-3 flex items-center gap-3 rounded-lg p-2 hover:bg-zinc-900/50"
+            className="mb-2 flex items-center gap-3 rounded-lg p-1 hover:bg-zinc-900/50"
           >
             <Avatar
               name={user.username}
@@ -256,74 +254,53 @@ export const AppLayout: React.FC = () => {
               shadow={user.inventory.includes('shadow_amulet')}
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-sm font-bold text-zinc-100">
+              <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
                 <span className="truncate">{user.username}</span>
                 {user.isAdmin && (
-                  <span className="flex items-center gap-1 rounded border border-yellow-500/30 bg-yellow-500/20 px-1.5 py-0.5 text-xs text-yellow-500">
-                    <Shield size={10} aria-hidden="true" />{' '}
+                  <span className="text-xs font-normal text-zinc-400">
                     {t('admin.roleAdmin')}
                   </span>
                 )}
               </div>
-              <div className="text-xs uppercase tracking-wider text-ritual-accent">
+              <div className="text-xs text-zinc-400">
                 {translateRank(user.rank, t)}
               </div>
             </div>
           </NavLink>
 
-          <div className="mb-3">
-            <div className="mb-1 flex justify-between text-xs uppercase tracking-wider text-zinc-400">
+          <div className="mb-2">
+            <div className="mb-1 flex justify-between text-xs tabular-nums text-zinc-400">
               <span>{t('shell.progress')}</span>
               <span>
                 {isTopRank
-                  ? user.lifetimeEssence
-                  : `${user.lifetimeEssence} / ${rank.next}`}
+                  ? formatNumber(user.lifetimeEssence, locale)
+                  : `${formatNumber(user.lifetimeEssence, locale)} / ${formatNumber(rank.next, locale)}`}
               </span>
             </div>
             <ProgressBar
               label={t('shell.rankProgress')}
               value={
-                progressMounted
-                  ? isTopRank
-                    ? rank.next - rank.current
-                    : user.lifetimeEssence - rank.current
-                  : 0
+                isTopRank
+                  ? rank.next - rank.current
+                  : user.lifetimeEssence - rank.current
               }
               max={rank.next - rank.current}
             />
-            {rituals.length > 0 && (
-              <div className="mt-3">
-                <div className="mb-1 flex justify-between text-xs uppercase tracking-wider text-zinc-400">
-                  <span>{t('dashboard.todayProgress')}</span>
-                  <span>
-                    {t('dashboard.todayCount', {
-                      done: doneToday,
-                      total: rituals.length,
-                    })}
-                  </span>
-                </div>
-                <ProgressBar
-                  label={t('dashboard.todayProgress')}
-                  value={doneToday}
-                  max={rituals.length}
-                />
-              </div>
-            )}
           </div>
 
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="flex min-h-11 w-full items-center gap-2 border-t border-zinc-800/50 pt-2 text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:text-red-500"
+            className="flex min-h-11 w-full items-center gap-2 px-1 text-xs text-zinc-400 transition-colors hover:text-red-400 md:[@media(pointer:fine)]:min-h-9"
           >
-            <LogOut size={14} />
+            <LogOut size={16} />
             <span>{t('auth.logout')}</span>
           </button>
         </div>
       </aside>
 
       {/* Mobile header */}
-      <header className="safe-pt fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-zinc-900 bg-ritual-dark/95 px-4 py-2 backdrop-blur md:hidden">
+      <header className="safe-pt fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-zinc-900 bg-ritual-dark/95 px-4 py-2 backdrop-blur-sm md:hidden">
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -331,31 +308,33 @@ export const AppLayout: React.FC = () => {
           aria-expanded={menuOpen}
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
         >
-          <Menu size={22} />
+          <Menu size={18} />
         </button>
         <NavLink
           to="/app/dashboard"
           className="flex min-w-0 flex-col items-center gap-0.5"
         >
           <span className="flex items-center gap-2">
-            <Skull className="text-ritual-accent" size={22} />
-            <span className="font-display text-sm font-bold uppercase tracking-widest">
+            <Skull className="text-ritual-accent" size={18} />
+            <span className="font-display text-sm font-semibold">
               RitualKiller
             </span>
           </span>
-          <span className="flex items-center gap-2 font-mono text-[11px]">
+          <span className="flex items-center gap-2 tabular-nums text-xs">
             <span
-              aria-label={t('shell.essenceLabel', { count: user.essence })}
-              className="inline-flex items-center gap-1 text-ritual-accent"
+              aria-label={t('shell.essenceLabel', {
+                count: formatNumber(user.essence, locale),
+              })}
+              className="inline-flex items-center gap-1 text-zinc-300"
             >
-              <Zap size={11} aria-hidden="true" />
-              {user.essence}
+              <Zap size={16} aria-hidden="true" />
+              {formatNumber(user.essence, locale)}
             </span>
             <span
               aria-label={t('shell.streakLabel', { count: bestStreak })}
-              className="inline-flex items-center gap-1 text-yellow-500"
+              className="inline-flex items-center gap-1 text-orange-400"
             >
-              <Flame size={11} aria-hidden="true" />
+              <Flame size={16} aria-hidden="true" />
               {bestStreak}
             </span>
             {rituals.length > 0 && (
@@ -377,7 +356,7 @@ export const AppLayout: React.FC = () => {
           <button
             type="button"
             aria-label={t('shell.closeMenu')}
-            className="absolute inset-0 animate-fade-in bg-black/80 backdrop-blur-sm"
+            className="absolute inset-0 animate-fade-in bg-black/80 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
           />
           <div
@@ -386,12 +365,10 @@ export const AppLayout: React.FC = () => {
             aria-modal="true"
             aria-label={t('shell.menu')}
             tabIndex={-1}
-            className="safe-pt absolute inset-y-0 left-0 w-[min(20rem,85vw)] animate-slide-in-left overflow-y-auto border-r border-zinc-800 bg-ritual-dark p-4 outline-none"
+            className="safe-pt absolute inset-y-0 left-0 w-[min(20rem,85vw)] animate-slide-in-left overflow-y-auto border-r border-zinc-800 bg-ritual-dark p-4 outline-hidden"
           >
             <div className="mb-6 flex items-center justify-between">
-              <span className="font-display font-bold uppercase tracking-widest">
-                {t('shell.menu')}
-              </span>
+              <span className="font-semibold">{t('shell.menu')}</span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
@@ -399,7 +376,7 @@ export const AppLayout: React.FC = () => {
                 data-autofocus
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
             <nav className="space-y-4" aria-label={t('shell.mobileMenu')}>
@@ -408,7 +385,7 @@ export const AppLayout: React.FC = () => {
                 if (items.length === 0) return null
                 return (
                   <div key={group.id}>
-                    <p className="mb-1 px-4 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                    <p className="mb-1 px-4 text-xs font-semibold text-zinc-400">
                       {t(group.labelKey)}
                     </p>
                     <div className="space-y-1">
@@ -450,7 +427,7 @@ export const AppLayout: React.FC = () => {
 
       {/* Mobile bottom nav */}
       <nav
-        className="safe-pb fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-zinc-900 bg-ritual-dark/95 px-2 pt-1 backdrop-blur md:hidden"
+        className="safe-pb fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-zinc-900 bg-ritual-dark/95 px-2 pt-1 backdrop-blur-sm md:hidden"
         aria-label={t('shell.quickLinks')}
       >
         {MOBILE_QUICK.map((item) => (
@@ -465,9 +442,7 @@ export const AppLayout: React.FC = () => {
             }
           >
             {item.icon}
-            <span className="text-[11px] uppercase tracking-wide">
-              {t(item.labelKey)}
-            </span>
+            <span className="text-xs">{t(item.labelKey)}</span>
           </NavLink>
         ))}
         <button
@@ -480,18 +455,18 @@ export const AppLayout: React.FC = () => {
             menuOpen ? 'text-ritual-accent' : 'text-zinc-400'
           }`}
         >
-          <Menu size={20} />
-          <span className="text-[11px] uppercase tracking-wide">
-            {t('nav.more')}
-          </span>
+          <Menu size={18} />
+          <span className="text-xs">{t('nav.more')}</span>
         </button>
       </nav>
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-20 sm:px-6 md:ml-64 md:px-8 md:pb-10 md:pt-8"
+        className="min-w-0 flex-1 px-4 pb-28 pt-20 sm:px-6 md:ml-64 md:px-8 md:pb-10 md:pt-8"
       >
-        <Outlet />
+        <div className="mx-auto w-full max-w-5xl">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

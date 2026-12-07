@@ -13,6 +13,7 @@ export interface WeekdayPoint {
 }
 
 export interface DifficultyPoint {
+  difficulty: Difficulty
   name: string
   Completions: number
 }
@@ -53,10 +54,11 @@ export function buildWeekdaySeries(
     const [year, month, day] = log.date.slice(0, 10).split('-').map(Number)
     if (!year || !month || !day) continue
     const weekday = new Date(year, month - 1, day).getDay()
-    counts.set(weekday, (counts.get(weekday) ?? 0) + 1)
+    const index = (weekday + 6) % 7 // Monday first, like the heatmap
+    counts.set(index, (counts.get(index) ?? 0) + 1)
   }
   return Array.from({ length: 7 }, (_, index) => {
-    const name = new Date(2024, 0, 7 + index).toLocaleDateString(locale, {
+    const name = new Date(2024, 0, 1 + index).toLocaleDateString(locale, {
       weekday: 'short',
     })
     return {
@@ -84,6 +86,7 @@ export function buildDifficultySeries(
   return (Object.keys(counts) as Difficulty[])
     .filter((difficulty) => counts[difficulty] > 0)
     .map((difficulty) => ({
+      difficulty,
       name: label(difficulty),
       Completions: counts[difficulty],
     }))

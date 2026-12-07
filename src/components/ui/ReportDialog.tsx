@@ -1,5 +1,7 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { Modal } from './Modal'
+import { Button } from './Button'
+import { INPUT_CLASS } from './inputClass'
 import { useI18n } from '@/i18n'
 import { errorMessage } from '@/lib/errors'
 
@@ -58,29 +60,24 @@ export function ReportDialog({
       title={t('report.title')}
       footer={
         <>
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={isBusy}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-700 px-4 text-sm font-bold text-zinc-300 hover:border-zinc-500 disabled:opacity-50"
-          >
+          <Button variant="secondary" onClick={onClose} disabled={isBusy}>
             {t('common.cancel')}
-          </button>
-          <button
+          </Button>
+          <Button
             type="submit"
             form={formId}
+            variant="danger"
             disabled={isBusy}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-red-500 px-4 text-sm font-bold text-white hover:bg-red-400 disabled:opacity-50"
           >
             {isBusy ? t('report.sending') : t('report.submit')}
-          </button>
+          </Button>
         </>
       }
     >
       <form id={formId} onSubmit={handleSubmit}>
         <label
           htmlFor={`${formId}-reason`}
-          className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400"
+          className="mb-1 block text-xs font-semibold text-zinc-400"
         >
           {t('report.reason')}
         </label>
@@ -94,7 +91,7 @@ export function ReportDialog({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           placeholder={t('report.placeholder')}
-          className="w-full rounded-lg border border-zinc-700 bg-black px-3 py-2 text-sm text-white outline-none focus:border-ritual-accent"
+          className={`${INPUT_CLASS} py-2`}
         />
         <p className="mt-1 text-xs text-zinc-400">{t('report.hint')}</p>
         {error && (

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:22.21-alpine AS build
+FROM node:22.22-alpine AS build
 WORKDIR /app
 # Corepack cannot unpack pnpm 12 (no bin/pnpm.cjs), so install it with npm.
 # Keep the version in sync with "packageManager" in package.json.
@@ -14,7 +14,7 @@ ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
 RUN pnpm build
 
 # Runs as an unprivileged user (no root inside the container).
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html

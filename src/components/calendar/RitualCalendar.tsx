@@ -63,11 +63,11 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
 
   return (
     <section aria-label={t('calendar.label')}>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="font-display text-sm font-bold uppercase tracking-wider text-zinc-300">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2">
+        <h3 className="text-sm font-semibold text-zinc-300">
           {t('calendar.title')}
         </h3>
-        <div className="flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
             onClick={() => shiftMonth(-1)}
@@ -78,7 +78,7 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
           </button>
           <span
             aria-live="polite"
-            className="min-w-32 text-center text-xs uppercase tracking-wider text-zinc-400"
+            className="min-w-24 text-center text-xs text-zinc-400"
           >
             {monthLabel}
           </span>
@@ -104,7 +104,7 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
                 key={index}
                 scope="col"
                 abbr={weekdayNames[index]}
-                className="pb-1 text-xs font-bold uppercase text-zinc-400"
+                className="pb-1 text-xs font-semibold text-zinc-400"
               >
                 {day}
               </th>
@@ -131,7 +131,7 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
                   <td
                     key={dateKey}
                     aria-current={isToday ? 'date' : undefined}
-                    className={`relative aspect-square rounded-md border p-0 align-middle text-xs ${
+                    className={`relative h-10 rounded-md border p-0 pt-1.5 align-top text-xs ${
                       isToday ? 'border-ritual-accent/60' : 'border-zinc-900'
                     } ${completed > 0 ? 'bg-ritual-accent/10 text-zinc-100' : 'text-zinc-400'}`}
                   >

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useI18n } from '@/i18n'
+import { IconButton } from './IconButton'
 
 interface ModalProps {
   open: boolean
@@ -32,7 +33,7 @@ export function Modal({
     // (useFocusTrap) or the close button, so it is presentational for AT.
     <div
       role="presentation"
-      className="fixed inset-0 z-[90] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[90] flex items-end justify-center bg-black/70 backdrop-blur-xs sm:items-center sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -43,23 +44,15 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-zinc-800 bg-zinc-950 p-5 shadow-2xl outline-none sm:rounded-2xl"
+        className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-zinc-800 bg-zinc-950 p-5 shadow-2xl outline-hidden sm:rounded-2xl"
       >
         <div className="mb-4 flex items-start justify-between gap-3">
-          <h2
-            id={titleId}
-            className="font-display text-xl font-bold text-white"
-          >
+          <h2 id={titleId} className="text-xl font-semibold text-white">
             {title}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('common.close')}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
-          >
+          <IconButton label={t('common.close')} onClick={onClose}>
             <X size={18} aria-hidden="true" />
-          </button>
+          </IconButton>
         </div>
 
         <div className="text-sm text-zinc-400">{children}</div>

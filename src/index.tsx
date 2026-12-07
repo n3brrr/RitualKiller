@@ -5,13 +5,10 @@ import App from './App'
 import { I18nProvider } from './i18n/I18nProvider'
 import { ToastProvider } from './components/ui/ToastProvider'
 import { initObservability } from './lib/observability'
-import '@fontsource/cinzel/400.css'
-import '@fontsource/cinzel/700.css'
-import '@fontsource/cinzel/900.css'
-import '@fontsource/inter/300.css'
+import '@fontsource/cinzel/600.css'
 import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
-import '@fontsource/inter/800.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -1,3 +1,19 @@
+import {
+  CalendarCheck,
+  Crown,
+  Flame,
+  Gem,
+  Library,
+  Megaphone,
+  MessagesSquare,
+  ScrollText,
+  Skull,
+  Star,
+  Target,
+  Trophy,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Achievement, Rarity } from '../types'
 
 /**
@@ -16,7 +32,7 @@ export type AchievementMetric =
 
 export interface AchievementDefinition {
   id: string
-  icon: string
+  icon: LucideIcon
   rarity: Rarity
   target: number
   category: Achievement['category']
@@ -38,7 +54,7 @@ export const EMPTY_STATS: UserStats = {
 export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'ach-streak-7',
-    icon: '🔥',
+    icon: Flame,
     rarity: 'common',
     target: 7,
     category: 'streak',
@@ -46,7 +62,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-streak-30',
-    icon: '👑',
+    icon: Crown,
     rarity: 'rare',
     target: 30,
     category: 'streak',
@@ -54,7 +70,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-streak-100',
-    icon: '💀',
+    icon: Skull,
     rarity: 'legendary',
     target: 100,
     category: 'streak',
@@ -62,7 +78,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-essence-1000',
-    icon: '💎',
+    icon: Gem,
     rarity: 'common',
     target: 1000,
     category: 'essence',
@@ -70,7 +86,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-essence-10000',
-    icon: '⚡',
+    icon: Zap,
     rarity: 'rare',
     target: 10000,
     category: 'essence',
@@ -78,7 +94,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-essence-50000',
-    icon: '🌟',
+    icon: Star,
     rarity: 'legendary',
     target: 50000,
     category: 'essence',
@@ -86,7 +102,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-rituals-10',
-    icon: '📜',
+    icon: ScrollText,
     rarity: 'common',
     target: 10,
     category: 'rituals',
@@ -94,7 +110,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-rituals-50',
-    icon: '📚',
+    icon: Library,
     rarity: 'rare',
     target: 50,
     category: 'rituals',
@@ -102,7 +118,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-complete-100',
-    icon: '🏆',
+    icon: Trophy,
     rarity: 'rare',
     target: 100,
     category: 'rituals',
@@ -110,7 +126,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-social-first',
-    icon: '📢',
+    icon: Megaphone,
     rarity: 'common',
     target: 1,
     category: 'social',
@@ -118,7 +134,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-social-10',
-    icon: '📱',
+    icon: MessagesSquare,
     rarity: 'common',
     target: 10,
     category: 'social',
@@ -126,7 +142,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-perfect-week',
-    icon: '✨',
+    icon: CalendarCheck,
     rarity: 'rare',
     target: 7,
     category: 'special',
@@ -134,7 +150,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: 'ach-all-difficulties',
-    icon: '🎯',
+    icon: Target,
     rarity: 'rare',
     target: 3,
     category: 'special',

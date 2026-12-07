@@ -18,6 +18,9 @@ import {
 import Loading from '@/components/animations/Loading'
 import { PasswordField, TextField } from '@/components/ui/FormField'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Alert } from '@/components/ui/Alert'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 
 type Mode = 'login' | 'signup' | 'reset'
 
@@ -115,9 +118,7 @@ export default function LoginPage() {
         </div>
         <div className="mb-8 flex flex-col items-center gap-2 text-center">
           <Skull size={40} className="text-ritual-accent" aria-hidden="true" />
-          <h1 className="font-display text-2xl font-bold uppercase tracking-widest">
-            RitualKiller
-          </h1>
+          <h1 className="font-display text-2xl font-semibold">RitualKiller</h1>
           <p className="text-sm text-zinc-400">
             {mode === 'signup'
               ? t('auth.createAccount')
@@ -127,22 +128,16 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-5 sm:p-6">
+        <Card className="sm:p-6">
           {error && (
-            <p
-              role="alert"
-              className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400"
-            >
-              {error}
-            </p>
+            <div className="mb-4">
+              <Alert tone="error">{error}</Alert>
+            </div>
           )}
           {message && (
-            <p
-              role="status"
-              className="mb-4 rounded-lg border border-ritual-accent/30 bg-ritual-accent/10 p-3 text-sm text-ritual-accent"
-            >
-              {message}
-            </p>
+            <div className="mb-4">
+              <Alert tone="success">{message}</Alert>
+            </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-3" noValidate>
@@ -184,11 +179,7 @@ export default function LoginPage() {
               />
             )}
 
-            <button
-              type="submit"
-              disabled={busy}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent font-bold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
-            >
+            <Button type="submit" disabled={busy} className="w-full">
               {busy
                 ? t('common.loading')
                 : mode === 'signup'
@@ -196,7 +187,7 @@ export default function LoginPage() {
                   : mode === 'reset'
                     ? t('auth.sendLink')
                     : t('auth.login')}
-            </button>
+            </Button>
           </form>
 
           <div className="mt-4 flex flex-col items-center gap-1 text-sm text-zinc-400">
@@ -204,7 +195,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('reset')}
-                className="min-h-11 hover:text-ritual-accent"
+                className="min-h-11 hover:text-white"
               >
                 {t('auth.forgot')}
               </button>
@@ -212,7 +203,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => switchMode(mode === 'signup' ? 'login' : 'signup')}
-              className="min-h-11 hover:text-ritual-accent"
+              className="min-h-11 hover:text-white"
             >
               {mode === 'signup' ? t('auth.hasAccount') : t('auth.noAccount')}
             </button>
@@ -220,17 +211,17 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className="min-h-11 hover:text-ritual-accent"
+                className="min-h-11 hover:text-white"
               >
                 {t('common.back')}
               </button>
             )}
           </div>
-        </div>
+        </Card>
 
         <Link
           to="/"
-          className="mt-6 block min-h-11 text-center text-sm text-zinc-400 hover:text-ritual-accent"
+          className="mt-6 block min-h-11 text-center text-sm text-zinc-400 hover:text-white"
         >
           {t('common.back')}
         </Link>
