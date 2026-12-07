@@ -9,15 +9,17 @@ import { formatDateTime } from '@/utils/dates'
 import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
+import { Button } from '@/components/ui/Button'
+import { buttonClass } from '@/components/ui/buttonClass'
+import { Card } from '@/components/ui/Card'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { useToast } from '@/hooks/useToast'
 
 export default function InventoryPage() {
   const { items, quantities, buffs, isLoading, consume, error, refetch } =
     useShop()
   const { t, locale } = useI18n()
-  const [feedback, setFeedback] = useState<{
-    tone: 'success' | 'error'
-    text: string
-  } | null>(null)
+  const toast = useToast()
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [confirmUse, setConfirmUse] = useState<{
     id: string
@@ -27,46 +29,37 @@ export default function InventoryPage() {
   if (isLoading) return <Loading />
   if (error) {
     return (
-      <div className="mx-auto max-w-3xl">
-        <ErrorState
-          title={t('inventory.errorTitle')}
-          message={errorMessage(error, t)}
-          onRetry={() => void refetch()}
-        />
-      </div>
+      <ErrorState
+        title={t('inventory.errorTitle')}
+        message={errorMessage(error, t)}
+        onRetry={() => void refetch()}
+      />
     )
   }
 
   const handleConsume = async (itemId: string, name: string) => {
     setPendingId(itemId)
-    setFeedback(null)
     try {
       const result = await consume(itemId)
       if (!result.success) {
-        setFeedback({
-          tone: 'error',
-          text:
-            result.reason === 'not_owned'
-              ? t('inventory.notOwned')
-              : result.reason === 'nothing_to_restore'
-                ? t('inventory.nothingToRestore')
-                : result.reason === 'passive_item'
-                  ? t('inventory.passive')
-                  : t('inventory.useError'),
-        })
+        toast.error(
+          result.reason === 'not_owned'
+            ? t('inventory.notOwned')
+            : result.reason === 'nothing_to_restore'
+              ? t('inventory.nothingToRestore')
+              : result.reason === 'passive_item'
+                ? t('inventory.passive')
+                : t('inventory.useError'),
+        )
       } else {
-        setFeedback({
-          tone: 'success',
-          text: result.restored
+        toast.success(
+          result.restored
             ? t('inventory.usedWithRestored', { name, count: result.restored })
             : t('inventory.usedItem', { name }),
-        })
+        )
       }
     } catch (consumeError) {
-      setFeedback({
-        tone: 'error',
-        text: errorMessage(consumeError, t),
-      })
+      toast.error(errorMessage(consumeError, t))
     } finally {
       setPendingId(null)
     }
@@ -75,27 +68,11 @@ export default function InventoryPage() {
   const owned = items.filter((item) => (quantities[item.id] ?? 0) > 0)
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header>
-        <h1 className="flex items-center gap-2 font-display text-2xl font-semibold sm:text-3xl">
-          <Package className="text-ritual-accent" aria-hidden="true" />
-          {t('nav.inventory')}
-        </h1>
-        <p className="text-sm text-zinc-400">{t('inventory.subtitle')}</p>
-      </header>
-
-      {feedback && (
-        <p
-          role={feedback.tone === 'error' ? 'alert' : 'status'}
-          className={`rounded-lg border p-3 text-sm ${
-            feedback.tone === 'error'
-              ? 'border-red-500/30 bg-red-500/10 text-red-400'
-              : 'border-ritual-accent/30 bg-ritual-accent/10 text-ritual-accent'
-          }`}
-        >
-          {feedback.text}
-        </p>
-      )}
+    <div className="space-y-6">
+      <PageHeader
+        title={t('nav.inventory')}
+        subtitle={t('inventory.subtitle')}
+      />
 
       {buffs.length > 0 && (
         <section>
@@ -129,15 +106,12 @@ export default function InventoryPage() {
       {owned.length === 0 ? (
         <div className="rounded-xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-400">
           <Package
-            className="mx-auto mb-3 text-ritual-accent/60"
-            size={28}
+            className="mx-auto mb-3 text-zinc-500"
+            size={40}
             aria-hidden="true"
           />
           <p>{t('inventory.empty')}</p>
-          <Link
-            to="/app/shop"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400"
-          >
+          <Link to="/app/shop" className={buttonClass('primary', 'mt-4')}>
             <ShoppingBag size={16} aria-hidden="true" />{' '}
             {t('inventory.visitMarket')}
           </Link>
@@ -145,10 +119,7 @@ export default function InventoryPage() {
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {owned.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-xl border border-zinc-800 bg-zinc-950 p-4"
-            >
+            <Card as="article" key={item.id}>
               <div className="flex items-start gap-3">
                 <div className="text-3xl" aria-hidden="true">
                   {shopItemIcon(item.id)}
@@ -162,15 +133,15 @@ export default function InventoryPage() {
                   </p>
                   <p className="mt-1 text-xs text-zinc-400">
                     {t('inventory.quantity')}:{' '}
-                    <strong className="text-ritual-accent">
+                    <strong className="text-zinc-200">
                       {quantities[item.id]}
                     </strong>
                   </p>
                 </div>
               </div>
               {item.consumable ? (
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
                   onClick={() =>
                     setConfirmUse({
                       id: item.id,
@@ -178,19 +149,19 @@ export default function InventoryPage() {
                     })
                   }
                   disabled={pendingId === item.id}
-                  className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm font-semibold text-zinc-200 hover:border-ritual-accent hover:text-ritual-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-3 w-full"
                 >
                   <Zap size={16} aria-hidden="true" />{' '}
                   {pendingId === item.id
                     ? t('inventory.using')
                     : t('inventory.use')}
-                </button>
+                </Button>
               ) : (
-                <p className="mt-3 rounded-lg border border-ritual-accent/30 bg-ritual-accent/5 p-2 text-center text-xs font-semibold text-ritual-accent">
+                <p className="mt-3 text-center text-xs text-zinc-400">
                   {t('inventory.passive')}
                 </p>
               )}
-            </article>
+            </Card>
           ))}
         </div>
       )}

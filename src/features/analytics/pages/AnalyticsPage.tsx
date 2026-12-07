@@ -6,10 +6,11 @@
  * mostrando un indicador mientras se obtiene el módulo.
  */
 
-import React, { Suspense } from 'react'
+import { Suspense } from 'react'
 import { lazyWithRetry } from '@/lib/lazyWithRetry'
 import Loading from '@/components/animations/Loading'
 import { useI18n } from '@/i18n'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 // Carga diferida del componente avanzado de analíticas
 const AdvancedAnalytics = lazyWithRetry(
@@ -19,13 +20,11 @@ const AdvancedAnalytics = lazyWithRetry(
 const AnalyticsPage = () => {
   const { t } = useI18n()
   return (
-    <div className="space-y-8 animate-fade-in">
-      <header>
-        <h1 className="mb-1 font-display text-2xl font-semibold text-white sm:text-3xl">
-          {t('analytics.title')}
-        </h1>
-        <p className="text-sm text-zinc-400">{t('analytics.subtitle')}</p>
-      </header>
+    <div className="space-y-6 animate-fade-in">
+      <PageHeader
+        title={t('analytics.title')}
+        subtitle={t('analytics.subtitle')}
+      />
 
       {/* Renderiza el componente avanzado con fallback de carga */}
       <Suspense fallback={<Loading />}>

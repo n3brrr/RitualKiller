@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ShoppingBag, Zap } from 'lucide-react'
+import { Zap } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
 import { useShop } from '@/hooks/useShop'
 import { rarityKeys, shopItemKey, useI18n } from '@/i18n'
@@ -8,13 +8,10 @@ import { shopItemIcon } from '@/data/items'
 import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
-import type { Rarity } from '@/types'
-
-const RARITY_STYLES: Record<Rarity, string> = {
-  common: 'border-zinc-700 text-zinc-300',
-  rare: 'border-blue-500/40 text-blue-400',
-  legendary: 'border-yellow-500/40 text-yellow-400',
-}
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { useToast } from '@/hooks/useToast'
 
 export default function ShopPage() {
   const { user } = useAuth()
@@ -28,10 +25,7 @@ export default function ShopPage() {
     refetch,
   } = useShop()
   const { t } = useI18n()
-  const [feedback, setFeedback] = useState<{
-    tone: 'success' | 'error'
-    text: string
-  } | null>(null)
+  const toast = useToast()
   const [selected, setSelected] = useState<string | null>(null)
   // Purchases spend hundreds or thousands of essence: always confirm first.
   const [confirmItem, setConfirmItem] = useState<{
@@ -44,78 +38,52 @@ export default function ShopPage() {
   if (isLoading) return <Loading label={t('shop.loading')} />
   if (error) {
     return (
-      <div className="mx-auto max-w-4xl">
-        <ErrorState
-          title={t('shop.errorTitle')}
-          message={errorMessage(error, t)}
-          onRetry={() => void refetch()}
-        />
-      </div>
+      <ErrorState
+        title={t('shop.errorTitle')}
+        message={errorMessage(error, t)}
+        onRetry={() => void refetch()}
+      />
     )
   }
 
   const handlePurchase = async (itemId: string, name: string, cost: number) => {
     if (user.essence < cost) {
-      setFeedback({ tone: 'error', text: t('shop.insufficient') })
+      toast.error(t('shop.insufficient'))
       return
     }
-    setFeedback(null)
     setSelected(itemId)
     try {
       const result = await purchase(itemId)
       if (!result.success) {
-        setFeedback({
-          tone: 'error',
-          text:
-            result.reason === 'insufficient_essence'
-              ? t('shop.insufficient')
-              : result.reason === 'already_owned'
-                ? t('shop.alreadyOwned')
-                : t('shop.purchaseError'),
-        })
+        toast.error(
+          result.reason === 'insufficient_essence'
+            ? t('shop.insufficient')
+            : result.reason === 'already_owned'
+              ? t('shop.alreadyOwned')
+              : t('shop.purchaseError'),
+        )
       } else {
-        setFeedback({ tone: 'success', text: t('shop.acquired', { name }) })
+        toast.success(t('shop.acquired', { name }))
       }
     } catch (purchaseError) {
-      setFeedback({
-        tone: 'error',
-        text: errorMessage(purchaseError, t),
-      })
+      toast.error(errorMessage(purchaseError, t))
     } finally {
       setSelected(null)
     }
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="flex items-center gap-2 font-display text-2xl font-semibold sm:text-3xl">
-            <ShoppingBag className="text-ritual-accent" aria-hidden="true" />
-            {t('nav.shop')}
-          </h1>
-          <p className="text-sm text-zinc-400">{t('shop.subtitle')}</p>
-        </div>
-        <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2">
-          <Zap size={16} className="text-ritual-accent" aria-hidden="true" />
-          <span className="tabular-nums text-lg text-ritual-accent">
+    <div className="space-y-6">
+      <PageHeader
+        title={t('nav.shop')}
+        subtitle={t('shop.subtitle')}
+        actions={
+          <p className="inline-flex min-h-11 items-center gap-2 text-lg tabular-nums text-white">
+            <Zap size={18} className="text-zinc-400" aria-hidden="true" />
             {user.essence}
-          </span>
-        </div>
-      </header>
-
-      {feedback && (
-        <p
-          role={feedback.tone === 'error' ? 'alert' : 'status'}
-          className={`rounded-lg border p-3 text-sm ${
-            feedback.tone === 'error'
-              ? 'border-red-500/30 bg-red-500/10 text-red-400'
-              : 'border-ritual-accent/30 bg-ritual-accent/10 text-ritual-accent'
-          }`}
-        >
-          {feedback.text}
-        </p>
-      )}
+          </p>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {items.map((item) => {
@@ -125,23 +93,14 @@ export default function ShopPage() {
           const name = t(shopItemKey(item.id, 'name'))
 
           return (
-            <article
-              key={item.id}
-              className={`rounded-xl border bg-zinc-950 p-4 ${RARITY_STYLES[item.rarity]}`}
-            >
+            <Card as="article" key={item.id}>
               <div className="mb-2 flex items-start justify-between gap-2">
                 <div className="text-3xl" aria-hidden="true">
                   {shopItemIcon(item.id)}
                 </div>
-                <div className="flex flex-wrap justify-end gap-1">
-                  {!item.consumable && (
-                    <span className="rounded border border-zinc-800 px-2 py-0.5 text-xs text-zinc-400">
-                      {t('shop.permanent')}
-                    </span>
-                  )}
-                  <span className="rounded border border-zinc-800 px-2 py-0.5 text-xs text-zinc-400">
-                    {t(rarityKeys[item.rarity])}
-                  </span>
+                <div className="flex flex-wrap justify-end gap-3 text-xs text-zinc-400">
+                  {!item.consumable && <span>{t('shop.permanent')}</span>}
+                  <span>{t(rarityKeys[item.rarity])}</span>
                 </div>
               </div>
               <h2 className="font-semibold text-white">{name}</h2>
@@ -161,8 +120,7 @@ export default function ShopPage() {
                     </span>
                   )}
                 </div>
-                <button
-                  type="button"
+                <Button
                   onClick={() =>
                     setConfirmItem({ id: item.id, name, cost: item.cost })
                   }
@@ -172,16 +130,15 @@ export default function ShopPage() {
                     isPurchasing ||
                     selected === item.id
                   }
-                  className="inline-flex min-h-11 items-center rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {selected === item.id
                     ? t('shop.buying')
                     : ownedForever
                       ? t('shop.owned')
                       : t('shop.buy')}
-                </button>
+                </Button>
               </div>
-            </article>
+            </Card>
           )
         })}
       </div>

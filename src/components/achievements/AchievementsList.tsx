@@ -1,18 +1,18 @@
 import { Lock, Trophy, Unlock } from 'lucide-react'
 import { useAchievements } from '@/hooks/useAchievements'
-import { achievementKey, useI18n, type TranslationKey } from '@/i18n'
+import {
+  achievementKey,
+  rarityKeys,
+  useI18n,
+  type TranslationKey,
+} from '@/i18n'
 import { ProgressBar } from '@/components/ui/ProgressBar'
+import { Card } from '@/components/ui/Card'
 import { errorMessage } from '@/lib/errors'
 import { formatDateTime } from '@/utils/dates'
 import type { Achievement } from '@/types'
 import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
-
-const RARITY_STYLES = {
-  common: 'border-zinc-700 text-zinc-300',
-  rare: 'border-blue-500/40 text-blue-400',
-  legendary: 'border-yellow-500/40 text-yellow-400',
-} as const
 
 const CATEGORY_LABELS: Record<Achievement['category'], TranslationKey> = {
   streak: 'achievements.category.streak',
@@ -70,14 +70,7 @@ export function AchievementsList() {
                   )
 
                   return (
-                    <article
-                      key={achievement.id}
-                      className={`rounded-xl border bg-zinc-950 p-4 ${
-                        unlocked
-                          ? RARITY_STYLES[achievement.rarity]
-                          : 'border-zinc-900 opacity-80'
-                      }`}
-                    >
+                    <Card as="article" key={achievement.id}>
                       <div className="flex items-start gap-3">
                         <span className="text-2xl" aria-hidden="true">
                           {achievement.icon}
@@ -103,6 +96,9 @@ export function AchievementsList() {
                           </div>
                           <p className="mt-1 text-sm text-zinc-400">
                             {t(achievementKey(achievement.id, 'description'))}
+                          </p>
+                          <p className="mt-1 text-xs text-zinc-400">
+                            {t(rarityKeys[achievement.rarity])}
                           </p>
                         </div>
                       </div>
@@ -131,7 +127,7 @@ export function AchievementsList() {
                           </p>
                         )}
                       </div>
-                    </article>
+                    </Card>
                   )
                 })}
               </div>

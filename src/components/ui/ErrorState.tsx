@@ -1,5 +1,6 @@
 import { AlertCircle } from 'lucide-react'
 import { useI18n } from '@/i18n'
+import { Button } from './Button'
 
 interface ErrorStateProps {
   title: string
@@ -21,13 +22,9 @@ export function ErrorState({ title, message, onRetry }: ErrorStateProps) {
       />
       <h2 className="text-lg font-semibold text-white">{title}</h2>
       <p className="mt-1 text-sm text-red-400">{message}</p>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-zinc-700 px-4 text-sm text-zinc-200 transition-colors hover:border-ritual-accent hover:text-ritual-accent"
-      >
+      <Button variant="secondary" onClick={onRetry} className="mt-4">
         {t('common.retry')}
-      </button>
+      </Button>
     </div>
   )
 }

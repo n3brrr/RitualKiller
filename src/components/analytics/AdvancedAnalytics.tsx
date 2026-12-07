@@ -30,6 +30,8 @@ import { downloadFile, exportToCSV } from '@/utils/exportImport'
 import { csvLabels } from '@/utils/csvLabels'
 import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 
 const RANGES = [7, 30, 90] as const
 
@@ -113,44 +115,40 @@ export function AdvancedAnalytics() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={handleExport}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 text-sm font-semibold text-zinc-300 hover:border-ritual-accent hover:text-ritual-accent"
-        >
+        <Button variant="secondary" onClick={handleExport}>
           <Download size={16} aria-hidden="true" /> {t('analytics.exportCsv')}
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+        <Card>
           <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
-            <Target size={14} aria-hidden="true" /> {t('analytics.rate')}
+            <Target size={16} aria-hidden="true" /> {t('analytics.rate')}
           </div>
-          <div className="tabular-nums text-2xl text-ritual-accent">
+          <div className="text-2xl tabular-nums text-white">
             {Math.round(completionRate)}%
           </div>
-        </div>
-        <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+        </Card>
+        <Card>
           <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
-            <TrendingUp size={14} aria-hidden="true" />{' '}
+            <TrendingUp size={16} aria-hidden="true" />{' '}
             {t('analytics.completed')}
           </div>
-          <div className="tabular-nums text-2xl text-white">
+          <div className="text-2xl tabular-nums text-white">
             {filteredLogs.length}
           </div>
-        </div>
-        <div className="col-span-2 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:col-span-1">
+        </Card>
+        <Card className="col-span-2 sm:col-span-1">
           <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
-            <Calendar size={14} aria-hidden="true" /> {t('analytics.range')}
+            <Calendar size={16} aria-hidden="true" /> {t('analytics.range')}
           </div>
-          <div className="tabular-nums text-2xl text-white">
+          <div className="text-2xl tabular-nums text-white">
             {tn('common.days', range)}
           </div>
-        </div>
+        </Card>
       </div>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+      <Card as="section">
         <h2 className="mb-4 text-sm font-semibold text-zinc-300">
           {t('analytics.daily')}
         </h2>
@@ -184,10 +182,10 @@ export function AdvancedAnalytics() {
             </LineChart>
           </ResponsiveContainer>
         </div>
-      </section>
+      </Card>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+        <Card as="section">
           <h2 className="mb-4 text-sm font-semibold text-zinc-300">
             {t('analytics.weekday')}
           </h2>
@@ -219,9 +217,9 @@ export function AdvancedAnalytics() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </section>
+        </Card>
 
-        <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+        <Card as="section">
           <h2 className="mb-4 text-sm font-semibold text-zinc-300">
             {t('analytics.byDifficulty')}
           </h2>
@@ -268,7 +266,7 @@ export function AdvancedAnalytics() {
               </div>
             </>
           )}
-        </section>
+        </Card>
       </div>
     </div>
   )
