@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react'
+import { Suspense } from 'react'
 import { lazyWithRetry } from '@/lib/lazyWithRetry'
 import Loading from '@/components/animations/Loading'
 
@@ -8,11 +8,9 @@ const EnhancedSocial = lazyWithRetry(
 
 const SocialPage = () => {
   return (
-    <div className="max-w-2xl mx-auto">
-      <Suspense fallback={<Loading />}>
-        <EnhancedSocial />
-      </Suspense>
-    </div>
+    <Suspense fallback={<Loading />}>
+      <EnhancedSocial />
+    </Suspense>
   )
 }
 

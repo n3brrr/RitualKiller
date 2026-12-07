@@ -20,6 +20,12 @@ import { formatDateTime } from '@/utils/dates'
 import { ADMIN_USERS_PAGE } from '@/services/adminService'
 import Loading from '@/components/animations/Loading'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
+import { Alert } from '@/components/ui/Alert'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { IconButton } from '@/components/ui/IconButton'
+import { Input } from '@/components/ui/Input'
+import { PageHeader } from '@/components/ui/PageHeader'
 import type { AdminUser, Report } from '@/types'
 
 const SUSPENSION_DAYS = 7
@@ -115,35 +121,28 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
-          <ShieldCheck className="text-ritual-accent" aria-hidden="true" />
-          {t('admin.title')}
-        </h1>
-        <p className="text-sm text-zinc-400">{t('admin.subtitle')}</p>
-      </header>
+      <PageHeader title={t('admin.title')} subtitle={t('admin.subtitle')} />
 
       {(error || actionError) && (
-        <div
-          role="alert"
-          className="flex flex-col gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <span>
-            {error && !actionError && (
-              <strong className="mr-2">{t('admin.errorTitle')}</strong>
+        <Alert tone="error">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <span>
+              {error && !actionError && (
+                <strong className="mr-2">{t('admin.errorTitle')}</strong>
+              )}
+              {actionError ?? errorMessage(error, t)}
+            </span>
+            {error && (
+              <Button
+                variant="secondary"
+                onClick={refetch}
+                className="shrink-0"
+              >
+                {t('common.retry')}
+              </Button>
             )}
-            {actionError ?? errorMessage(error, t)}
-          </span>
-          {error && (
-            <button
-              type="button"
-              onClick={refetch}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-red-500/40 px-4 text-sm text-red-300 hover:bg-red-500/10"
-            >
-              {t('common.retry')}
-            </button>
-          )}
-        </div>
+          </div>
+        </Alert>
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
@@ -161,11 +160,11 @@ export default function AdminPage() {
         />
       </div>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-zinc-300">
+      <Card as="section">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-300">
           <AlertTriangle
             size={16}
-            className="text-yellow-500"
+            className="text-zinc-400"
             aria-hidden="true"
           />
           {t('admin.reports')} ({pendingReports.length})
@@ -184,7 +183,7 @@ export default function AdminPage() {
                 <p className="text-zinc-300">
                   <strong>{report.reporterName}</strong>: {report.reason}
                 </p>
-                <p className="text-xs uppercase tracking-wider text-zinc-400">
+                <p className="text-xs text-zinc-400">
                   {report.postId
                     ? t('admin.reportPost')
                     : t('admin.reportUser')}{' '}
@@ -194,7 +193,7 @@ export default function AdminPage() {
                   · {formatDateTime(report.createdAt, locale)}
                 </p>
                 {report.postId && (
-                  <blockquote className="whitespace-pre-wrap break-words rounded-lg border-l-2 border-yellow-500/50 bg-zinc-900/60 p-2 text-zinc-200">
+                  <blockquote className="whitespace-pre-wrap break-words rounded-lg border-l-2 border-zinc-700 bg-zinc-900/60 p-2 text-zinc-200">
                     {report.postContent ?? t('admin.postRemoved')}
                   </blockquote>
                 )}
@@ -206,7 +205,7 @@ export default function AdminPage() {
                         resolveReport({ id: report.id, status: 'resolved' }),
                       )
                     }
-                    icon={<Check size={14} aria-hidden="true" />}
+                    icon={<Check size={16} aria-hidden="true" />}
                     label={t('admin.resolve')}
                     disabled={busy}
                   />
@@ -216,7 +215,7 @@ export default function AdminPage() {
                         resolveReport({ id: report.id, status: 'dismissed' }),
                       )
                     }
-                    icon={<X size={14} aria-hidden="true" />}
+                    icon={<X size={16} aria-hidden="true" />}
                     label={t('admin.dismiss')}
                     disabled={busy}
                   />
@@ -224,7 +223,7 @@ export default function AdminPage() {
                     <ActionButton
                       tone="danger"
                       onClick={() => setPending({ kind: 'deletePost', report })}
-                      icon={<Trash2 size={14} aria-hidden="true" />}
+                      icon={<Trash2 size={16} aria-hidden="true" />}
                       label={t('admin.deletePost')}
                       disabled={busy}
                     />
@@ -243,7 +242,7 @@ export default function AdminPage() {
                             reportId: report.id,
                           })
                         }
-                        icon={<Ban size={14} aria-hidden="true" />}
+                        icon={<Ban size={16} aria-hidden="true" />}
                         label={
                           isSuspended(report.reportedSuspendedUntil)
                             ? t('admin.unsuspend')
@@ -257,11 +256,11 @@ export default function AdminPage() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+      <Card as="section">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-zinc-300">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
             <Users size={16} aria-hidden="true" /> {t('admin.users')} (
             {usersTotal})
           </h2>
@@ -272,7 +271,7 @@ export default function AdminPage() {
               className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
               aria-hidden="true"
             />
-            <input
+            <Input
               type="search"
               value={search}
               onChange={(event) => {
@@ -280,7 +279,7 @@ export default function AdminPage() {
                 setPage(0)
               }}
               placeholder={t('admin.searchUsers')}
-              className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black pl-9 pr-3 text-sm text-white outline-none focus:border-ritual-accent"
+              className="pl-9"
             />
           </label>
         </div>
@@ -288,7 +287,7 @@ export default function AdminPage() {
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">{t('admin.users')}</caption>
             <thead>
-              <tr className="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400">
+              <tr className="border-b border-zinc-800 text-xs text-zinc-400">
                 <th scope="col" className="py-2 pr-3">
                   {t('admin.tableUser')}
                 </th>
@@ -327,7 +326,7 @@ export default function AdminPage() {
                         </span>
                       )}
                     </td>
-                    <td className="py-2 pr-3 font-mono text-ritual-accent">
+                    <td className="py-2 pr-3 tabular-nums text-zinc-200">
                       {item.essence}
                     </td>
                     <td className="py-2 pr-3 text-zinc-400">
@@ -347,9 +346,9 @@ export default function AdminPage() {
                           }
                           icon={
                             item.isAdmin ? (
-                              <ShieldOff size={14} aria-hidden="true" />
+                              <ShieldOff size={16} aria-hidden="true" />
                             ) : (
-                              <ShieldCheck size={14} aria-hidden="true" />
+                              <ShieldCheck size={16} aria-hidden="true" />
                             )
                           }
                           label={
@@ -368,7 +367,7 @@ export default function AdminPage() {
                                 reportId: null,
                               })
                             }
-                            icon={<Ban size={14} aria-hidden="true" />}
+                            icon={<Ban size={16} aria-hidden="true" />}
                             label={
                               suspended
                                 ? t('admin.unsuspend')
@@ -389,34 +388,32 @@ export default function AdminPage() {
           className="mt-3 flex items-center justify-end gap-2 text-xs text-zinc-400"
           aria-label={t('admin.pagination')}
         >
-          <button
-            type="button"
+          <IconButton
+            label={t('admin.previous')}
             onClick={() => setPage((value) => Math.max(0, value - 1))}
             disabled={page === 0}
-            aria-label={t('admin.previous')}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-800 disabled:opacity-40"
+            className="border border-zinc-800"
           >
             <ChevronLeft size={16} aria-hidden="true" />
-          </button>
+          </IconButton>
           <span>
             {page + 1} / {pageCount}
           </span>
-          <button
-            type="button"
+          <IconButton
+            label={t('admin.next')}
             onClick={() =>
               setPage((value) => Math.min(pageCount - 1, value + 1))
             }
             disabled={page + 1 >= pageCount}
-            aria-label={t('admin.next')}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-800 disabled:opacity-40"
+            className="border border-zinc-800"
           >
             <ChevronRight size={16} aria-hidden="true" />
-          </button>
+          </IconButton>
         </nav>
-      </section>
+      </Card>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-zinc-300">
+      <Card as="section">
+        <h2 className="mb-3 text-sm font-semibold text-zinc-300">
           {t('admin.moderationLog')} ({moderationLog.length})
         </h2>
         {moderationLog.length === 0 ? (
@@ -436,25 +433,23 @@ export default function AdminPage() {
                     <>
                       {' · '}
                       {t('admin.moderationTarget')}{' '}
-                      <span className="font-mono">{entry.targetName}</span>
+                      <span>{entry.targetName}</span>
                     </>
                   )}
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-400">
                   {formatDateTime(entry.createdAt, locale)} ·{' '}
                   {t('admin.moderationBy')}{' '}
-                  <span className="font-mono normal-case">
-                    {entry.adminName ?? '—'}
-                  </span>
+                  <span>{entry.adminName ?? '—'}</span>
                 </p>
               </li>
             ))}
           </ul>
         )}
-      </section>
+      </Card>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-zinc-300">
+      <Card as="section">
+        <h2 className="mb-3 text-sm font-semibold text-zinc-300">
           {t('admin.lastErrors')} ({errorLogs.length})
         </h2>
         {errorLogs.length === 0 ? (
@@ -469,12 +464,9 @@ export default function AdminPage() {
                 className="rounded-lg border border-zinc-900 p-3 text-sm"
               >
                 <p className="break-words text-zinc-300">{entry.message}</p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-400">
                   {formatDateTime(entry.createdAt, locale)} ·{' '}
-                  {t('admin.errorUser')}:{' '}
-                  <span className="font-mono normal-case">
-                    {entry.userId ?? '—'}
-                  </span>
+                  {t('admin.errorUser')}: <span>{entry.userId ?? '—'}</span>
                 </p>
                 {(entry.stack || Object.keys(entry.context).length > 0) && (
                   <details className="mt-2">
@@ -492,19 +484,12 @@ export default function AdminPage() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
 
       <ConfirmDialog
         open={Boolean(dialog)}
         title={dialog ? t(dialog.title) : ''}
-        description={
-          dialog && (
-            <>
-              {t(dialog.prompt)}{' '}
-              <strong className="text-zinc-200">{dialog.name}</strong>?
-            </>
-          )
-        }
+        description={dialog && t(dialog.prompt, { name: dialog.name })}
         confirmLabel={t(dialog?.label ?? 'common.confirm')}
         destructive={pending?.kind !== 'unsuspend'}
         busy={busy}
@@ -577,7 +562,7 @@ function ActionButton({
 }) {
   const tones = {
     neutral: 'border-zinc-700 text-zinc-300',
-    accent: 'border-ritual-accent/40 text-ritual-accent',
+    accent: 'border-zinc-600 text-white',
     danger: 'border-red-500/40 text-red-400',
   } as const
   return (
@@ -585,7 +570,7 @@ function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-xs font-bold disabled:opacity-40 ${tones[tone]}`}
+      className={`inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-xs font-semibold disabled:opacity-40 ${tones[tone]}`}
     >
       {icon} {label}
     </button>
@@ -602,15 +587,13 @@ function Metric({
   danger?: boolean
 }) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-      <div className="mb-1 text-xs uppercase tracking-wider text-zinc-400">
-        {label}
-      </div>
+    <Card>
+      <div className="mb-1 text-xs text-zinc-400">{label}</div>
       <div
-        className={`font-mono text-2xl ${danger && value > 0 ? 'text-red-400' : 'text-white'}`}
+        className={`tabular-nums text-2xl ${danger && value > 0 ? 'text-red-400' : 'text-white'}`}
       >
         {value}
       </div>
-    </div>
+    </Card>
   )
 }

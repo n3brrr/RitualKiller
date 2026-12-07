@@ -17,7 +17,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
       aria-label={t('settings.language')}
       className={`inline-flex items-center gap-1 rounded-lg border border-zinc-800 p-1 ${className}`}
     >
-      <Languages size={14} className="mx-1 text-zinc-400" aria-hidden="true" />
+      <Languages size={16} className="mx-1 text-zinc-400" aria-hidden="true" />
       {(Object.keys(LABELS) as Locale[]).map((value) => (
         <button
           key={value}
@@ -26,7 +26,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
           aria-pressed={locale === value}
           aria-label={NAMES[value]}
           onClick={() => setLocale(value)}
-          className={`min-h-9 min-w-9 rounded-md px-2 text-xs font-bold ${
+          className={`min-h-9 min-w-9 rounded-md px-2 text-xs font-semibold ${
             locale === value
               ? 'bg-ritual-accent/15 text-ritual-accent'
               : 'text-zinc-400 hover:text-zinc-200'

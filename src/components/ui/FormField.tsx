@@ -6,9 +6,7 @@ import {
 } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { useI18n } from '@/i18n'
-
-const INPUT_CLASS =
-  'min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent focus-visible:ring-2 focus-visible:ring-ritual-accent/60'
+import { Input } from './Input'
 
 interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
   label: string
@@ -29,19 +27,16 @@ export function TextField({
   const errorId = error ? `${id}-error` : undefined
   return (
     <div className="space-y-1">
-      <label
-        htmlFor={id}
-        className="block text-xs font-bold uppercase tracking-wider text-zinc-400"
-      >
+      <label htmlFor={id} className="block text-xs font-semibold text-zinc-400">
         {label}
       </label>
-      <input
+      <Input
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={
           [hintId, errorId].filter(Boolean).join(' ') || undefined
         }
-        className={`${INPUT_CLASS} ${className ?? ''}`}
+        className={className}
         {...input}
       />
       {hint && (
@@ -72,21 +67,18 @@ export function PasswordField({
   const errorId = error ? `${id}-error` : undefined
   return (
     <div className="space-y-1">
-      <label
-        htmlFor={id}
-        className="block text-xs font-bold uppercase tracking-wider text-zinc-400"
-      >
+      <label htmlFor={id} className="block text-xs font-semibold text-zinc-400">
         {label}
       </label>
       <div className="relative">
-        <input
+        <Input
           id={id}
           type={visible ? 'text' : 'password'}
           aria-invalid={error ? true : undefined}
           aria-describedby={
             [hintId, errorId].filter(Boolean).join(' ') || undefined
           }
-          className={`${INPUT_CLASS} pr-12`}
+          className="pr-12"
           {...input}
         />
         <button

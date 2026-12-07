@@ -29,8 +29,8 @@ export function ProgressBar({
       className={`w-full overflow-hidden rounded-full bg-zinc-800 ${className}`}
     >
       <div
-        className={`h-full transition-all duration-500 ${barClassName}`}
-        style={{ width: `${percent}%` }}
+        className={`h-full origin-left transition-transform duration-300 ${barClassName}`}
+        style={{ transform: `scaleX(${percent / 100})` }}
       />
     </div>
   )

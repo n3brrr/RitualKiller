@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useNotifications } from '@/hooks/useNotifications'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useI18n } from '@/i18n'
+import { IconButton } from '@/components/ui/IconButton'
 import { errorMessage } from '@/lib/errors'
 import { useToast } from '@/hooks/useToast'
 import { notificationText } from '@/utils/notificationText'
@@ -51,9 +52,9 @@ export function NotificationBell() {
         aria-haspopup="dialog"
         className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-900 hover:text-white"
       >
-        <Bell size={20} />
+        <Bell size={18} />
         {unreadCount > 0 && (
-          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ritual-accent px-1 text-xs font-bold text-black">
+          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ritual-accent px-1 text-xs font-semibold text-black">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -67,30 +68,29 @@ export function NotificationBell() {
           tabIndex={-1}
           className="absolute right-0 z-[70] mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl outline-none"
         >
-          <div className="flex items-center justify-between border-b border-zinc-800 p-4">
-            <h2 className="font-display font-bold text-white">
-              {t('notifications.title')}
-            </h2>
-            <div className="flex items-center gap-1">
-              {unreadCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => void run(() => markAllRead())}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs text-zinc-400 hover:text-ritual-accent"
-                >
-                  <CheckCheck size={14} /> {t('notifications.read')}
-                </button>
-              )}
+          <div className="border-b border-zinc-800 px-4 py-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-semibold text-white">
+                {t('notifications.title')}
+              </h2>
+              <IconButton
+                label={t('notifications.close')}
+                onClick={() => setOpen(false)}
+                data-autofocus
+              >
+                <X size={18} aria-hidden="true" />
+              </IconButton>
+            </div>
+            {unreadCount > 0 && (
               <button
                 type="button"
-                onClick={() => setOpen(false)}
-                aria-label={t('notifications.close')}
-                data-autofocus
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
+                onClick={() => void run(() => markAllRead())}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg text-xs text-zinc-400 hover:text-white"
               >
-                <X size={18} />
+                <CheckCheck size={16} aria-hidden="true" />
+                {t('notifications.read')}
               </button>
-            </div>
+            )}
           </div>
 
           <div className="max-h-80 overflow-y-auto">
@@ -109,12 +109,12 @@ export function NotificationBell() {
                   setOpen(false)
                   navigate('/app/notifications')
                 }}
-                className={`block w-full border-b border-zinc-900 p-4 text-left last:border-0 hover:bg-zinc-900/60 ${
-                  notification.read ? 'opacity-60' : ''
-                }`}
+                className="block w-full border-b border-zinc-900 p-4 text-left last:border-0 hover:bg-zinc-900/60"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-bold text-white">
+                  <span
+                    className={`text-sm font-semibold ${notification.read ? 'text-zinc-400' : 'text-white'}`}
+                  >
                     {notificationText(notification, t).title}
                   </span>
                   {!notification.read && (
@@ -134,7 +134,7 @@ export function NotificationBell() {
           <Link
             to="/app/notifications"
             onClick={() => setOpen(false)}
-            className="block min-h-11 border-t border-zinc-800 p-3 text-center text-sm font-bold text-ritual-accent"
+            className="block min-h-11 border-t border-zinc-800 p-3 text-center text-sm font-semibold text-zinc-200 hover:text-white"
           >
             {t('notifications.viewAll')}
           </Link>

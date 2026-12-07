@@ -9,16 +9,16 @@ import { FlaskConical, Package, Scroll, Skull } from 'lucide-react'
 const ICONS: Record<string, ReactNode> = {
   potion_discipline: createElement(FlaskConical, {
     size: 40,
-    className: 'text-blue-500',
+    className: 'text-zinc-300',
   }),
   potion_oblivion: createElement(FlaskConical, {
     size: 40,
-    className: 'text-purple-500',
+    className: 'text-zinc-300',
   }),
-  shadow_amulet: createElement(Skull, { size: 40, className: 'text-zinc-400' }),
+  shadow_amulet: createElement(Skull, { size: 40, className: 'text-zinc-300' }),
   binding_contract: createElement(Scroll, {
     size: 40,
-    className: 'text-red-500',
+    className: 'text-zinc-300',
   }),
 }
 

@@ -6,9 +6,11 @@
  * y muestra un indicador de carga mientras el módulo se obtiene.
  */
 
-import React, { Suspense } from 'react'
+import { Suspense } from 'react'
 import { lazyWithRetry } from '@/lib/lazyWithRetry'
 import Loading from '@/components/animations/Loading'
+import { useI18n } from '@/i18n'
+import { PageHeader } from '@/components/ui/PageHeader'
 
 // Carga diferida del componente de la lista de logros.
 const AchievementsList = lazyWithRetry(
@@ -16,16 +18,11 @@ const AchievementsList = lazyWithRetry(
 )
 
 const AchievementsPage = () => {
+  const { t } = useI18n()
+
   return (
-    <div className="space-y-8 animate-fade-in">
-      <header>
-        <h2 className="text-3xl font-display font-bold text-white mb-1">
-          Sala de Trofeos
-        </h2>
-        <p className="text-zinc-400">
-          Tus hazañas inmortales en el camino a la ascensión.
-        </p>
-      </header>
+    <div className="space-y-6 animate-fade-in">
+      <PageHeader title={t('achievements.title')} />
       {/* Renderiza la lista de logros con indicador de carga mientras se obtiene el componente */}
       <Suspense fallback={<Loading />}>
         <AchievementsList />

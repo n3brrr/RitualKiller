@@ -1,18 +1,19 @@
+import { formatNumber } from '@/utils/format'
 import { Lock, Trophy, Unlock } from 'lucide-react'
 import { useAchievements } from '@/hooks/useAchievements'
-import { achievementKey, useI18n, type TranslationKey } from '@/i18n'
+import {
+  achievementKey,
+  rarityKeys,
+  useI18n,
+  type TranslationKey,
+} from '@/i18n'
 import { ProgressBar } from '@/components/ui/ProgressBar'
+import { Card } from '@/components/ui/Card'
 import { errorMessage } from '@/lib/errors'
 import { formatDateTime } from '@/utils/dates'
 import type { Achievement } from '@/types'
 import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
-
-const RARITY_STYLES = {
-  common: 'border-zinc-700 text-zinc-300',
-  rare: 'border-blue-500/40 text-blue-400',
-  legendary: 'border-yellow-500/40 text-yellow-400',
-} as const
 
 const CATEGORY_LABELS: Record<Achievement['category'], TranslationKey> = {
   streak: 'achievements.category.streak',
@@ -56,7 +57,7 @@ export function AchievementsList() {
 
           return (
             <section key={category} aria-label={t(CATEGORY_LABELS[category])}>
-              <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
+              <h2 className="mb-3 text-xs font-semibold text-zinc-400">
                 {t(CATEGORY_LABELS[category])}
               </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -70,27 +71,22 @@ export function AchievementsList() {
                   )
 
                   return (
-                    <article
-                      key={achievement.id}
-                      className={`rounded-xl border bg-zinc-950 p-4 ${
-                        unlocked
-                          ? RARITY_STYLES[achievement.rarity]
-                          : 'border-zinc-900 opacity-80'
-                      }`}
-                    >
+                    <Card as="article" key={achievement.id}>
                       <div className="flex items-start gap-3">
-                        <span className="text-2xl" aria-hidden="true">
-                          {achievement.icon}
-                        </span>
+                        <achievement.icon
+                          size={18}
+                          className={`mt-1 shrink-0 ${unlocked ? 'text-white' : 'text-zinc-500'}`}
+                          aria-hidden="true"
+                        />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <h3 className="font-bold text-white">
+                            <h3 className="font-semibold text-white">
                               {t(achievementKey(achievement.id, 'name'))}
                             </h3>
                             {unlocked ? (
                               <Unlock
                                 size={16}
-                                className="shrink-0 text-ritual-accent"
+                                className="shrink-0 text-zinc-300"
                                 aria-label={t('achievements.unlocked')}
                               />
                             ) : (
@@ -104,13 +100,17 @@ export function AchievementsList() {
                           <p className="mt-1 text-sm text-zinc-400">
                             {t(achievementKey(achievement.id, 'description'))}
                           </p>
+                          <p className="mt-1 text-xs text-zinc-400">
+                            {t(rarityKeys[achievement.rarity])}
+                          </p>
                         </div>
                       </div>
 
                       <div className="mt-3">
-                        <div className="mb-1 flex justify-between text-xs uppercase tracking-wider text-zinc-400">
+                        <div className="mb-1 flex justify-between text-xs text-zinc-400">
                           <span>
-                            {achievement.progress} / {achievement.target}
+                            {formatNumber(achievement.progress, locale)} /{' '}
+                            {formatNumber(achievement.target, locale)}
                           </span>
                           <span>{progress}%</span>
                         </div>
@@ -126,12 +126,12 @@ export function AchievementsList() {
                         />
                         {achievement.unlockedAt && (
                           <p className="mt-2 flex items-center gap-1 text-xs text-zinc-400">
-                            <Trophy size={10} aria-hidden="true" />
+                            <Trophy size={16} aria-hidden="true" />
                             {formatDateTime(achievement.unlockedAt, locale)}
                           </p>
                         )}
                       </div>
-                    </article>
+                    </Card>
                   )
                 })}
               </div>

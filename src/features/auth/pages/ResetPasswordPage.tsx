@@ -4,6 +4,8 @@ import { Skull } from 'lucide-react'
 import { updatePassword } from '@/services/authService'
 import { useAuth } from '@/features/auth/useAuth'
 import { useI18n } from '@/i18n'
+import { Alert } from '@/components/ui/Alert'
+import { Button } from '@/components/ui/Button'
 import { errorMessage } from '@/lib/errors'
 import { PASSWORD_MIN_LENGTH, validatePassword } from '@/utils/validation'
 import Loading from '@/components/animations/Loading'
@@ -62,15 +64,15 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-ritual-black px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
+      <div className="w-full max-w-sm rounded-xl border border-zinc-800 bg-zinc-950 p-6">
         <div className="mb-6 flex items-center gap-2">
           <Skull className="text-ritual-accent" aria-hidden="true" />
-          <span className="font-display text-lg font-bold uppercase tracking-widest">
+          <span className="font-display text-lg font-semibold">
             RitualKiller
           </span>
         </div>
 
-        <h1 className="mb-2 font-display text-2xl font-bold">
+        <h1 className="mb-2 font-display text-2xl font-semibold">
           {t('auth.resetTitle')}
         </h1>
         <p className="mb-4 text-sm text-zinc-400">
@@ -78,21 +80,13 @@ export default function ResetPasswordPage() {
         </p>
 
         {error && (
-          <p
-            role="alert"
-            className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400"
-          >
-            {error}
-          </p>
+          <div className="mb-4">
+            <Alert tone="error">{error}</Alert>
+          </div>
         )}
 
         {success ? (
-          <p
-            role="status"
-            className="rounded-lg border border-ritual-accent/30 bg-ritual-accent/10 p-3 text-sm text-ritual-accent"
-          >
-            {t('auth.resetSuccess')}
-          </p>
+          <Alert tone="success">{t('auth.resetSuccess')}</Alert>
         ) : (
           canReset && (
             <form onSubmit={handleSubmit} className="space-y-3" noValidate>
@@ -113,20 +107,16 @@ export default function ResetPasswordPage() {
                 required
                 autoComplete="new-password"
               />
-              <button
-                type="submit"
-                disabled={busy}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent font-bold text-black hover:bg-emerald-400 disabled:opacity-50"
-              >
+              <Button type="submit" disabled={busy} className="w-full">
                 {busy ? t('common.saving') : t('auth.updatePassword')}
-              </button>
+              </Button>
             </form>
           )
         )}
 
         <Link
           to="/login"
-          className="mt-4 block min-h-11 text-center text-sm text-zinc-400 hover:text-ritual-accent"
+          className="mt-4 block min-h-11 text-center text-sm text-zinc-400 hover:text-white"
         >
           {t('auth.backToLogin')}
         </Link>

@@ -3,6 +3,7 @@ import type { Ritual, RitualLog } from '@/types'
 import {
   buildDailySeries,
   buildDifficultySeries,
+  buildWeekdaySeries,
   calculateCompletionRate,
   countOpportunities,
   buildCompletionIndex,
@@ -82,9 +83,26 @@ describe('analytics helpers', () => {
       (difficulty) => difficulty.charAt(0).toUpperCase() + difficulty.slice(1),
     )
     expect(series).toEqual([
-      { name: 'Novice', Completions: 1 },
-      { name: 'Master', Completions: 2 },
+      { difficulty: 'novice', name: 'Novice', Completions: 1 },
+      { difficulty: 'master', name: 'Master', Completions: 2 },
     ])
+  })
+
+  it('keeps the difficulty of a series with a single category', () => {
+    const series = buildDifficultySeries(
+      [ritual({ difficulty: 'master' })],
+      [log()],
+    )
+    expect(series).toHaveLength(1)
+    expect(series[0]?.difficulty).toBe('master')
+  })
+
+  it('starts the weekday series on monday', () => {
+    // 2026-11-15 is a Sunday.
+    const series = buildWeekdaySeries([log({ date: '2026-11-15' })], 'es')
+    expect(series[0]?.name).toBe('Lun')
+    expect(series[6]?.Completions).toBe(1)
+    expect(series[0]?.Completions).toBe(0)
   })
 
   it('calculates a capped completion rate and guards empty input', () => {
