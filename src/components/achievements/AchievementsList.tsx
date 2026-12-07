@@ -72,9 +72,11 @@ export function AchievementsList() {
                   return (
                     <Card as="article" key={achievement.id}>
                       <div className="flex items-start gap-3">
-                        <span className="text-2xl" aria-hidden="true">
-                          {achievement.icon}
-                        </span>
+                        <achievement.icon
+                          size={18}
+                          className={`mt-1 shrink-0 ${unlocked ? 'text-white' : 'text-zinc-500'}`}
+                          aria-hidden="true"
+                        />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
                             <h3 className="font-semibold text-white">
@@ -83,7 +85,7 @@ export function AchievementsList() {
                             {unlocked ? (
                               <Unlock
                                 size={16}
-                                className="shrink-0 text-ritual-accent"
+                                className="shrink-0 text-zinc-300"
                                 aria-label={t('achievements.unlocked')}
                               />
                             ) : (
@@ -122,7 +124,7 @@ export function AchievementsList() {
                         />
                         {achievement.unlockedAt && (
                           <p className="mt-2 flex items-center gap-1 text-xs text-zinc-400">
-                            <Trophy size={10} aria-hidden="true" />
+                            <Trophy size={16} aria-hidden="true" />
                             {formatDateTime(achievement.unlockedAt, locale)}
                           </p>
                         )}

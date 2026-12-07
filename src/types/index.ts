@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react'
+
 export type Difficulty = 'novice' | 'adept' | 'master'
 export type Rarity = 'common' | 'rare' | 'legendary'
 export type Frequency = 'daily' | 'weekly'
@@ -106,7 +108,7 @@ export interface Comment {
 /** Name and description are translated with achievementKey(id, field). */
 export interface Achievement {
   id: string
-  icon: string
+  icon: LucideIcon
   rarity: Rarity
   unlockedAt?: string
   progress: number

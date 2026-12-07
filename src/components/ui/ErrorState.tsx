@@ -17,7 +17,7 @@ export function ErrorState({ title, message, onRetry }: ErrorStateProps) {
     >
       <AlertCircle
         className="mx-auto mb-2 text-red-500"
-        size={24}
+        size={40}
         aria-hidden="true"
       />
       <h2 className="text-lg font-semibold text-white">{title}</h2>

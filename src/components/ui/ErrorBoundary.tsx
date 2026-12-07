@@ -27,7 +27,7 @@ function ErrorFallback({
     <div className="min-h-screen bg-ritual-black flex items-center justify-center p-4">
       <div className="bg-zinc-900 border border-red-500/30 rounded-xl p-6 sm:p-8 max-w-md w-full">
         <div className="flex items-center gap-3 mb-4">
-          <AlertCircle className="text-red-500" size={24} />
+          <AlertCircle className="text-red-500" size={40} />
           <h2 className="text-xl font-semibold text-white">
             {t('error.title')}
           </h2>

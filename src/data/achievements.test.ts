@@ -33,6 +33,12 @@ describe('achievement progress', () => {
     ).toBe(0)
   })
 
+  it('draws every achievement with its own icon, never an emoji', () => {
+    const icons = ACHIEVEMENTS.map((item) => item.icon)
+    expect(icons.every((icon) => typeof icon !== 'string')).toBe(true)
+    expect(new Set(icons).size).toBe(icons.length)
+  })
+
   it('has unique ids and positive targets', () => {
     const ids = ACHIEVEMENTS.map((item) => item.id)
     expect(new Set(ids).size).toBe(ids.length)

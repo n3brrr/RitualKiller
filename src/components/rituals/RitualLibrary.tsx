@@ -104,7 +104,7 @@ export function RitualLibrary({
                 : 'border-zinc-800 bg-zinc-900 text-zinc-400'
             }`}
           >
-            <Star size={14} aria-hidden="true" /> {t('library.popular')}
+            <Star size={16} aria-hidden="true" /> {t('library.popular')}
           </button>
 
           <select

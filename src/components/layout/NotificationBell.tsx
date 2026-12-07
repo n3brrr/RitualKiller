@@ -52,7 +52,7 @@ export function NotificationBell() {
         aria-haspopup="dialog"
         className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-900 hover:text-white"
       >
-        <Bell size={20} />
+        <Bell size={18} />
         {unreadCount > 0 && (
           <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ritual-accent px-1 text-xs font-semibold text-black">
             {unreadCount > 9 ? '9+' : unreadCount}

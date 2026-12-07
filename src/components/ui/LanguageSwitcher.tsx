@@ -17,7 +17,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
       aria-label={t('settings.language')}
       className={`inline-flex items-center gap-1 rounded-lg border border-zinc-800 p-1 ${className}`}
     >
-      <Languages size={14} className="mx-1 text-zinc-400" aria-hidden="true" />
+      <Languages size={16} className="mx-1 text-zinc-400" aria-hidden="true" />
       {(Object.keys(LABELS) as Locale[]).map((value) => (
         <button
           key={value}

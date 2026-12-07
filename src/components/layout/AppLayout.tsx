@@ -11,6 +11,7 @@ import {
   Shield,
   Crown,
   Zap,
+  ChartColumn,
   ShieldCheck,
   Package,
   Settings,
@@ -52,55 +53,55 @@ const NAV_ITEMS: NavItem[] = [
   {
     to: '/app/dashboard',
     labelKey: 'nav.dashboard',
-    icon: <LayoutDashboard size={20} />,
+    icon: <LayoutDashboard size={18} />,
     group: 'main',
   },
   {
     to: '/app/habits',
     labelKey: 'nav.habits',
-    icon: <CheckSquare size={20} />,
+    icon: <CheckSquare size={18} />,
     group: 'main',
   },
   {
     to: '/app/goals',
     labelKey: 'nav.goals',
-    icon: <Target size={20} />,
+    icon: <Target size={18} />,
     group: 'main',
   },
   {
     to: '/app/social',
     labelKey: 'nav.social',
-    icon: <Users size={20} />,
+    icon: <Users size={18} />,
     group: 'circle',
   },
   {
     to: '/app/shop',
     labelKey: 'nav.shop',
-    icon: <ShoppingBag size={20} />,
+    icon: <ShoppingBag size={18} />,
     group: 'circle',
   },
   {
     to: '/app/inventory',
     labelKey: 'nav.inventory',
-    icon: <Package size={20} />,
+    icon: <Package size={18} />,
     group: 'circle',
   },
   {
     to: '/app/analytics',
     labelKey: 'nav.analytics',
-    icon: <Zap size={20} />,
+    icon: <ChartColumn size={18} />,
     group: 'record',
   },
   {
     to: '/app/achievements',
     labelKey: 'nav.achievements',
-    icon: <Crown size={20} />,
+    icon: <Crown size={18} />,
     group: 'record',
   },
   {
     to: '/app/settings',
     labelKey: 'nav.settings',
-    icon: <Settings size={20} />,
+    icon: <Settings size={18} />,
     group: 'account',
   },
 ]
@@ -183,7 +184,7 @@ export const AppLayout: React.FC = () => {
         {
           to: '/app/admin',
           labelKey: 'nav.admin' as const,
-          icon: <ShieldCheck size={20} />,
+          icon: <ShieldCheck size={18} />,
           group: 'account' as const,
         },
       ]
@@ -313,14 +314,14 @@ export const AppLayout: React.FC = () => {
           aria-expanded={menuOpen}
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-white"
         >
-          <Menu size={22} />
+          <Menu size={18} />
         </button>
         <NavLink
           to="/app/dashboard"
           className="flex min-w-0 flex-col items-center gap-0.5"
         >
           <span className="flex items-center gap-2">
-            <Skull className="text-ritual-accent" size={22} />
+            <Skull className="text-ritual-accent" size={18} />
             <span className="font-display text-sm font-semibold">
               RitualKiller
             </span>
@@ -328,16 +329,16 @@ export const AppLayout: React.FC = () => {
           <span className="flex items-center gap-2 tabular-nums text-xs">
             <span
               aria-label={t('shell.essenceLabel', { count: user.essence })}
-              className="inline-flex items-center gap-1 text-ritual-accent"
+              className="inline-flex items-center gap-1 text-zinc-300"
             >
-              <Zap size={11} aria-hidden="true" />
+              <Zap size={16} aria-hidden="true" />
               {user.essence}
             </span>
             <span
               aria-label={t('shell.streakLabel', { count: bestStreak })}
-              className="inline-flex items-center gap-1 text-yellow-500"
+              className="inline-flex items-center gap-1 text-orange-400"
             >
-              <Flame size={11} aria-hidden="true" />
+              <Flame size={16} aria-hidden="true" />
               {bestStreak}
             </span>
             {rituals.length > 0 && (
@@ -379,7 +380,7 @@ export const AppLayout: React.FC = () => {
                 data-autofocus
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
             <nav className="space-y-4" aria-label={t('shell.mobileMenu')}>
@@ -458,7 +459,7 @@ export const AppLayout: React.FC = () => {
             menuOpen ? 'text-ritual-accent' : 'text-zinc-400'
           }`}
         >
-          <Menu size={20} />
+          <Menu size={18} />
           <span className="text-xs">{t('nav.more')}</span>
         </button>
       </nav>
