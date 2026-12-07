@@ -122,8 +122,8 @@ export default function ProfilePage() {
             shadow={profile.shadowAmulet}
           />
 
-          <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-semibold text-white">
+          <div className="w-full min-w-0 flex-1">
+            <h1 className="break-words font-display text-2xl font-semibold text-white">
               {profile.username}
             </h1>
             <p className="text-sm text-zinc-300">
