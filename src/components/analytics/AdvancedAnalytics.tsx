@@ -17,6 +17,7 @@ import {
 import { Calendar, Download, TrendingUp, Target } from 'lucide-react'
 import { useRituals } from '@/hooks/useRituals'
 import { difficultyKeys, useI18n } from '@/i18n'
+import { DIFFICULTY_COLORS } from '@/data/difficulty'
 import { errorMessage } from '@/lib/errors'
 import {
   buildDailySeries,
@@ -31,7 +32,6 @@ import Loading from '@/components/animations/Loading'
 import { ErrorState } from '@/components/ui/ErrorState'
 
 const RANGES = [7, 30, 90] as const
-const COLORS = ['#22c55e', '#eab308', '#ef4444']
 
 export function AdvancedAnalytics() {
   const { rituals, archivedRituals, logs, isLoading, error, refetch } =
@@ -249,10 +249,10 @@ export function AdvancedAnalytics() {
                       outerRadius={80}
                       paddingAngle={3}
                     >
-                      {difficultySeries.map((entry, index) => (
+                      {difficultySeries.map((entry) => (
                         <Cell
-                          key={entry.name}
-                          fill={COLORS[index % COLORS.length]}
+                          key={entry.difficulty}
+                          fill={DIFFICULTY_COLORS[entry.difficulty]}
                         />
                       ))}
                     </Pie>
