@@ -648,12 +648,10 @@ export const en: Record<TranslationKey, string> = {
   'meta.description':
     'RitualKiller turns your habits into a daily ritual: complete rituals, earn essence, rank up and keep your streak.',
   'habits.editTitle': 'Edit ritual',
-  'habits.editLabel': 'Edit {name}',
   'habits.updated': 'Ritual updated',
   'habits.added': 'Ritual added to your grimoire',
   'habits.completedToast': 'Ritual completed: +{essence} essence',
   'habits.markYesterday': 'Mark yesterday',
-  'habits.markYesterdayLabel': 'Mark yesterday as completed: {name}',
   'habits.yesterdayToast': 'Yesterday completed: +{essence} essence',
   'habits.archivedTitle': 'Archived',
   'habits.archivedHint':
@@ -686,4 +684,8 @@ export const en: Record<TranslationKey, string> = {
   'habits.completedCount.one': '{count} completed',
   'habits.completedCount.other': '{count} completed',
   'analytics.exportCsv': 'Export CSV',
+  'habits.moreActions': 'More actions for {name}',
+  'habits.edit': 'Edit',
+  'habits.markDoneLabel': 'Complete {name}',
+  'habits.markUndoneLabel': 'Unmark {name}',
 }

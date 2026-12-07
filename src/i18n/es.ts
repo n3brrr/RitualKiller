@@ -650,12 +650,10 @@ export const es = {
   'meta.description':
     'RitualKiller convierte tus hábitos en un ritual diario: completa rituales, gana esencia, sube de rango y sostén tu racha.',
   'habits.editTitle': 'Editar ritual',
-  'habits.editLabel': 'Editar {name}',
   'habits.updated': 'Ritual actualizado',
   'habits.added': 'Ritual añadido a tu grimorio',
   'habits.completedToast': 'Ritual completado: +{essence} de esencia',
   'habits.markYesterday': 'Marcar ayer',
-  'habits.markYesterdayLabel': 'Marcar ayer como completado: {name}',
   'habits.yesterdayToast': 'Ayer completado: +{essence} de esencia',
   'habits.archivedTitle': 'Archivados',
   'habits.archivedHint':
@@ -688,4 +686,8 @@ export const es = {
   'habits.completedCount.one': '{count} completado',
   'habits.completedCount.other': '{count} completados',
   'analytics.exportCsv': 'Exportar CSV',
+  'habits.moreActions': 'Más acciones de {name}',
+  'habits.edit': 'Editar',
+  'habits.markDoneLabel': 'Completar {name}',
+  'habits.markUndoneLabel': 'Desmarcar {name}',
 } as const

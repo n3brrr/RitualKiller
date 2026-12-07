@@ -189,10 +189,11 @@ export const AppLayout: React.FC = () => {
       ]
     : NAV_ITEMS
 
+  // 36 px rows with a mouse, 44 px wherever the pointer is a finger.
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `relative flex min-h-11 items-center gap-3 rounded-xl border px-4 py-2.5 transition-colors ${
+    `relative flex min-h-11 items-center gap-3 rounded-lg border px-4 transition-colors md:[@media(pointer:fine)]:min-h-9 ${
       isActive
-        ? 'border-ritual-accent/20 bg-ritual-accent/10 text-ritual-accent before:absolute before:left-0 before:top-1/2 before:h-6 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-ritual-accent'
+        ? 'border-ritual-accent/20 bg-ritual-accent/10 text-ritual-accent before:absolute before:left-0 before:top-1/2 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-ritual-accent'
         : 'border-transparent text-zinc-400 hover:border-ritual-accent/30 hover:bg-zinc-900 hover:text-zinc-200'
     }`
 
@@ -221,7 +222,7 @@ export const AppLayout: React.FC = () => {
         </div>
 
         <nav
-          className="flex-1 space-y-4 overflow-y-auto px-4 pb-2"
+          className="flex-1 space-y-3 overflow-y-auto px-4 pb-2"
           aria-label={t('shell.primaryNav')}
         >
           {NAV_GROUPS.map((group) => {
@@ -232,7 +233,7 @@ export const AppLayout: React.FC = () => {
                 <p className="mb-1 px-4 text-xs font-semibold text-zinc-400">
                   {t(group.labelKey)}
                 </p>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {items.map((item) => (
                     <NavLink key={item.to} to={item.to} className={navClass}>
                       {item.icon}
@@ -245,10 +246,10 @@ export const AppLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="border-t border-zinc-900 bg-zinc-950/30 p-4">
+        <div className="border-t border-zinc-900 px-4 py-3">
           <NavLink
             to={`/app/profile/${encodeURIComponent(user.username)}`}
-            className="mb-3 flex items-center gap-3 rounded-lg p-2 hover:bg-zinc-900/50"
+            className="mb-2 flex items-center gap-3 rounded-lg p-1 hover:bg-zinc-900/50"
           >
             <Avatar
               name={user.username}
@@ -259,20 +260,19 @@ export const AppLayout: React.FC = () => {
               <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
                 <span className="truncate">{user.username}</span>
                 {user.isAdmin && (
-                  <span className="flex items-center gap-1 rounded border border-yellow-500/30 bg-yellow-500/20 px-1.5 py-0.5 text-xs text-yellow-500">
-                    <Shield size={10} aria-hidden="true" />{' '}
+                  <span className="text-xs font-normal text-zinc-400">
                     {t('admin.roleAdmin')}
                   </span>
                 )}
               </div>
-              <div className="text-xs text-ritual-accent">
+              <div className="text-xs text-zinc-400">
                 {translateRank(user.rank, t)}
               </div>
             </div>
           </NavLink>
 
-          <div className="mb-3">
-            <div className="mb-1 flex justify-between text-xs text-zinc-400">
+          <div className="mb-2">
+            <div className="mb-1 flex justify-between text-xs tabular-nums text-zinc-400">
               <span>{t('shell.progress')}</span>
               <span>
                 {isTopRank
@@ -291,32 +291,14 @@ export const AppLayout: React.FC = () => {
               }
               max={rank.next - rank.current}
             />
-            {rituals.length > 0 && (
-              <div className="mt-3">
-                <div className="mb-1 flex justify-between text-xs text-zinc-400">
-                  <span>{t('dashboard.todayProgress')}</span>
-                  <span>
-                    {t('dashboard.todayCount', {
-                      done: doneToday,
-                      total: rituals.length,
-                    })}
-                  </span>
-                </div>
-                <ProgressBar
-                  label={t('dashboard.todayProgress')}
-                  value={doneToday}
-                  max={rituals.length}
-                />
-              </div>
-            )}
           </div>
 
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="flex min-h-11 w-full items-center gap-2 border-t border-zinc-800/50 pt-2 text-xs text-zinc-400 transition-colors hover:text-red-500"
+            className="flex min-h-11 w-full items-center gap-2 px-1 text-xs text-zinc-400 transition-colors hover:text-red-400 md:[@media(pointer:fine)]:min-h-9"
           >
-            <LogOut size={14} />
+            <LogOut size={16} />
             <span>{t('auth.logout')}</span>
           </button>
         </div>
