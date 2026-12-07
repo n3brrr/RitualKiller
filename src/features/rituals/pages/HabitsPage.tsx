@@ -1,17 +1,15 @@
 import { useState } from 'react'
-import {
-  Archive,
-  BookOpen,
-  Check,
-  Plus,
-  RotateCcw,
-  Sparkles,
-  X,
-} from 'lucide-react'
+import { Archive, BookOpen, Plus, RotateCcw, X } from 'lucide-react'
 import RitualCard from '@/components/rituals/RitualCard'
 import RitualLibrary from '@/components/rituals/RitualLibrary'
 import Loading from '@/components/animations/Loading'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
+import { Alert } from '@/components/ui/Alert'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
+import { INPUT_CLASS } from '@/components/ui/inputClass'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { useAuth } from '@/features/auth/useAuth'
 import { useRituals } from '@/hooks/useRituals'
@@ -242,46 +240,41 @@ export default function HabitsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-semibold sm:text-3xl">
-            {t('habits.title')}
-          </h1>
-          <p className="text-sm text-zinc-400">
-            {t('habits.summary', {
-              pending: tn('habits.pendingCount', pending.length),
-              completed: tn('habits.completedCount', completed.length),
-            })}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setShowLibrary((value) => !value)
-              closeForm()
-            }}
-            aria-pressed={showLibrary}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-sm text-white transition-colors hover:bg-zinc-800 sm:flex-none"
-          >
-            <BookOpen size={16} aria-hidden="true" /> {t('habits.library')}
-          </button>
-          <button
-            type="button"
-            onClick={() => (showCreator ? closeForm() : openCreator())}
-            aria-expanded={showCreator}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-3 text-sm font-semibold text-black transition-colors hover:bg-emerald-400 sm:flex-none"
-          >
-            {showCreator ? (
-              <X size={16} aria-hidden="true" />
-            ) : (
-              <Plus size={16} aria-hidden="true" />
-            )}
-            {showCreator ? t('common.close') : t('habits.new')}
-          </button>
-        </div>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        title={t('habits.title')}
+        subtitle={t('habits.summary', {
+          pending: tn('habits.pendingCount', pending.length),
+          completed: tn('habits.completedCount', completed.length),
+        })}
+        actions={
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setShowLibrary((value) => !value)
+                closeForm()
+              }}
+              aria-pressed={showLibrary}
+              className="flex-1 sm:flex-none"
+            >
+              <BookOpen size={16} aria-hidden="true" /> {t('habits.library')}
+            </Button>
+            <Button
+              onClick={() => (showCreator ? closeForm() : openCreator())}
+              aria-expanded={showCreator}
+              className="flex-1 sm:flex-none"
+            >
+              {showCreator ? (
+                <X size={16} aria-hidden="true" />
+              ) : (
+                <Plus size={16} aria-hidden="true" />
+              )}
+              {showCreator ? t('common.close') : t('habits.new')}
+            </Button>
+          </>
+        }
+      />
 
       {showLibrary && (
         <RitualLibrary
@@ -291,21 +284,18 @@ export default function HabitsPage() {
       )}
 
       {showCreator && (
-        <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 shadow-xl sm:p-6">
+        <Card as="section">
           <h2 className="mb-4 text-lg font-semibold text-white">
             {editTarget ? t('habits.editTitle') : t('habits.new')}
           </h2>
           {message && (
-            <p
-              role="alert"
-              className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400"
-            >
-              {message}
-            </p>
+            <div className="mb-4">
+              <Alert tone="error">{message}</Alert>
+            </div>
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <Field label={t('habits.titleLabel')}>
-              <input
+              <Input
                 type="text"
                 value={form.title}
                 onChange={(event) =>
@@ -314,7 +304,6 @@ export default function HabitsPage() {
                 maxLength={100}
                 required
                 placeholder={t('habits.titlePlaceholder')}
-                className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent"
               />
             </Field>
 
@@ -327,7 +316,7 @@ export default function HabitsPage() {
                 maxLength={500}
                 rows={2}
                 placeholder={t('habits.descriptionPlaceholder')}
-                className="w-full rounded-lg border border-zinc-700 bg-black px-4 py-2 text-white outline-none focus:border-ritual-accent"
+                className={`${INPUT_CLASS} py-2`}
               />
             </Field>
 
@@ -341,7 +330,7 @@ export default function HabitsPage() {
                       difficulty: event.target.value as Difficulty,
                     })
                   }
-                  className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent"
+                  className={INPUT_CLASS}
                 >
                   {DIFFICULTIES.map((value) => {
                     const locked = value === 'master' && !canUseMaster
@@ -364,7 +353,7 @@ export default function HabitsPage() {
                       frequency: event.target.value as Frequency,
                     })
                   }
-                  className="min-h-11 w-full rounded-lg border border-zinc-700 bg-black px-4 text-white outline-none focus:border-ritual-accent"
+                  className={INPUT_CLASS}
                 >
                   {FREQUENCIES.map((value) => (
                     <option key={value} value={value}>
@@ -378,24 +367,20 @@ export default function HabitsPage() {
             <div className="flex items-center justify-between gap-3 border-t border-zinc-800 pt-3">
               <span className="text-sm text-zinc-400">
                 {t('habits.reward')}:{' '}
-                <strong className="tabular-nums text-ritual-accent">
+                <strong className="tabular-nums text-zinc-200">
                   +{reward}
                 </strong>
               </span>
-              <button
-                type="submit"
-                disabled={isCreating || isUpdating}
-                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-ritual-accent px-5 font-semibold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
-              >
+              <Button type="submit" disabled={isCreating || isUpdating}>
                 {isCreating || isUpdating
                   ? t('common.saving')
                   : editTarget
                     ? t('common.save')
                     : t('habits.create')}
-              </button>
+              </Button>
             </div>
           </form>
-        </section>
+        </Card>
       )}
 
       <RitualList
@@ -408,24 +393,13 @@ export default function HabitsPage() {
                 : t('habits.empty')}
             </span>
             {rituals.length === 0 && !showCreator && (
-              <button
-                type="button"
-                onClick={openCreator}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400"
-              >
+              <Button onClick={openCreator}>
                 <Plus size={16} aria-hidden="true" /> {t('habits.new')}
-              </button>
+              </Button>
             )}
           </div>
         }
         rituals={pending}
-        icon={
-          <Sparkles
-            size={18}
-            className="text-ritual-accent"
-            aria-hidden="true"
-          />
-        }
         {...listProps}
       />
 
@@ -434,7 +408,6 @@ export default function HabitsPage() {
           title={t('habits.completed')}
           empty=""
           rituals={completed}
-          icon={<Check size={18} aria-hidden="true" />}
           {...listProps}
         />
       )}
@@ -466,17 +439,17 @@ export default function HabitsPage() {
                   <span className="min-w-0 truncate text-zinc-300">
                     {ritual.title}
                   </span>
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={() => void handleRestore(ritual)}
                     aria-label={t('habits.restoreLabel', {
                       name: ritual.title,
                     })}
-                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-zinc-700 px-3 text-sm text-zinc-300 transition-colors hover:border-ritual-accent hover:text-ritual-accent"
+                    className="shrink-0"
                   >
                     <RotateCcw size={16} aria-hidden="true" />
                     {t('habits.restore')}
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
@@ -521,7 +494,6 @@ function RitualList({
   title,
   empty,
   rituals,
-  icon,
   isDone,
   isPending,
   onToggle,
@@ -533,7 +505,6 @@ function RitualList({
   title: string
   empty: React.ReactNode
   rituals: Ritual[]
-  icon: React.ReactNode
   isDone: (ritual: Ritual) => boolean
   isPending: (id: string) => boolean
   onToggle: (ritual: Ritual) => void
@@ -544,10 +515,7 @@ function RitualList({
 }) {
   return (
     <section>
-      <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-white">
-        {icon}
-        {title}
-      </h2>
+      <h2 className="mb-3 text-lg font-semibold text-white">{title}</h2>
       <div className="space-y-2">
         {rituals.length === 0 && empty && (
           <div className="rounded-xl border border-dashed border-zinc-800 p-4 text-sm text-zinc-400">

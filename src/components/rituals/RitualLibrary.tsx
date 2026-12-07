@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { BookOpen, Plus, Search, Star } from 'lucide-react'
+import { Plus, Search, Star } from 'lucide-react'
 import {
   filterTemplates,
   RITUAL_LIBRARY,
@@ -8,6 +8,11 @@ import {
   type RitualTemplate,
 } from '@/data/ritualLibrary'
 import { ritualReward } from '@/utils/rewards'
+import { DIFFICULTY_STYLES } from '@/data/difficulty'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import { Input } from '@/components/ui/Input'
+import { INPUT_CLASS } from '@/components/ui/inputClass'
 import type { Difficulty } from '@/types'
 import {
   difficultyKeys,
@@ -34,12 +39,6 @@ const CATEGORIES: Array<{ value: RitualCategory; labelKey: TranslationKey }> = [
 ]
 
 const DIFFICULTIES: Difficulty[] = ['novice', 'adept', 'master']
-
-const DIFFICULTY_STYLES = {
-  novice: 'border-green-500/30 bg-green-500/10 text-green-500',
-  adept: 'border-yellow-500/30 bg-yellow-500/10 text-yellow-500',
-  master: 'border-red-500/30 bg-red-500/10 text-red-500',
-} as const
 
 export function RitualLibrary({
   onImport,
@@ -73,8 +72,7 @@ export function RitualLibrary({
 
   return (
     <section className="space-y-4" aria-label={t('library.label')}>
-      <div className="flex items-center gap-2">
-        <BookOpen className="text-ritual-accent" size={22} aria-hidden="true" />
+      <div>
         <h2 className="text-xl font-semibold">{t('library.title')}</h2>
       </div>
 
@@ -85,13 +83,13 @@ export function RitualLibrary({
             size={18}
             aria-hidden="true"
           />
-          <input
+          <Input
             type="search"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder={t('library.searchPlaceholder')}
             aria-label={t('library.searchLabel')}
-            className="min-h-11 w-full rounded-lg border border-zinc-800 bg-zinc-950 py-2 pl-10 pr-4 text-white placeholder-zinc-400 outline-none focus:border-ritual-accent"
+            className="pl-10"
           />
         </div>
 
@@ -115,7 +113,7 @@ export function RitualLibrary({
               setCategory(event.target.value as RitualCategory | 'all')
             }
             aria-label={t('library.categoryLabel')}
-            className="min-h-11 flex-1 rounded-lg border border-zinc-800 bg-zinc-900 px-3 text-sm text-white outline-none focus:border-ritual-accent"
+            className={`${INPUT_CLASS} flex-1`}
           >
             <option value="all">{t('library.categoryAll')}</option>
             {CATEGORIES.map((item) => (
@@ -131,7 +129,7 @@ export function RitualLibrary({
               setDifficulty(event.target.value as Difficulty | 'all')
             }
             aria-label={t('library.difficultyLabel')}
-            className="min-h-11 flex-1 rounded-lg border border-zinc-800 bg-zinc-900 px-3 text-sm text-white outline-none focus:border-ritual-accent"
+            className={`${INPUT_CLASS} flex-1`}
           >
             <option value="all">{t('library.difficultyAll')}</option>
             {DIFFICULTIES.map((value) => (
@@ -148,15 +146,12 @@ export function RitualLibrary({
           const { title, description } = templateText(template, t)
           const added = existingTitles.has(title.toLowerCase())
           return (
-            <article
-              key={template.id}
-              className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition-colors hover:border-zinc-700"
-            >
+            <Card as="article" key={template.id} className="flex flex-col">
               <div className="mb-2 flex items-start justify-between gap-2">
                 <h3 className="font-semibold text-white">{title}</h3>
                 {template.popular && (
                   <Star
-                    className="shrink-0 fill-yellow-500/20 text-yellow-500"
+                    className="shrink-0 text-zinc-400"
                     size={16}
                     aria-label={t('library.popularMark')}
                   />
@@ -164,25 +159,21 @@ export function RitualLibrary({
               </div>
               <p className="mb-3 flex-1 text-sm text-zinc-400">{description}</p>
 
-              <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
-                <span
-                  className={`rounded border px-2 py-0.5 ${DIFFICULTY_STYLES[template.difficulty]}`}
-                >
+              <div className="mb-3 flex flex-wrap gap-3 text-xs text-zinc-400">
+                <span className={DIFFICULTY_STYLES[template.difficulty]}>
                   {t(difficultyKeys[template.difficulty])}
                 </span>
-                <span className="rounded border border-zinc-800 px-2 py-0.5 text-zinc-400">
-                  {t(frequencyKeys[template.frequency])}
-                </span>
-                <span className="rounded border border-ritual-accent/30 px-2 py-0.5 text-ritual-accent">
-                  +{ritualReward(template.difficulty, template.frequency)}
+                <span>{t(frequencyKeys[template.frequency])}</span>
+                <span className="tabular-nums">
+                  +{ritualReward(template.difficulty, template.frequency)}{' '}
+                  {t('dashboard.essenceUnit')}
                 </span>
               </div>
 
-              <button
-                type="button"
+              <Button
+                variant="secondary"
                 onClick={() => void handleImport(template)}
                 disabled={added || importingId === template.id}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
               >
                 <Plus size={16} aria-hidden="true" />
                 {added
@@ -190,8 +181,8 @@ export function RitualLibrary({
                   : importingId === template.id
                     ? t('library.adding')
                     : t('library.add')}
-              </button>
-            </article>
+              </Button>
+            </Card>
           )
         })}
       </div>
