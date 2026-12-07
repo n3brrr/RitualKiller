@@ -21,7 +21,7 @@ const AnalyticsPage = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       <header>
-        <h1 className="mb-1 font-display text-2xl font-bold text-white sm:text-3xl">
+        <h1 className="mb-1 font-display text-2xl font-semibold text-white sm:text-3xl">
           {t('analytics.title')}
         </h1>
         <p className="text-sm text-zinc-400">{t('analytics.subtitle')}</p>

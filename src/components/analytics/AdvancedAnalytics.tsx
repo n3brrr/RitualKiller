@@ -103,7 +103,7 @@ export function AdvancedAnalytics() {
               type="button"
               onClick={() => setRange(value)}
               aria-pressed={range === value}
-              className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${
+              className={`min-h-11 rounded-lg border px-4 text-sm font-semibold ${
                 range === value
                   ? 'border-ritual-accent bg-ritual-accent/10 text-ritual-accent'
                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white'
@@ -116,7 +116,7 @@ export function AdvancedAnalytics() {
         <button
           type="button"
           onClick={handleExport}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 text-sm font-bold text-zinc-300 hover:border-ritual-accent hover:text-ritual-accent"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-4 text-sm font-semibold text-zinc-300 hover:border-ritual-accent hover:text-ritual-accent"
         >
           <Download size={16} aria-hidden="true" /> {t('analytics.exportCsv')}
         </button>
@@ -151,7 +151,7 @@ export function AdvancedAnalytics() {
       </div>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
           {t('analytics.daily')}
         </h2>
         <ChartTable
@@ -188,7 +188,7 @@ export function AdvancedAnalytics() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
             {t('analytics.weekday')}
           </h2>
           <ChartTable
@@ -222,7 +222,7 @@ export function AdvancedAnalytics() {
         </section>
 
         <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">
             {t('analytics.byDifficulty')}
           </h2>
           {difficultySeries.length === 0 ? (

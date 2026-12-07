@@ -77,7 +77,7 @@ export default function InventoryPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <header>
-        <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
+        <h1 className="flex items-center gap-2 font-display text-2xl font-semibold sm:text-3xl">
           <Package className="text-ritual-accent" aria-hidden="true" />
           {t('nav.inventory')}
         </h1>
@@ -99,7 +99,7 @@ export default function InventoryPage() {
 
       {buffs.length > 0 && (
         <section>
-          <h2 className="mb-2 text-xs font-bold uppercase tracking-widest text-zinc-400">
+          <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
             {t('inventory.buffs')}
           </h2>
           <ul className="space-y-2">
@@ -136,7 +136,7 @@ export default function InventoryPage() {
           <p>{t('inventory.empty')}</p>
           <Link
             to="/app/shop"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-bold text-black transition-colors hover:bg-emerald-400"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400"
           >
             <ShoppingBag size={16} aria-hidden="true" />{' '}
             {t('inventory.visitMarket')}
@@ -154,7 +154,7 @@ export default function InventoryPage() {
                   {shopItemIcon(item.id)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-bold text-white">
+                  <h2 className="font-semibold text-white">
                     {t(shopItemKey(item.id, 'name'))}
                   </h2>
                   <p className="text-xs text-zinc-400">
@@ -178,7 +178,7 @@ export default function InventoryPage() {
                     })
                   }
                   disabled={pendingId === item.id}
-                  className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm font-bold text-zinc-200 hover:border-ritual-accent hover:text-ritual-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-zinc-700 text-sm font-semibold text-zinc-200 hover:border-ritual-accent hover:text-ritual-accent disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Zap size={16} aria-hidden="true" />{' '}
                   {pendingId === item.id
@@ -186,7 +186,7 @@ export default function InventoryPage() {
                     : t('inventory.use')}
                 </button>
               ) : (
-                <p className="mt-3 rounded-lg border border-ritual-accent/30 bg-ritual-accent/5 p-2 text-center text-xs font-bold uppercase tracking-wider text-ritual-accent">
+                <p className="mt-3 rounded-lg border border-ritual-accent/30 bg-ritual-accent/5 p-2 text-center text-xs font-semibold uppercase tracking-wider text-ritual-accent">
                   {t('inventory.passive')}
                 </p>
               )}

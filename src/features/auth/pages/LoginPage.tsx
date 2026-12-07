@@ -115,7 +115,7 @@ export default function LoginPage() {
         </div>
         <div className="mb-8 flex flex-col items-center gap-2 text-center">
           <Skull size={40} className="text-ritual-accent" aria-hidden="true" />
-          <h1 className="font-display text-2xl font-bold uppercase tracking-widest">
+          <h1 className="font-display text-2xl font-semibold uppercase tracking-widest">
             RitualKiller
           </h1>
           <p className="text-sm text-zinc-400">
@@ -187,7 +187,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent font-bold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent font-semibold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
             >
               {busy
                 ? t('common.loading')

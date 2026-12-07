@@ -24,7 +24,7 @@ export function Avatar({
 }: AvatarProps) {
   return (
     <span
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full border font-display font-bold ${SIZES[size]} ${
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full border font-display font-semibold ${SIZES[size]} ${
         shadow
           ? 'border-purple-500/60 bg-black text-purple-300 shadow-[0_0_18px_rgba(168,85,247,0.35)]'
           : 'border-zinc-700 bg-zinc-900 text-ritual-accent'

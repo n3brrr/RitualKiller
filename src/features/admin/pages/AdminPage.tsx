@@ -116,7 +116,7 @@ export default function AdminPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
+        <h1 className="flex items-center gap-2 font-display text-2xl font-semibold sm:text-3xl">
           <ShieldCheck className="text-ritual-accent" aria-hidden="true" />
           {t('admin.title')}
         </h1>
@@ -162,7 +162,7 @@ export default function AdminPage() {
       </div>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-300">
           <AlertTriangle
             size={16}
             className="text-yellow-500"
@@ -261,7 +261,7 @@ export default function AdminPage() {
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-zinc-300">
+          <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-300">
             <Users size={16} aria-hidden="true" /> {t('admin.users')} (
             {usersTotal})
           </h2>
@@ -416,7 +416,7 @@ export default function AdminPage() {
       </section>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-300">
           {t('admin.moderationLog')} ({moderationLog.length})
         </h2>
         {moderationLog.length === 0 ? (
@@ -454,7 +454,7 @@ export default function AdminPage() {
       </section>
 
       <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-zinc-300">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-300">
           {t('admin.lastErrors')} ({errorLogs.length})
         </h2>
         {errorLogs.length === 0 ? (
@@ -578,7 +578,7 @@ function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-xs font-bold disabled:opacity-40 ${tones[tone]}`}
+      className={`inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-xs font-semibold disabled:opacity-40 ${tones[tone]}`}
     >
       {icon} {label}
     </button>

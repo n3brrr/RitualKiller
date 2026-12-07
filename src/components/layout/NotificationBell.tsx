@@ -53,7 +53,7 @@ export function NotificationBell() {
       >
         <Bell size={20} />
         {unreadCount > 0 && (
-          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ritual-accent px-1 text-xs font-bold text-black">
+          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ritual-accent px-1 text-xs font-semibold text-black">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -68,7 +68,7 @@ export function NotificationBell() {
           className="absolute right-0 z-[70] mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl outline-none"
         >
           <div className="flex items-center justify-between border-b border-zinc-800 p-4">
-            <h2 className="font-display font-bold text-white">
+            <h2 className="font-display font-semibold text-white">
               {t('notifications.title')}
             </h2>
             <div className="flex items-center gap-1">
@@ -114,7 +114,7 @@ export function NotificationBell() {
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-bold text-white">
+                  <span className="text-sm font-semibold text-white">
                     {notificationText(notification, t).title}
                   </span>
                   {!notification.read && (
@@ -134,7 +134,7 @@ export function NotificationBell() {
           <Link
             to="/app/notifications"
             onClick={() => setOpen(false)}
-            className="block min-h-11 border-t border-zinc-800 p-3 text-center text-sm font-bold text-ritual-accent"
+            className="block min-h-11 border-t border-zinc-800 p-3 text-center text-sm font-semibold text-ritual-accent"
           >
             {t('notifications.viewAll')}
           </Link>

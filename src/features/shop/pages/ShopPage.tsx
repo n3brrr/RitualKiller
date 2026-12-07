@@ -90,7 +90,7 @@ export default function ShopPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
+          <h1 className="flex items-center gap-2 font-display text-2xl font-semibold sm:text-3xl">
             <ShoppingBag className="text-ritual-accent" aria-hidden="true" />
             {t('nav.shop')}
           </h1>
@@ -144,7 +144,7 @@ export default function ShopPage() {
                   </span>
                 </div>
               </div>
-              <h2 className="font-bold text-white">{name}</h2>
+              <h2 className="font-semibold text-white">{name}</h2>
               <p className="mt-1 min-h-10 text-sm text-zinc-400">
                 {t(shopItemKey(item.id, 'description'))}
               </p>
@@ -172,7 +172,7 @@ export default function ShopPage() {
                     isPurchasing ||
                     selected === item.id
                   }
-                  className="inline-flex min-h-11 items-center rounded-lg bg-ritual-accent px-4 text-sm font-bold text-black hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-11 items-center rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {selected === item.id
                     ? t('shop.buying')

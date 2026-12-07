@@ -62,7 +62,7 @@ export function ReportDialog({
             type="button"
             onClick={onClose}
             disabled={isBusy}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-700 px-4 text-sm font-bold text-zinc-300 hover:border-zinc-500 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-700 px-4 text-sm font-semibold text-zinc-300 hover:border-zinc-500 disabled:opacity-50"
           >
             {t('common.cancel')}
           </button>
@@ -70,7 +70,7 @@ export function ReportDialog({
             type="submit"
             form={formId}
             disabled={isBusy}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-red-500 px-4 text-sm font-bold text-white hover:bg-red-400 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-red-500 px-4 text-sm font-semibold text-white hover:bg-red-400 disabled:opacity-50"
           >
             {isBusy ? t('report.sending') : t('report.submit')}
           </button>
@@ -80,7 +80,7 @@ export function ReportDialog({
       <form id={formId} onSubmit={handleSubmit}>
         <label
           htmlFor={`${formId}-reason`}
-          className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400"
+          className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400"
         >
           {t('report.reason')}
         </label>

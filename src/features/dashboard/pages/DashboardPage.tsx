@@ -89,7 +89,7 @@ export default function DashboardPage() {
     <div className="space-y-6 animate-fade-in sm:space-y-8">
       <header className="flex flex-col gap-4 border-b border-zinc-900 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="mb-2 font-display text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="mb-2 font-display text-2xl font-semibold text-white sm:text-3xl">
             {t('dashboard.title')}
           </h1>
           <p className="text-sm italic text-ritual-accent/80">
@@ -97,7 +97,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="text-left sm:text-right">
-          <div className="flex items-center gap-2 font-display text-3xl font-bold text-zinc-200 sm:justify-end sm:text-4xl">
+          <div className="flex items-center gap-2 font-display text-3xl font-semibold text-zinc-200 sm:justify-end sm:text-4xl">
             {bestStreak}
             <Flame
               size={28}
@@ -148,7 +148,7 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <section className="rounded-2xl border border-zinc-900 bg-zinc-950/50 p-4 sm:p-6 lg:col-span-2">
-          <h2 className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
             <Flame size={16} className="text-ritual-blood" aria-hidden="true" />
             {t('dashboard.consistency')}
           </h2>
@@ -162,7 +162,7 @@ export default function DashboardPage() {
         </section>
 
         <section className="flex h-full flex-col rounded-2xl border border-zinc-900 bg-zinc-950/50 p-4 sm:p-6">
-          <h2 className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
             <CheckCircle2
               size={16}
               className="text-ritual-accent"

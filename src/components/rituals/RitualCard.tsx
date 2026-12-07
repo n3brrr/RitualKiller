@@ -42,7 +42,7 @@ export function RitualCard({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h3
-            className={`text-base font-bold sm:text-lg ${
+            className={`text-base font-semibold sm:text-lg ${
               isDone
                 ? 'text-ritual-accent line-through opacity-70'
                 : 'text-zinc-100'

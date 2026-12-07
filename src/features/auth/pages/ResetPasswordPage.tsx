@@ -65,12 +65,12 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
         <div className="mb-6 flex items-center gap-2">
           <Skull className="text-ritual-accent" aria-hidden="true" />
-          <span className="font-display text-lg font-bold uppercase tracking-widest">
+          <span className="font-display text-lg font-semibold uppercase tracking-widest">
             RitualKiller
           </span>
         </div>
 
-        <h1 className="mb-2 font-display text-2xl font-bold">
+        <h1 className="mb-2 font-display text-2xl font-semibold">
           {t('auth.resetTitle')}
         </h1>
         <p className="mb-4 text-sm text-zinc-400">
@@ -116,7 +116,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent font-bold text-black hover:bg-emerald-400 disabled:opacity-50"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent font-semibold text-black hover:bg-emerald-400 disabled:opacity-50"
               >
                 {busy ? t('common.saving') : t('auth.updatePassword')}
               </button>

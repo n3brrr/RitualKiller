@@ -56,7 +56,7 @@ export function AchievementsList() {
 
           return (
             <section key={category} aria-label={t(CATEGORY_LABELS[category])}>
-              <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-400">
                 {t(CATEGORY_LABELS[category])}
               </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -84,7 +84,7 @@ export function AchievementsList() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <h3 className="font-bold text-white">
+                            <h3 className="font-semibold text-white">
                               {t(achievementKey(achievement.id, 'name'))}
                             </h3>
                             {unlocked ? (

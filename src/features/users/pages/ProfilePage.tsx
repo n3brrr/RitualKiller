@@ -121,7 +121,7 @@ export default function ProfilePage() {
           />
 
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-2xl font-bold text-white">
+            <h1 className="font-display text-2xl font-semibold text-white">
               {profile.username}
             </h1>
             <p className="text-sm uppercase tracking-widest text-ritual-accent">

@@ -245,7 +245,7 @@ export default function HabitsPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">
+          <h1 className="font-display text-2xl font-semibold sm:text-3xl">
             {t('habits.title')}
           </h1>
           <p className="text-sm text-zinc-400">
@@ -271,7 +271,7 @@ export default function HabitsPage() {
             type="button"
             onClick={() => (showCreator ? closeForm() : openCreator())}
             aria-expanded={showCreator}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-3 text-sm font-bold text-black transition-colors hover:bg-emerald-400 sm:flex-none"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-3 text-sm font-semibold text-black transition-colors hover:bg-emerald-400 sm:flex-none"
           >
             {showCreator ? (
               <X size={16} aria-hidden="true" />
@@ -292,7 +292,7 @@ export default function HabitsPage() {
 
       {showCreator && (
         <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 shadow-xl sm:p-6">
-          <h2 className="mb-4 font-display text-lg font-bold text-white">
+          <h2 className="mb-4 font-display text-lg font-semibold text-white">
             {editTarget ? t('habits.editTitle') : t('habits.new')}
           </h2>
           {message && (
@@ -385,7 +385,7 @@ export default function HabitsPage() {
               <button
                 type="submit"
                 disabled={isCreating || isUpdating}
-                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-ritual-accent px-5 font-bold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-ritual-accent px-5 font-semibold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
               >
                 {isCreating || isUpdating
                   ? t('common.saving')
@@ -411,7 +411,7 @@ export default function HabitsPage() {
               <button
                 type="button"
                 onClick={openCreator}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-bold text-black transition-colors hover:bg-emerald-400"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400"
               >
                 <Plus size={16} aria-hidden="true" /> {t('habits.new')}
               </button>
@@ -509,7 +509,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+      <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
         {label}
       </span>
       {children}
@@ -544,7 +544,7 @@ function RitualList({
 }) {
   return (
     <section>
-      <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-white">
+      <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-white">
         {icon}
         {title}
       </h2>

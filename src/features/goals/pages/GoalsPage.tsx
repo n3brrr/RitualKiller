@@ -136,7 +136,7 @@ export default function GoalsPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">
+          <h1 className="font-display text-2xl font-semibold sm:text-3xl">
             {t('goals.title')}
           </h1>
           <p className="text-sm text-zinc-400">{t('goals.subtitle')}</p>
@@ -145,7 +145,7 @@ export default function GoalsPage() {
           type="button"
           onClick={() => (showCreator ? closeForm() : openCreator())}
           aria-expanded={showCreator}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 font-bold text-black hover:bg-emerald-400"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 font-semibold text-black hover:bg-emerald-400"
         >
           <Plus size={16} aria-hidden="true" />
           {showCreator ? t('common.close') : t('goals.new')}
@@ -166,11 +166,11 @@ export default function GoalsPage() {
           onSubmit={handleCreate}
           className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-6"
         >
-          <h2 className="font-display text-lg font-bold text-white">
+          <h2 className="font-display text-lg font-semibold text-white">
             {editingId ? t('goals.editTitle') : t('goals.new')}
           </h2>
           <label className="block">
-            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('goals.titleLabel')}
             </span>
             <input
@@ -186,7 +186,7 @@ export default function GoalsPage() {
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('goals.description')}
             </span>
             <textarea
@@ -202,7 +202,7 @@ export default function GoalsPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
                 {t('goals.targetDate')}
               </span>
               <input
@@ -218,7 +218,7 @@ export default function GoalsPage() {
             </label>
 
             <label className="block">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
                 {t('goals.targetValue')}
               </span>
               <input
@@ -238,7 +238,7 @@ export default function GoalsPage() {
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('goals.linked')}
             </legend>
             <p className="mb-2 text-xs text-zinc-400">
@@ -270,7 +270,7 @@ export default function GoalsPage() {
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent px-5 font-bold text-black hover:bg-emerald-400 disabled:opacity-50 sm:w-auto"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-ritual-accent px-5 font-semibold text-black hover:bg-emerald-400 disabled:opacity-50 sm:w-auto"
           >
             {isSaving
               ? t('common.saving')
@@ -293,7 +293,7 @@ export default function GoalsPage() {
             <button
               type="button"
               onClick={openCreator}
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-bold text-black transition-colors hover:bg-emerald-400"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400"
             >
               <Plus size={16} aria-hidden="true" /> {t('goals.new')}
             </button>
@@ -323,7 +323,7 @@ export default function GoalsPage() {
               >
                 <div className="mb-2 flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="font-bold text-white">{goal.title}</h2>
+                    <h2 className="font-semibold text-white">{goal.title}</h2>
                     {goal.description && (
                       <p className="mt-1 text-sm text-zinc-400">
                         {goal.description}

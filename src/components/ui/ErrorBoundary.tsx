@@ -27,14 +27,16 @@ function ErrorFallback({
       <div className="bg-zinc-900 border border-red-500/30 rounded-xl p-6 sm:p-8 max-w-md w-full">
         <div className="flex items-center gap-3 mb-4">
           <AlertCircle className="text-red-500" size={24} />
-          <h2 className="text-xl font-bold text-white">{t('error.title')}</h2>
+          <h2 className="text-xl font-semibold text-white">
+            {t('error.title')}
+          </h2>
         </div>
         <p className="text-zinc-400 mb-4 break-words">
           {isChunkLoadError(error) ? t('route.newVersion') : t('error.unknown')}
         </p>
         <button
           onClick={onReload}
-          className="w-full min-h-11 bg-ritual-accent text-black font-bold py-2 px-4 rounded-lg hover:bg-emerald-400 transition-colors"
+          className="w-full min-h-11 bg-ritual-accent text-black font-semibold py-2 px-4 rounded-lg hover:bg-emerald-400 transition-colors"
         >
           {t('error.reload')}
         </button>

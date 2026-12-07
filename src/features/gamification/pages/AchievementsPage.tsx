@@ -22,7 +22,7 @@ const AchievementsPage = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       <header>
-        <h1 className="text-3xl font-display font-bold text-white">
+        <h1 className="text-3xl font-display font-semibold text-white">
           {t('achievements.title')}
         </h1>
       </header>

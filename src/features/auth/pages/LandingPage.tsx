@@ -17,7 +17,7 @@ function CTA({ className = '' }: { className?: string }) {
   return (
     <Link
       to="/login"
-      className={`group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-ritual-accent px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.18em] text-ritual-accent transition-colors hover:text-black focus-visible:text-black ${className}`}
+      className={`group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-ritual-accent px-6 py-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-ritual-accent transition-colors hover:text-black focus-visible:text-black ${className}`}
     >
       <span
         aria-hidden="true"
@@ -34,7 +34,7 @@ function Frame({ label, children }: { label: string; children: ReactNode }) {
     <div className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 shadow-[0_0_48px_rgba(34,197,94,0.04)] sm:p-5">
       <div className="mb-4 flex items-center gap-2 border-b border-zinc-900 pb-3">
         <Skull size={14} className="text-ritual-accent" aria-hidden="true" />
-        <span className="font-display text-xs font-bold uppercase tracking-[0.22em] text-zinc-400">
+        <span className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-zinc-400">
           {label}
         </span>
       </div>
@@ -71,7 +71,7 @@ function Section({
           </span>
           <h2
             id={`section-${id}`}
-            className="mt-3 font-display text-3xl font-bold leading-tight text-white md:text-4xl"
+            className="mt-3 font-display text-3xl font-semibold leading-tight text-white md:text-4xl"
           >
             {title}
           </h2>
@@ -168,7 +168,7 @@ export default function LandingPage() {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <Link
             to="/"
-            className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-white"
+            className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-widest text-white"
           >
             <Skull
               size={22}
@@ -181,7 +181,7 @@ export default function LandingPage() {
             <LanguageSwitcher />
             <Link
               to="/login"
-              className="inline-flex min-h-11 items-center rounded-lg border border-zinc-800 px-4 font-display text-xs font-bold uppercase tracking-widest text-zinc-300 transition-colors hover:border-ritual-accent hover:text-ritual-accent"
+              className="inline-flex min-h-11 items-center rounded-lg border border-zinc-800 px-4 font-display text-xs font-semibold uppercase tracking-widest text-zinc-300 transition-colors hover:border-ritual-accent hover:text-ritual-accent"
             >
               {t('landing.enter')}
             </Link>
@@ -200,7 +200,7 @@ export default function LandingPage() {
             </p>
             <h1
               data-hero
-              className="mt-4 font-display text-4xl font-black leading-[1.05] text-white sm:text-5xl md:text-6xl"
+              className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl"
             >
               {t('landing.headline')}
               <span className="mt-2 block text-ritual-accent">
@@ -231,7 +231,7 @@ export default function LandingPage() {
                   <p className="text-xs uppercase tracking-widest text-zinc-400">
                     {t('landing.essence')}
                   </p>
-                  <p className="font-mono text-3xl font-bold text-ritual-accent">
+                  <p className="font-mono text-3xl font-semibold text-ritual-accent">
                     {number(1850)}
                   </p>
                 </div>
@@ -239,7 +239,7 @@ export default function LandingPage() {
                   <p className="text-xs uppercase tracking-widest text-zinc-400">
                     {t('landing.rank')}
                   </p>
-                  <p className="font-display text-lg font-bold text-white">
+                  <p className="font-display text-lg font-semibold text-white">
                     {t('rank.warlock')}
                   </p>
                 </div>
@@ -347,7 +347,7 @@ export default function LandingPage() {
                   {t('landing.goals.due')}
                 </p>
               </div>
-              <span className="font-mono text-2xl font-bold text-ritual-accent">
+              <span className="font-mono text-2xl font-semibold text-ritual-accent">
                 58%
               </span>
             </div>
@@ -377,12 +377,12 @@ export default function LandingPage() {
         >
           <Frame label={t('nav.social')}>
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 font-display font-bold text-ritual-accent">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 font-display font-semibold text-ritual-accent">
                 V
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-zinc-200">
-                  <span className="font-bold text-white">Vex</span>{' '}
+                  <span className="font-semibold text-white">Vex</span>{' '}
                   {t('landing.coven.activity')}
                 </p>
                 <p className="text-xs uppercase tracking-wider text-zinc-400">
@@ -417,7 +417,7 @@ export default function LandingPage() {
                   {t('rarity.rare')}
                 </span>
               </div>
-              <p className="mt-3 text-sm font-bold text-white">
+              <p className="mt-3 text-sm font-semibold text-white">
                 {t('item.potion_discipline.name')}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
@@ -427,7 +427,7 @@ export default function LandingPage() {
                 <span className="font-mono text-sm text-ritual-accent">
                   {t('landing.market.price')}
                 </span>
-                <span className="rounded-lg border border-ritual-accent/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ritual-accent">
+                <span className="rounded-lg border border-ritual-accent/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ritual-accent">
                   {t('shop.buy')}
                 </span>
               </div>
@@ -444,7 +444,7 @@ export default function LandingPage() {
                   x1
                 </span>
               </div>
-              <p className="mt-3 text-sm font-bold text-white">
+              <p className="mt-3 text-sm font-semibold text-white">
                 {t('item.potion_discipline.name')}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
@@ -454,7 +454,7 @@ export default function LandingPage() {
                 <span className="text-xs uppercase tracking-wider text-zinc-400">
                   {t('landing.market.inInventory')}
                 </span>
-                <span className="rounded-lg border border-zinc-700 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-300">
+                <span className="rounded-lg border border-zinc-700 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-300">
                   {t('inventory.use')}
                 </span>
               </div>
@@ -485,7 +485,7 @@ export default function LandingPage() {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-semibold text-white">
                     {t('achievement.ach-streak-7.name')}
                   </p>
                   <p className="text-xs text-zinc-400">
@@ -496,7 +496,7 @@ export default function LandingPage() {
               <div className="flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/40 p-3">
                 <Lock size={18} className="text-zinc-400" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-bold text-zinc-400">
+                  <p className="text-xs font-semibold text-zinc-400">
                     {t('landing.analytics.locked')}
                   </p>
                   <p className="text-xs text-zinc-400">
@@ -518,7 +518,7 @@ export default function LandingPage() {
               className="mx-auto text-ritual-accent/60"
               aria-hidden="true"
             />
-            <h2 className="mt-5 font-display text-3xl font-black leading-tight text-white md:text-5xl">
+            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-white md:text-5xl">
               {t('landing.headline')}
               <span className="mt-2 block text-ritual-accent">
                 {t('landing.headlineAccent')}

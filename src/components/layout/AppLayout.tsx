@@ -205,7 +205,7 @@ export const AppLayout: React.FC = () => {
     <div className="min-h-screen bg-ritual-black text-zinc-100 flex">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ritual-accent focus:px-4 focus:py-2 focus:font-bold focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ritual-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-black"
       >
         {t('shell.skipToContent')}
       </a>
@@ -214,7 +214,7 @@ export const AppLayout: React.FC = () => {
       <aside className="fixed left-0 top-0 z-50 hidden h-full w-64 flex-col border-r border-zinc-900 bg-ritual-dark/95 backdrop-blur md:flex">
         <div className="flex items-center gap-2 p-4">
           <Skull className="h-8 w-8 shrink-0 text-ritual-accent" />
-          <span className="min-w-0 flex-1 font-display text-lg font-bold text-white">
+          <span className="min-w-0 flex-1 font-display text-lg font-semibold text-white">
             RitualKiller
           </span>
           <NotificationBell />
@@ -229,7 +229,7 @@ export const AppLayout: React.FC = () => {
             if (items.length === 0) return null
             return (
               <div key={group.id}>
-                <p className="mb-1 px-4 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                <p className="mb-1 px-4 text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
                   {t(group.labelKey)}
                 </p>
                 <div className="space-y-1">
@@ -256,7 +256,7 @@ export const AppLayout: React.FC = () => {
               shadow={user.inventory.includes('shadow_amulet')}
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-sm font-bold text-zinc-100">
+              <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
                 <span className="truncate">{user.username}</span>
                 {user.isAdmin && (
                   <span className="flex items-center gap-1 rounded border border-yellow-500/30 bg-yellow-500/20 px-1.5 py-0.5 text-xs text-yellow-500">
@@ -339,7 +339,7 @@ export const AppLayout: React.FC = () => {
         >
           <span className="flex items-center gap-2">
             <Skull className="text-ritual-accent" size={22} />
-            <span className="font-display text-sm font-bold uppercase tracking-widest">
+            <span className="font-display text-sm font-semibold uppercase tracking-widest">
               RitualKiller
             </span>
           </span>
@@ -389,7 +389,7 @@ export const AppLayout: React.FC = () => {
             className="safe-pt absolute inset-y-0 left-0 w-[min(20rem,85vw)] animate-slide-in-left overflow-y-auto border-r border-zinc-800 bg-ritual-dark p-4 outline-none"
           >
             <div className="mb-6 flex items-center justify-between">
-              <span className="font-display font-bold uppercase tracking-widest">
+              <span className="font-display font-semibold uppercase tracking-widest">
                 {t('shell.menu')}
               </span>
               <button
@@ -408,7 +408,7 @@ export const AppLayout: React.FC = () => {
                 if (items.length === 0) return null
                 return (
                   <div key={group.id}>
-                    <p className="mb-1 px-4 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                    <p className="mb-1 px-4 text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
                       {t(group.labelKey)}
                     </p>
                     <div className="space-y-1">

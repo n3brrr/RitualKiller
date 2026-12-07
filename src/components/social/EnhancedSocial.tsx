@@ -165,7 +165,7 @@ export function EnhancedSocial() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="font-display text-2xl font-bold sm:text-3xl">
+        <h1 className="font-display text-2xl font-semibold sm:text-3xl">
           {t('social.title')}
         </h1>
         <p className="text-sm text-zinc-400">{t('social.subtitle')}</p>
@@ -217,7 +217,7 @@ export function EnhancedSocial() {
             <button
               type="submit"
               disabled={isPosting || content.trim().length === 0}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 font-bold text-black hover:bg-emerald-400 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ritual-accent px-4 font-semibold text-black hover:bg-emerald-400 disabled:opacity-50"
             >
               <Send size={14} aria-hidden="true" />
               {isPosting ? t('common.saving') : t('social.post')}
@@ -238,7 +238,7 @@ export function EnhancedSocial() {
             role="tab"
             aria-selected={scope === value}
             onClick={() => setScope(value)}
-            className={`min-h-11 rounded-lg border px-4 text-sm font-bold ${
+            className={`min-h-11 rounded-lg border px-4 text-sm font-semibold ${
               scope === value
                 ? 'border-ritual-accent bg-ritual-accent/10 text-ritual-accent'
                 : 'border-zinc-800 text-zinc-400 hover:text-zinc-200'
@@ -288,7 +288,7 @@ export function EnhancedSocial() {
                       size="sm"
                     />
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-bold text-white hover:text-ritual-accent">
+                      <span className="block truncate text-sm font-semibold text-white hover:text-ritual-accent">
                         {post.author}
                         {post.isSystem && (
                           <span className="ml-2 text-xs uppercase text-zinc-400">
@@ -427,7 +427,7 @@ export function EnhancedSocial() {
                         <p className="min-w-0 break-words">
                           <Link
                             to={`/app/profile/${encodeURIComponent(comment.author)}`}
-                            className="font-bold text-zinc-300 hover:text-ritual-accent"
+                            className="font-semibold text-zinc-300 hover:text-ritual-accent"
                           >
                             {comment.author}
                           </Link>

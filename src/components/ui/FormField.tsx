@@ -31,7 +31,7 @@ export function TextField({
     <div className="space-y-1">
       <label
         htmlFor={id}
-        className="block text-xs font-bold uppercase tracking-wider text-zinc-400"
+        className="block text-xs font-semibold uppercase tracking-wider text-zinc-400"
       >
         {label}
       </label>
@@ -74,7 +74,7 @@ export function PasswordField({
     <div className="space-y-1">
       <label
         htmlFor={id}
-        className="block text-xs font-bold uppercase tracking-wider text-zinc-400"
+        className="block text-xs font-semibold uppercase tracking-wider text-zinc-400"
       >
         {label}
       </label>

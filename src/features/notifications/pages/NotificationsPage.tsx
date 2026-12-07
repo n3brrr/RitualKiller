@@ -50,7 +50,7 @@ export default function NotificationsPage() {
     <div className="mx-auto max-w-2xl space-y-4">
       <header className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">
+          <h1 className="font-display text-2xl font-semibold sm:text-3xl">
             {t('notifications.title')}
           </h1>
           <p className="text-sm text-zinc-400">
@@ -98,7 +98,7 @@ export default function NotificationsPage() {
                         aria-hidden="true"
                       />
                     )}
-                    <h2 className="font-bold text-white">
+                    <h2 className="font-semibold text-white">
                       {notificationText(notification, t).title}
                     </h2>
                   </div>

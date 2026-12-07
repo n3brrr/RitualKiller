@@ -26,7 +26,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
           aria-pressed={locale === value}
           aria-label={NAMES[value]}
           onClick={() => setLocale(value)}
-          className={`min-h-9 min-w-9 rounded-md px-2 text-xs font-bold ${
+          className={`min-h-9 min-w-9 rounded-md px-2 text-xs font-semibold ${
             locale === value
               ? 'bg-ritual-accent/15 text-ritual-accent'
               : 'text-zinc-400 hover:text-zinc-200'

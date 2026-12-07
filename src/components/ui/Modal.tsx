@@ -48,7 +48,7 @@ export function Modal({
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2
             id={titleId}
-            className="font-display text-xl font-bold text-white"
+            className="font-display text-xl font-semibold text-white"
           >
             {title}
           </h2>

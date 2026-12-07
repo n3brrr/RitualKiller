@@ -19,7 +19,7 @@ export function ErrorState({ title, message, onRetry }: ErrorStateProps) {
         size={24}
         aria-hidden="true"
       />
-      <h2 className="font-display text-lg font-bold text-white">{title}</h2>
+      <h2 className="font-display text-lg font-semibold text-white">{title}</h2>
       <p className="mt-1 text-sm text-red-400">{message}</p>
       <button
         type="button"

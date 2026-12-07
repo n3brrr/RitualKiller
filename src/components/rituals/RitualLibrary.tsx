@@ -75,7 +75,9 @@ export function RitualLibrary({
     <section className="space-y-4" aria-label={t('library.label')}>
       <div className="flex items-center gap-2">
         <BookOpen className="text-ritual-accent" size={22} aria-hidden="true" />
-        <h2 className="font-display text-xl font-bold">{t('library.title')}</h2>
+        <h2 className="font-display text-xl font-semibold">
+          {t('library.title')}
+        </h2>
       </div>
 
       <div className="space-y-3">
@@ -153,7 +155,7 @@ export function RitualLibrary({
               className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition-colors hover:border-zinc-700"
             >
               <div className="mb-2 flex items-start justify-between gap-2">
-                <h3 className="font-bold text-white">{title}</h3>
+                <h3 className="font-semibold text-white">{title}</h3>
                 {template.popular && (
                   <Star
                     className="shrink-0 fill-yellow-500/20 text-yellow-500"
@@ -182,7 +184,7 @@ export function RitualLibrary({
                 type="button"
                 onClick={() => void handleImport(template)}
                 disabled={added || importingId === template.id}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-bold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ritual-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-emerald-400 disabled:opacity-50"
               >
                 <Plus size={16} aria-hidden="true" />
                 {added

@@ -124,7 +124,7 @@ export function ProductivityMetrics({
 
   return (
     <section aria-label={t('productivity.label')}>
-      <h3 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-zinc-300">
+      <h3 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-zinc-300">
         {t('productivity.title')}
       </h3>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -139,7 +139,7 @@ export function ProductivityMetrics({
               </span>
               {card.icon}
             </div>
-            <div className="font-mono text-xl font-bold text-white">
+            <div className="font-mono text-xl font-semibold text-white">
               {card.value}
             </div>
             <div className="text-xs text-zinc-400">{card.detail}</div>
