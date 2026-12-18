@@ -46,8 +46,7 @@ export function AiGoalPlan({
   const canAsk =
     intent.trim().length > 0 && remaining > 0 && !planGoal.isPending
 
-  async function ask(event: React.FormEvent) {
-    event.preventDefault()
+  async function ask() {
     if (!canAsk) return
     setMessage(null)
     setPlan(null)
@@ -80,20 +79,31 @@ export function AiGoalPlan({
 
   return (
     <div className="space-y-3 rounded-lg border border-zinc-800 p-3">
-      <form onSubmit={ask} className="space-y-2">
+      {/* Not a <form>: this component lives inside the goal form. */}
+      <div className="space-y-2">
         <TextField
           label={t('ai.planLabel')}
           value={intent}
           maxLength={MAX_GOAL_LENGTH}
           onChange={(event) => setIntent(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault()
+              void ask()
+            }
+          }}
           placeholder={t('ai.planPlaceholder')}
           hint={remaining > 0 ? t('ai.planHint') : t('oracle.featureExhausted')}
         />
-        <Button type="submit" variant="secondary" disabled={!canAsk}>
+        <Button
+          variant="secondary"
+          onClick={() => void ask()}
+          disabled={!canAsk}
+        >
           <Sparkles size={16} aria-hidden="true" />
           {planGoal.isPending ? t('oracle.asking') : t('ai.planAsk')}
         </Button>
-      </form>
+      </div>
       {message && <Alert tone="info">{message}</Alert>}
       {plan && (
         <div className="space-y-2">

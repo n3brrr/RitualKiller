@@ -284,7 +284,15 @@ export default function AdminPage() {
             />
           </label>
         </div>
-        <div className="overflow-x-auto" aria-busy={usersFetching}>
+        <div
+          className="overflow-x-auto"
+          aria-busy={usersFetching}
+          role="region"
+          aria-label={t('admin.users')}
+          // A scrollable region must be reachable with the keyboard (WCAG 2.1.1).
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+        >
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">{t('admin.users')}</caption>
             <thead>

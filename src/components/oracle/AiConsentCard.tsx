@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Sparkles } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { useAiConsent, useAiStatus } from '@/hooks/useAi'
@@ -11,13 +12,18 @@ export function AiConsentCard() {
   const toast = useToast()
   const { data: status, isLoading } = useAiStatus()
   const consent = useAiConsent()
+  // Shows the chosen value right away while the server confirms it.
+  const [chosen, setChosen] = useState<boolean | null>(null)
 
   async function toggle(enabled: boolean) {
+    setChosen(enabled)
     try {
       await consent.mutateAsync(enabled)
       toast.success(t(enabled ? 'ai.consentOn' : 'ai.consentOff'))
     } catch (error) {
       toast.error(errorMessage(error, t))
+    } finally {
+      setChosen(null)
     }
   }
 
@@ -45,7 +51,7 @@ export function AiConsentCard() {
         <span className="text-sm text-zinc-300">{t('ai.consentLabel')}</span>
         <input
           type="checkbox"
-          checked={status?.consent ?? false}
+          checked={chosen ?? status?.consent ?? false}
           onChange={(event) => void toggle(event.target.checked)}
           disabled={isLoading || !status || unavailable || consent.isPending}
           className="h-5 w-5 accent-ritual-accent"
