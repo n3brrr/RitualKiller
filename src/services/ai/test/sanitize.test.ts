@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   MAX_SUGGESTIONS,
+  sanitizeCoach,
+  sanitizeGoalPlan,
+  sanitizeQuickAdd,
   normalizeGoal,
   parseSuggestionsText,
   sanitizeSuggestions,
@@ -66,5 +69,59 @@ describe('AI provider selection', () => {
     await expect(
       disabledProvider.suggestRituals({ goal: 'x', locale: 'es' }),
     ).rejects.toBeInstanceOf(AiUnavailableError)
+  })
+})
+
+describe('new AI feature sanitizers', () => {
+  it('quick add: clamps, downgrades master and rejects empty titles', () => {
+    expect(
+      sanitizeQuickAdd({
+        title: ' Leer ',
+        difficulty: 'master',
+        frequency: 'weekly',
+      }),
+    ).toEqual({
+      title: 'Leer',
+      description: '',
+      difficulty: 'adept',
+      frequency: 'weekly',
+    })
+    expect(
+      sanitizeQuickAdd({ title: 'Leer', difficulty: 'master' }, true)
+        ?.difficulty,
+    ).toBe('master')
+    expect(sanitizeQuickAdd({ title: '  ' })).toBeNull()
+    expect(sanitizeQuickAdd([])).toBeNull()
+    expect(sanitizeQuickAdd(null)).toBeNull()
+  })
+
+  it('goal plan: clamps numbers and caps rituals', () => {
+    const plan = sanitizeGoalPlan({
+      title: 'Meta',
+      targetValue: 100000,
+      days: 1,
+      rituals: Array.from({ length: 6 }, (_, i) => ({
+        title: `R${i}`,
+        difficulty: 'master',
+      })),
+    })
+    expect(plan).toMatchObject({ targetValue: 365, days: 7 })
+    expect(plan?.rituals).toHaveLength(3)
+    expect(plan?.rituals[0]?.difficulty).toBe('adept')
+    expect(sanitizeGoalPlan({ title: 'Meta', rituals: [] })).toBeNull()
+    expect(
+      sanitizeGoalPlan({ title: 'M', rituals: [{ title: 'a' }] }),
+    ).toBeNull()
+  })
+
+  it('coach: needs a summary and keeps a valid ritual number only', () => {
+    expect(sanitizeCoach({ summary: 's', focusRitual: 3 })?.focusRitual).toBe(3)
+    expect(
+      sanitizeCoach({ summary: 's', focusRitual: 0 })?.focusRitual,
+    ).toBeNull()
+    expect(
+      sanitizeCoach({ summary: 's', focusRitual: 99 })?.focusRitual,
+    ).toBeNull()
+    expect(sanitizeCoach({ win: 'x' })).toBeNull()
   })
 })

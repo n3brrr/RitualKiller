@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Calendar, Pencil, Plus, Target, Trash2 } from 'lucide-react'
+import { useAuth } from '@/features/auth/useAuth'
 import { useGoals } from '@/hooks/useGoals'
 import { useRituals } from '@/hooks/useRituals'
 import { useI18n } from '@/i18n'
@@ -12,6 +13,8 @@ import { ErrorState } from '@/components/ui/ErrorState'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { AiGoalPlan } from '@/components/oracle/AiGoalPlan'
+import type { GoalPlan } from '@/services/ai'
 import { IconButton } from '@/components/ui/IconButton'
 import { Input } from '@/components/ui/Input'
 import { INPUT_CLASS } from '@/components/ui/inputClass'
@@ -31,7 +34,8 @@ function emptyForm() {
 export default function GoalsPage() {
   const { goals, isLoading, error, refetch, saveGoal, isSaving, removeGoal } =
     useGoals()
-  const { rituals } = useRituals()
+  const { rituals, createRitual } = useRituals()
+  const { user } = useAuth()
   const { t, tn, locale } = useI18n()
   const toast = useToast()
 
@@ -112,6 +116,33 @@ export default function GoalsPage() {
     }
   }
 
+  const canUseMaster =
+    Boolean(user?.isAdmin) ||
+    Boolean(user?.inventory.includes('binding_contract'))
+
+  // Creates the proposed rituals (the user clicked "Apply plan") and fills in
+  // the goal form. The goal itself is only saved when the user submits it.
+  const applyPlan = async (plan: GoalPlan) => {
+    const ids: string[] = []
+    for (const ritual of plan.rituals) {
+      const created = await createRitual({
+        title: ritual.title,
+        description: ritual.description,
+        difficulty: ritual.difficulty,
+        frequency: 'daily',
+      })
+      ids.push(created.id)
+    }
+    setForm({
+      title: plan.title,
+      description: plan.description,
+      targetDate: toDateKey(addDays(new Date(), plan.days)),
+      targetValue: plan.targetValue,
+      ritualIds: ids,
+    })
+    toast.success(tn('goals.planApplied', ids.length))
+  }
+
   const toggleRitual = (id: string) => {
     setForm((current) => ({
       ...current,
@@ -163,6 +194,13 @@ export default function GoalsPage() {
             {editingId ? t('goals.editTitle') : t('goals.new')}
           </h2>
           {formError && <Alert tone="error">{formError}</Alert>}
+          {!editingId && (
+            <AiGoalPlan
+              existingTitles={rituals.map((ritual) => ritual.title)}
+              allowMaster={canUseMaster}
+              onApply={applyPlan}
+            />
+          )}
           <label className="block">
             <span className="mb-1 block text-xs font-semibold text-zinc-400">
               {t('goals.titleLabel')}

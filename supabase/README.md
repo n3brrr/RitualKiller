@@ -5,18 +5,19 @@
 Aplica todas las migraciones de `supabase/migrations/` en orden, con la CLI de
 Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 
-| Migración                                             | Contenido                                                                                                  |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `20261113000100_schema.sql`                           | Tablas, catálogo de la tienda y trigger `handle_new_user`.                                                 |
-| `20261113000200_rls.sql`                              | Políticas RLS iniciales.                                                                                   |
-| `20261113000300_functions.sql`                        | RPC iniciales (completar, comprar, admin...).                                                              |
-| `20261116000100_ai_quota.sql`                         | Cuota por usuario para futuras funciones de IA.                                                            |
-| `20261116000200_security_hardening.sql`               | Bloqueo de escrituras directas, reglas de rituales, `public_profiles`, límites y permisos.                 |
-| `20261116000300_gameplay_rules.sql`                   | Zona horaria, ventana hoy/ayer, rachas desde el historial, efectos de objetos y archivado.                 |
-| `20261116000400_progress_and_import.sql`              | Esencia acumulada, logros en servidor, estadísticas, objetivos con `goal_rituals` e importación.           |
-| `20261116000500_account.sql`                          | Perfil y ajustes garantizados, idioma en `profiles.locale`, retirada de `delete_my_data`.                  |
-| `20261116000600_moderation_and_profiles.sql`          | Suspensiones, acciones de moderación auditadas y perfiles públicos ampliados.                              |
-| `20261118000100_social_notifications_and_streaks.sql` | Rango por esencia acumulada en `public_profiles`, notificaciones sociales y rachas con _gaps-and-islands_. |
+| Migración                                             | Contenido                                                                                                                                                                         |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `20261113000100_schema.sql`                           | Tablas, catálogo de la tienda y trigger `handle_new_user`.                                                                                                                        |
+| `20261113000200_rls.sql`                              | Políticas RLS iniciales.                                                                                                                                                          |
+| `20261113000300_functions.sql`                        | RPC iniciales (completar, comprar, admin...).                                                                                                                                     |
+| `20261116000100_ai_quota.sql`                         | Tabla y cuota iniciales de IA (sustituidas por `20261218000100`).                                                                                                                 |
+| `20261116000200_security_hardening.sql`               | Bloqueo de escrituras directas, reglas de rituales, `public_profiles`, límites y permisos.                                                                                        |
+| `20261116000300_gameplay_rules.sql`                   | Zona horaria, ventana hoy/ayer, rachas desde el historial, efectos de objetos y archivado.                                                                                        |
+| `20261116000400_progress_and_import.sql`              | Esencia acumulada, logros en servidor, estadísticas, objetivos con `goal_rituals` e importación.                                                                                  |
+| `20261116000500_account.sql`                          | Perfil y ajustes garantizados, idioma en `profiles.locale`, retirada de `delete_my_data`.                                                                                         |
+| `20261116000600_moderation_and_profiles.sql`          | Suspensiones, acciones de moderación auditadas y perfiles públicos ampliados.                                                                                                     |
+| `20261118000100_social_notifications_and_streaks.sql` | Rango por esencia acumulada en `public_profiles`, notificaciones sociales y rachas con _gaps-and-islands_.                                                                        |
+| `20261218000100_ai_limits.sql`                        | Límites estrictos de IA: interruptor, tope global, cuotas por usuario y función, consentimiento y reserva atómica (`ai_reserve`, solo `service_role`). Retira `consume_ai_quota`. |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo
@@ -33,17 +34,22 @@ ejecuta los tests de `supabase/tests/` como los roles `anon` y `authenticated`.
 
 ```bash
 supabase functions deploy delete-account
-supabase functions deploy ai-suggest-rituals   # opcional, responde 501 sin proveedor
+supabase functions deploy ai-assist   # opcional, solo con IA activada
 ```
 
 - `delete-account` necesita el secreto `SUPABASE_SERVICE_ROLE_KEY` (disponible por
   defecto en las funciones de Supabase). Borra el usuario de Auth y, en cascada,
   todos sus datos.
-- `ai-suggest-rituals` es el punto de extensión para IA: valida la sesión y la
-  cuota (`consume_ai_quota`). Para activarla, implementa `generateSuggestions`,
-  guarda la clave del proveedor como secreto (`supabase secrets set ...`), define
-  `AI_PROVIDER` y pon `VITE_AI_ENABLED=true` en el cliente.
-- Opcional: `ALLOWED_ORIGIN` restringe el CORS de las funciones a tu dominio.
+- `ai-assist` es el único punto de entrada de la IA (Oráculo). Valida la sesión,
+  reserva la cuota de forma atómica (`ai_reserve`, solo `service_role`), llama a
+  Gemini con una cadena de modelos de la capa gratuita y devuelve JSON validado.
+  Secretos: `GEMINI_API_KEY` (clave de Google AI Studio de un proyecto **sin
+  facturación**), `GEMINI_MODELS` (identificadores separados por comas, por orden
+  de preferencia) y `ALLOWED_ORIGIN` (obligatorio: sin él la función responde 500).
+  La IA está apagada por defecto: un administrador pone `ai_config.enabled = true`
+  y el cliente necesita `VITE_AI_ENABLED=true`. Los tests de su lógica están en
+  `supabase/functions/_shared/*.test.ts` (`pnpm test:functions`).
+- `ALLOWED_ORIGIN` restringe el CORS de las funciones a tu dominio (obligatorio para `ai-assist`).
 
 ## Configuración de Auth (panel de Supabase)
 

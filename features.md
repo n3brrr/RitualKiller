@@ -78,7 +78,7 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 - [ ] **Tests de componentes y páginas** con Testing Library para `HabitsPage`, `GoalsPage` y `SettingsPage`. _Afecta:_ `src/features/*/pages`, `src/test`. _Valor:_ hoy no hay ningún test de página.
 - [ ] **Tests E2E con Playwright** de los flujos críticos (registro, crear ritual, completar, comprar). _Afecta:_ nueva carpeta `e2e/`, `ci.yml`. _Valor:_ detecta regresiones de extremo a extremo.
-- [ ] **Tests de las Edge Functions** con `deno test`. _Afecta:_ `supabase/functions/*`, `ci.yml`. _Valor:_ hoy `delete-account` y `ai-suggest-rituals` no tienen tests.
+- [ ] **Tests de las Edge Functions** con `deno test`. _Afecta:_ `supabase/functions/*`, `ci.yml`. _Valor:_ hoy `delete-account` no tiene tests (`ai-assist` ya tiene los suyos con `pnpm test:functions`, sin Deno).
 - [ ] **Umbral de cobertura y chequeo de accesibilidad automático** (axe o Lighthouse CI) en `ci.yml`. _Afecta:_ `vitest.config.ts`, `ci.yml`. _Valor:_ respalda la promesa de WCAG 2.1 AA del README.
 
 ## 11. PWA, accesibilidad e i18n
@@ -91,7 +91,7 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 ## 12. Integraciones y funciones de IA
 
-**Situación actual:** la infraestructura existe (`AiProvider`, `edgeFunctionProvider`, `sanitizeSuggestions`, cuota en `consume_ai_quota` y la Edge Function `ai-suggest-rituals`), pero no está conectada a ninguna pantalla. `getAiProvider()` no se usa en ningún sitio, y `generateSuggestions` devuelve `null` en `supabase/functions/ai-suggest-rituals/index.ts`. El primer paso es cerrar ese circuito. El plan detallado (Gemini, límites por usuario y globales, consentimiento e interruptor de emergencia) está en [`docs/plan-ia-gemini.md`](docs/plan-ia-gemini.md); cubre las funciones de esta sección salvo moderación asistida y traducción.
+**Situación actual:** la infraestructura existe (`AiProvider`, `edgeFunctionProvider`, `sanitizeSuggestions`, cuota atómica `ai_reserve`/`ai_complete` y la Edge Function `ai-assist` con Gemini), pero el cliente aún no está conectado a ninguna pantalla: `getAiProvider()` no se usa en ningún sitio y apunta a la función antigua. El primer paso es cerrar ese circuito. El plan detallado (Gemini, límites por usuario y globales, consentimiento e interruptor de emergencia) está en [`docs/plan-ia-gemini.md`](docs/plan-ia-gemini.md); cubre las funciones de esta sección salvo moderación asistida y traducción.
 
 - [ ] **Sugerencias de rituales a partir de un objetivo.** Implementar `generateSuggestions` con un proveedor y salida JSON estructurada. En `HabitsPage` o `RitualLibrary`, mostrar vista previa con casillas antes de crear nada (UX-10 de la auditoría anterior). Pasar al modelo los títulos existentes para evitar duplicados y respetar el bloqueo de dificultad `master`. _Valor:_ es el uso para el que se preparó la base, con coste bajo.
 - [ ] **Alta rápida en lenguaje natural.** "Leer 20 min cada noche" se convierte en `{title, frequency, difficulty}` y rellena el formulario sin guardarlo. _Afecta:_ `HabitsPage`, `utils/validation.ts`, la Edge Function. _Valor:_ menos fricción al crear rituales, con un modelo pequeño.

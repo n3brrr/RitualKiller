@@ -66,7 +66,7 @@ flowchart LR
     H --> S[Servicios<br/>services/*]
   end
   S -->|anon key + JWT| API[(Supabase API<br/>PostgREST)]
-  S -->|JWT| EF[Edge Functions<br/>delete-account · ai-suggest-rituals]
+  S -->|JWT| EF[Edge Functions<br/>delete-account · ai-assist]
   API --> DB[(Postgres<br/>RLS + funciones SQL)]
   EF --> DB
   EF --> AUTH[Supabase Auth]
@@ -115,7 +115,7 @@ pnpm dev   # http://localhost:3000
 2. **Edge Functions:**
    ```bash
    supabase functions deploy delete-account        # necesaria para eliminar cuentas
-   supabase functions deploy ai-suggest-rituals    # opcional (punto de extensión de IA)
+   supabase functions deploy ai-assist             # opcional (IA con Gemini, ver supabase/README.md)
    ```
 3. **Auth (panel de Supabase):** longitud mínima de contraseña 8, _Leaked password protection_ y _Secure password change_ activados, y las URLs `https://<dominio>/auth/callback` y `https://<dominio>/reset-password` en las redirecciones permitidas.
 4. **Primer administrador:**
@@ -127,18 +127,20 @@ El detalle de cada migración y de las funciones está en [`supabase/README.md`]
 
 ## Scripts
 
-| Comando          | Descripción                                                                   |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `pnpm dev`       | Servidor de desarrollo de Vite en `localhost:3000`.                           |
-| `pnpm build`     | Build de producción en `dist/`.                                               |
-| `pnpm preview`   | Sirve el build localmente.                                                    |
-| `pnpm typecheck` | Comprobación de tipos con `tsc --noEmit`.                                     |
-| `pnpm lint`      | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).               |
-| `pnpm format`    | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).      |
-| `pnpm test`      | Tests del cliente con Vitest y Testing Library.                               |
-| `pnpm test:db`   | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite). |
-| `pnpm analyze`   | Genera el informe del bundle en `reports/` (no se publica).                   |
-| `pnpm verify`    | Ejecuta todo lo anterior, como la integración continua.                       |
+| Comando               | Descripción                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Servidor de desarrollo de Vite en `localhost:3000`.                                          |
+| `pnpm build`          | Build de producción en `dist/`.                                                              |
+| `pnpm preview`        | Sirve el build localmente.                                                                   |
+| `pnpm typecheck`      | Comprobación de tipos con `tsc --noEmit`.                                                    |
+| `pnpm lint`           | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).                              |
+| `pnpm format`         | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).                     |
+| `pnpm test`           | Tests del cliente con Vitest y Testing Library.                                              |
+| `pnpm test:db`        | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite).                |
+| `pnpm test:functions` | Lógica de las Edge Functions (Vitest, sin Deno).                                             |
+| `pnpm test:e2e`       | Tests end-to-end con Playwright (escritorio y móvil) contra el build y un Supabase simulado. |
+| `pnpm analyze`        | Genera el informe del bundle en `reports/` (no se publica).                                  |
+| `pnpm verify`         | Ejecuta todo lo anterior, como la integración continua.                                      |
 
 ## Calidad y tests
 

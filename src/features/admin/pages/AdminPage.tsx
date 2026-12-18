@@ -18,6 +18,7 @@ import { useI18n, type TranslationKey } from '@/i18n'
 import { errorMessage } from '@/lib/errors'
 import { formatDateTime } from '@/utils/dates'
 import { ADMIN_USERS_PAGE } from '@/services/adminService'
+import { AdminAiPanel } from '../components/AdminAiPanel'
 import Loading from '@/components/animations/Loading'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { Alert } from '@/components/ui/Alert'
@@ -283,7 +284,15 @@ export default function AdminPage() {
             />
           </label>
         </div>
-        <div className="overflow-x-auto" aria-busy={usersFetching}>
+        <div
+          className="overflow-x-auto"
+          aria-busy={usersFetching}
+          role="region"
+          aria-label={t('admin.users')}
+          // A scrollable region must be reachable with the keyboard (WCAG 2.1.1).
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+        >
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">{t('admin.users')}</caption>
             <thead>
@@ -411,6 +420,8 @@ export default function AdminPage() {
           </IconButton>
         </nav>
       </Card>
+
+      <AdminAiPanel />
 
       <Card as="section">
         <h2 className="mb-3 text-sm font-semibold text-zinc-300">

@@ -9,6 +9,9 @@ export default tseslint.config(
   {
     ignores: [
       'dist',
+      'dist-e2e',
+      'playwright-report',
+      'test-results',
       'node_modules',
       'coverage',
       '.claude',

@@ -1,5 +1,10 @@
 import type { Difficulty } from '@/types'
-import type { RitualSuggestion } from './types'
+import type {
+  CoachReport,
+  GoalPlan,
+  QuickAddResult,
+  RitualSuggestion,
+} from './types'
 
 const DIFFICULTIES: readonly Difficulty[] = ['novice', 'adept', 'master']
 export const MAX_SUGGESTIONS = 5
@@ -55,4 +60,92 @@ export function parseSuggestionsText(text: string): RitualSuggestion[] {
 /** Normalises the user goal before it is sent to any provider. */
 export function normalizeGoal(goal: string): string {
   return goal.replace(/\s+/g, ' ').trim().slice(0, MAX_GOAL_LENGTH)
+}
+
+export const MAX_QUICK_TEXT_LENGTH = 120
+
+/** Model output is untrusted: same rules as the Edge Function, applied again. */
+export function sanitizeQuickAdd(
+  value: unknown,
+  allowMaster = false,
+): QuickAddResult | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const record = value as Record<string, unknown>
+  const title =
+    typeof record.title === 'string' ? record.title.trim().slice(0, 100) : ''
+  if (!title) return null
+  let difficulty: Difficulty = DIFFICULTIES.includes(
+    record.difficulty as Difficulty,
+  )
+    ? (record.difficulty as Difficulty)
+    : 'novice'
+  if (difficulty === 'master' && !allowMaster) difficulty = 'adept'
+  return {
+    title,
+    description:
+      typeof record.description === 'string'
+        ? record.description.trim().slice(0, 500)
+        : '',
+    difficulty,
+    frequency: record.frequency === 'weekly' ? 'weekly' : 'daily',
+  }
+}
+
+function clampInt(value: unknown, min: number, max: number, fallback: number) {
+  const n =
+    typeof value === 'number' && Number.isFinite(value)
+      ? Math.round(value)
+      : fallback
+  return Math.min(Math.max(n, min), max)
+}
+
+export function sanitizeGoalPlan(
+  value: unknown,
+  allowMaster = false,
+): GoalPlan | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const record = value as Record<string, unknown>
+  const title =
+    typeof record.title === 'string' ? record.title.trim().slice(0, 80) : ''
+  if (title.length < 2) return null
+  const rituals = sanitizeSuggestions(record.rituals)
+    .map((ritual) =>
+      ritual.difficulty === 'master' && !allowMaster
+        ? { ...ritual, difficulty: 'adept' as const }
+        : ritual,
+    )
+    .slice(0, 3)
+  if (rituals.length === 0) return null
+  return {
+    title,
+    description:
+      typeof record.description === 'string'
+        ? record.description.trim().slice(0, 300)
+        : '',
+    targetValue: clampInt(record.targetValue, 1, 365, 30),
+    days: clampInt(record.days, 7, 180, 30),
+    rituals,
+  }
+}
+
+export function sanitizeCoach(value: unknown): CoachReport | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const record = value as Record<string, unknown>
+  const text = (key: string) =>
+    typeof record[key] === 'string'
+      ? (record[key] as string).trim().slice(0, 300)
+      : ''
+  const summary = text('summary')
+  if (!summary) return null
+  const n = record.focusRitual
+  return {
+    summary,
+    win: text('win'),
+    focus: text('focus'),
+    tip: text('tip'),
+    focusRitual:
+      typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 10
+        ? n
+        : null,
+  }
 }

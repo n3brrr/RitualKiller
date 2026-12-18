@@ -36,7 +36,14 @@ export interface AdminErrorLog {
 
 export interface ModerationEntry {
   id: string
-  action: 'delete_post' | 'delete_comment' | 'suspend' | 'unsuspend'
+  action:
+    | 'delete_post'
+    | 'delete_comment'
+    | 'suspend'
+    | 'unsuspend'
+    | 'ai_config'
+    | 'ai_block'
+    | 'ai_unblock'
   adminName: string | null
   targetName: string | null
   createdAt: string
@@ -49,7 +56,100 @@ export function likePattern(search: string): string {
   return `%${search.replace(/[\\%_]/g, (char) => `\\${char}`)}%`
 }
 
+export interface AiConfigValues {
+  enabled: boolean
+  globalDailyCalls: number
+  userHourly: number
+  userDaily: number
+  userMonthly: number
+  userDailyTokens: number
+}
+
+export interface AdminAiOverview {
+  config: AiConfigValues
+  today: { calls: number; failed: number; tokens: number }
+  month: { calls: number; tokens: number }
+  byFeature: { feature: string; calls: number }[]
+  byModel: { model: string; calls: number }[]
+  topUsers: {
+    userId: string
+    username: string
+    calls: number
+    blocked: boolean
+  }[]
+}
+
+interface AiOverviewRow {
+  config?: {
+    enabled?: boolean
+    global_daily_calls?: number
+    user_hourly?: number
+    user_daily?: number
+    user_monthly?: number
+    user_daily_tokens?: number
+  }
+  today?: { calls?: number; failed?: number; tokens?: number }
+  month?: { calls?: number; tokens?: number }
+  byFeature?: { feature: string; calls: number }[]
+  byModel?: { model: string; calls: number }[]
+  topUsers?: {
+    userId: string
+    username: string
+    calls: number
+    blocked: boolean
+  }[]
+}
+
+export function mapAiOverview(row: AiOverviewRow): AdminAiOverview {
+  const config = row.config ?? {}
+  return {
+    config: {
+      enabled: config.enabled === true,
+      globalDailyCalls: config.global_daily_calls ?? 0,
+      userHourly: config.user_hourly ?? 0,
+      userDaily: config.user_daily ?? 0,
+      userMonthly: config.user_monthly ?? 0,
+      userDailyTokens: config.user_daily_tokens ?? 0,
+    },
+    today: {
+      calls: row.today?.calls ?? 0,
+      failed: row.today?.failed ?? 0,
+      tokens: row.today?.tokens ?? 0,
+    },
+    month: { calls: row.month?.calls ?? 0, tokens: row.month?.tokens ?? 0 },
+    byFeature: row.byFeature ?? [],
+    byModel: row.byModel ?? [],
+    topUsers: row.topUsers ?? [],
+  }
+}
+
 export const adminService = {
+  async getAiOverview(): Promise<AdminAiOverview> {
+    const { data, error } = await supabase.rpc('admin_ai_overview')
+    if (error) throw error
+    return mapAiOverview((data ?? {}) as AiOverviewRow)
+  },
+
+  async setAiConfig(values: AiConfigValues): Promise<void> {
+    const { error } = await supabase.rpc('admin_set_ai_config', {
+      p_enabled: values.enabled,
+      p_global_daily_calls: values.globalDailyCalls,
+      p_user_hourly: values.userHourly,
+      p_user_daily: values.userDaily,
+      p_user_monthly: values.userMonthly,
+      p_user_daily_tokens: values.userDailyTokens,
+    })
+    if (error) throw error
+  },
+
+  async setAiBlock(userId: string, blocked: boolean): Promise<void> {
+    const { error } = await supabase.rpc('admin_set_ai_block', {
+      p_user: userId,
+      p_blocked: blocked,
+    })
+    if (error) throw error
+  },
+
   async getMetrics(): Promise<AdminMetrics> {
     const { data, error } = await supabase.rpc('admin_metrics')
     if (error) throw error

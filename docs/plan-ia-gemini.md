@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans. Los pasos usan checkboxes (`- [ ]`).
 
-**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2); pendiente de empezar la Fase 0.
+**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 a 8 (base de datos, Edge Function con cuatro funciones, cliente, consentimiento, Oráculo, alta rápida, plan de objetivo, coach semanal y panel de admin), con tests de base de datos, de la función, de componentes y e2e con Playwright. Solo falta la Fase 0 manual (clave de Google y modelos) y la prueba contra Gemini real de la Fase 9.
 
 **Objetivo:** añadir un apartado de IA (`/app/oracle`) con cuatro funciones que llaman a la API de Gemini **solo desde una Edge Function**, con límites por usuario, límites globales, consentimiento explícito, interruptor de emergencia y tests de cada barrera.
 
@@ -81,7 +81,7 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 
 **Files:** crear `supabase/migrations/20261218000100_ai_limits.sql`, `supabase/tests/ai.test.ts` · modificar `supabase/README.md`, `src/lib/errors.ts`.
 
-- [ ] Tests primero (PGlite), en `ai.test.ts`:
+- [x] Tests primero (PGlite), en `ai.test.ts`:
   - Un usuario sin consentimiento, sin email confirmado o con menos de 24 h recibe `ai_not_eligible`.
   - Se agota el límite por hora, por día y por mes de una función y el siguiente intento falla con `quota_exceeded` sin insertar fila.
   - El límite de una función no consume el de otra, pero el total de usuario sí se aplica.
@@ -91,7 +91,7 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
   - Un usuario no puede leer ni escribir `ai_usage` ni `ai_config` (RLS), y `delete from` de otro usuario no afecta.
   - Un valor de `ai_config` por encima del techo se recorta al techo.
   - Un usuario suspendido o con `ai_blocked` no puede reservar.
-- [ ] Migración:
+- [x] Migración:
   - `user_settings.ai_consent_at timestamptz` y `profiles.ai_blocked boolean default false`.
   - `ai_config` (fila única, RLS sin políticas): `enabled`, límites por función, totales por usuario, topes globales.
   - Ampliar `ai_usage`: `feature`, `model`, `status` (`reserved|ok|failed`), `tokens_in`, `tokens_out`, `latency_ms`, `completed_at`. Conservar 35 días; limpieza con `pg_cron` si está disponible o al reservar.
@@ -100,14 +100,14 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
   - `ai_status()` (ejecutable por `authenticated`): devuelve solo para `auth.uid()` el consentimiento, lo que queda por función hoy y el interruptor global. Nada más.
   - `set_ai_consent(p_enabled boolean)` para `authenticated`; revocar elimina el consentimiento y no borra historial.
   - Retirar `consume_ai_quota` (`drop function`) y revocar permisos del resto a `public`/`anon`/`authenticated` según corresponda.
-- [ ] Añadir `ai_disabled`, `ai_budget_exhausted`, `ai_not_eligible` y `ai_unavailable` a `src/lib/errors.ts` con sus textos en `es.ts` y `en.ts`.
-- [ ] `pnpm test:db`. Commit `feat(db): add strict AI limits, consent and atomic reservation`.
+- [x] Añadir `ai_disabled`, `ai_budget_exhausted`, `ai_not_eligible` y `ai_unavailable` a `src/lib/errors.ts` con sus textos en `es.ts` y `en.ts`.
+- [x] `pnpm test:db`. Commit `feat(db): add strict AI limits, consent and atomic reservation`.
 
 ### Fase 2 · Edge Function `ai-assist`
 
 **Files:** crear `supabase/functions/ai-assist/index.ts`, `supabase/functions/_shared/gemini.ts`, `_shared/aiGuard.ts`, `_shared/aiSchemas.ts` y sus tests `*.test.ts` · retirar `supabase/functions/ai-suggest-rituals/` · modificar `.github/workflows/ci.yml`, `supabase/README.md`.
 
-- [ ] Tests con `deno test` y `fetch` simulado:
+- [x] Tests con Vitest (`pnpm test:functions`, sin Deno) y `fetch` simulado. La lógica vive en módulos TypeScript puros con dependencias inyectadas y `index.ts` solo hace de pegamento con Deno:
   - Sin `Authorization` → 401. Método distinto de POST → 405. Cuerpo > 4 KB → 413. Campo desconocido o función no permitida → 400.
   - `ai_reserve` rechaza → 429/403 con el código correcto y **sin** llamar a Gemini.
   - Gemini responde 500 dos veces → `ai_unavailable` y la reserva se cierra como `failed`.
@@ -115,68 +115,68 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
   - Respuesta con JSON roto, campos extra o textos largos → se sanea o se descarta; nunca se devuelve texto sin validar.
   - La clave no aparece en ninguna respuesta ni en `console.*`.
   - Un texto de usuario que intenta cambiar las instrucciones («ignora lo anterior…») no altera el esquema de salida.
-- [ ] `_shared/gemini.ts`: cliente mínimo (`fetch`, cabecera `x-goog-api-key`, `AbortController`, lectura de `usageMetadata`) con **cadena de modelos**: lee `GEMINI_MODELS`, prueba cada uno por orden y salta al siguiente ante 429/5xx/_timeout_ (máximo 3 intentos por petición). Si todos fallan, `ai_unavailable`. Registra el modelo que respondió. Sin dependencias nuevas. Test: el primer modelo da 429 y responde el segundo; todos dan 429 y se cierra la reserva como `failed`.
-- [ ] `_shared/aiGuard.ts`: valida JWT con `getCaller`, cuerpo y tamaño, llama a `ai_reserve` con el cliente `service_role`, ejecuta la función y siempre cierra con `ai_complete` (en `finally`).
-- [ ] `_shared/aiSchemas.ts`: por función, esquema de entrada, `systemInstruction`, `responseSchema` y saneado de salida. Compartir la lógica de `src/services/ai/sanitize.ts` o duplicarla con un test que compruebe que ambas coinciden.
-- [ ] `ai-assist/index.ts`: enruta por `feature`, devuelve JSON con `{ data, remaining }`.
-- [ ] CORS: exigir `ALLOWED_ORIGIN` en producción (sin él, la función responde 500 al arrancar en vez de usar `*`).
-- [ ] `supabase/config.toml` o equivalente: `verify_jwt = true` para `ai-assist`.
-- [ ] Añadir `deno test` a `ci.yml` (cierra también el punto «tests de Edge Functions» de `features.md` para esta función).
-- [ ] Commit `feat(ai): add the Gemini-backed ai-assist Edge Function`.
+- [x] `_shared/gemini.ts`: cliente mínimo (`fetch`, cabecera `x-goog-api-key`, `AbortController`, lectura de `usageMetadata`) con **cadena de modelos**: lee `GEMINI_MODELS`, prueba cada uno por orden y salta al siguiente ante 429/5xx/_timeout_ (máximo 3 intentos por petición). Si todos fallan, `ai_unavailable`. Registra el modelo que respondió. Sin dependencias nuevas. Test: el primer modelo da 429 y responde el segundo; todos dan 429 y se cierra la reserva como `failed`.
+- [x] `_shared/aiGuard.ts`: valida JWT con `getCaller`, cuerpo y tamaño, llama a `ai_reserve` con el cliente `service_role`, ejecuta la función y siempre cierra con `ai_complete` (en `finally`).
+- [x] `_shared/aiSchemas.ts`: por función, esquema de entrada, `systemInstruction`, `responseSchema` y saneado de salida. Compartir la lógica de `src/services/ai/sanitize.ts` o duplicarla con un test que compruebe que ambas coinciden.
+- [x] `ai-assist/index.ts`: enruta por `feature`, devuelve JSON con `{ data, remaining }`.
+- [x] CORS: exigir `ALLOWED_ORIGIN` en producción (sin él, la función responde 500 al arrancar en vez de usar `*`).
+- [x] `verify_jwt`: no hace falta `config.toml`; Supabase lo exige por defecto (igual que `delete-account`) y además la función valida el token con `getCaller`.
+- [x] Añadir `pnpm test:functions` a `ci.yml` y a `pnpm verify` (cubre `ai-assist`; `delete-account` sigue sin tests).
+- [x] Commit `feat(ai): add the Gemini-backed ai-assist Edge Function`.
 
 ### Fase 3 · Cliente: servicio, hook y errores
 
 **Files:** modificar `src/services/ai/index.ts`, `types.ts` · crear `src/hooks/useAi.ts`, tests en `src/services/ai/test/` y `src/hooks/test/`.
 
-- [ ] Tests: `getAiProvider()` devuelve el proveedor deshabilitado con el flag apagado; `edgeFunctionProvider` mapea 429/403/501 a los errores de `errors.ts`; la salida se vuelve a sanear.
-- [ ] Extender `AiProvider` con `quickAdd`, `planGoal` y `weeklyCoach` (cada una con su tipo de entrada/salida estricto). Todas llaman a `supabase.functions.invoke('ai-assist', ...)`.
-- [ ] `useAiStatus()` (consulta `ai_status`) y `useAiConsent()` (mutación `set_ai_consent`), con invalidación de `ai-status`.
-- [ ] Commit `feat(ai): client provider and hooks for ai-assist`.
+- [x] Tests: `getAiProvider()` devuelve el proveedor deshabilitado con el flag apagado; `edgeFunctionProvider` mapea 429/403/501 a los errores de `errors.ts`; la salida se vuelve a sanear.
+- [x] Extender `AiProvider` con `quickAdd`, `planGoal` y `weeklyCoach` (cada una con su tipo de entrada/salida estricto). Todas llaman a `supabase.functions.invoke('ai-assist', ...)`.
+- [x] `useAiStatus()` (consulta `ai_status`) y `useAiConsent()` (mutación `set_ai_consent`), con invalidación de `ai-status`.
+- [x] Commit `feat(ai): client provider and hooks for ai-assist`.
 
 ### Fase 4 · Ajustes y consentimiento
 
 **Files:** modificar `SettingsPage.tsx`, `es.ts`, `en.ts` · test de página.
 
-- [ ] Sección «Inteligencia artificial» en Ajustes: interruptor de consentimiento con texto claro (qué se envía a Google, qué no, límites diarios y cómo revocar).
-- [ ] Sin consentimiento, el apartado y los botones de IA no se muestran activos y explican por qué.
-- [ ] Test: activar y desactivar el consentimiento llama a la RPC y actualiza el estado.
-- [ ] Commit `feat(settings): AI consent toggle`.
+- [x] Sección «Inteligencia artificial» en Ajustes: interruptor de consentimiento con texto claro (qué se envía a Google, qué no, límites diarios y cómo revocar).
+- [x] Sin consentimiento, el apartado y los botones de IA no se muestran activos y explican por qué.
+- [x] Test: activar y desactivar el consentimiento llama a la RPC y actualiza el estado.
+- [x] Commit `feat(settings): AI consent toggle`.
 
 ### Fase 5 · Apartado Oráculo y sugerencias de rituales (primera entrega)
 
 **Files:** crear `src/features/oracle/pages/OraclePage.tsx`, `src/components/oracle/*` · modificar `src/App.tsx` (ruta lazy y `PAGE_TITLES`), `AppLayout.tsx` (menú, visible solo con `VITE_AI_ENABLED=true`), `es.ts`, `en.ts`.
 
-- [ ] Página con medidor de uso («Te quedan 7 de 10 consultas hoy»), estado de consentimiento y estados de error y de límite agotado con `errorMessage(error, t)`.
-- [ ] Sugerencias: campo de objetivo (200 caracteres), envío, lista con casillas y vista previa; solo se crean los rituales marcados, con las RPC y validaciones existentes. Se pasan al servidor los títulos existentes (máx. 50) para evitar duplicados y se respeta el bloqueo de dificultad `master`.
-- [ ] Botón de envío deshabilitado mientras hay una petición en curso y tras agotar el cupo (evita doble clic y reintentos).
-- [ ] Tests de página: estados vacío, cargando, límite alcanzado, error y creación solo de los marcados. Revisión a 390 px y en inglés.
-- [ ] Commit `feat(oracle): AI ritual suggestions page`.
+- [x] Página con medidor de uso («Te quedan 7 de 10 consultas hoy»), estado de consentimiento y estados de error y de límite agotado con `errorMessage(error, t)`.
+- [x] Sugerencias: campo de objetivo (200 caracteres), envío, lista con casillas y vista previa; solo se crean los rituales marcados, con las RPC y validaciones existentes. Se pasan al servidor los títulos existentes (máx. 50) para evitar duplicados y se respeta el bloqueo de dificultad `master`.
+- [x] Botón de envío deshabilitado mientras hay una petición en curso y tras agotar el cupo (evita doble clic y reintentos).
+- [x] Tests de página: estados vacío, cargando, límite alcanzado, error y creación solo de los marcados. Revisión a 390 px y en inglés.
+- [x] Commit `feat(oracle): AI ritual suggestions page`.
 
 ### Fase 6 · Alta rápida y plan para un objetivo
 
-- [ ] `quick_add`: «Leer 20 min cada noche» → `{title, frequency, difficulty}`; rellena el formulario de `HabitsPage` sin guardar. Esquema estricto y validación con `utils/validation.ts`.
-- [ ] `goal_plan`: desde `GoalsPage`, propone rituales vinculados, `target_value` y fecha; el usuario edita y confirma, y solo entonces se llama a `save_goal`. Validar que `target_value` y fecha caben en los límites de `save_goal`.
-- [ ] Tests de servidor (Deno) y de cliente por función. Commits `feat(habits): AI quick add` y `feat(goals): AI goal plan`.
+- [x] `quick_add`: «Leer 20 min cada noche» → `{title, frequency, difficulty}`; rellena el formulario de `HabitsPage` sin guardar. Esquema estricto y validación con `utils/validation.ts`.
+- [x] `goal_plan`: desde `GoalsPage`, propone rituales vinculados, `target_value` y fecha; el usuario edita y confirma, y solo entonces se llama a `save_goal`. Validar que `target_value` y fecha caben en los límites de `save_goal`.
+- [x] Tests de servidor (Deno) y de cliente por función. Commits `feat(habits): AI quick add` y `feat(goals): AI goal plan`.
 
 ### Fase 7 · Coach semanal
 
-- [ ] Migración con `ai_coach_reports (user_id, week_start, content, created_at, unique(user_id, week_start))`, RLS de solo lectura del propio usuario; escritura únicamente por `service_role`.
-- [ ] La Edge Function calcula los agregados en el servidor (`my_stats`, cumplimiento por ritual y día de la semana) y envía solo números a Gemini. Si ya existe el informe de la semana, lo devuelve sin llamar a Google ni gastar cupo.
-- [ ] Tarjeta en el Altar o el Oráculo con el último informe. Tests: una sola llamada por semana y usuario, sin nombres ni textos libres en el _prompt_.
-- [ ] Commit `feat(oracle): weekly AI coach`.
+- [x] Migración con `ai_coach_reports (user_id, week_start, content, created_at, unique(user_id, week_start))`, RLS de solo lectura del propio usuario; escritura únicamente por `service_role`.
+- [x] La Edge Function calcula los agregados en el servidor (`my_stats`, cumplimiento por ritual y día de la semana) y envía solo números a Gemini. Si ya existe el informe de la semana, lo devuelve sin llamar a Google ni gastar cupo.
+- [x] Tarjeta en el Altar o el Oráculo con el último informe. Tests: una sola llamada por semana y usuario, sin nombres ni textos libres en el _prompt_.
+- [x] Commit `feat(oracle): weekly AI coach`.
 
 ### Fase 8 · Administración y observabilidad
 
-- [ ] RPC `admin_ai_overview()` y `admin_set_ai_config()` (con registro de auditoría): llamadas y tokens de hoy y del mes, usuarios con más consumo, errores por tipo, interruptor global y límites.
-- [ ] Pestaña «IA» en `AdminPage` con el interruptor de emergencia y la posibilidad de bloquear a un usuario (`ai_blocked`).
-- [ ] Alerta en `error_logs` cuando se alcanza el 80 % del tope global.
-- [ ] Tests de permisos: un no administrador no puede leer ni cambiar nada.
-- [ ] Commit `feat(admin): AI usage overview and kill switch`.
+- [x] RPC `admin_ai_overview()` y `admin_set_ai_config()` (con registro de auditoría): llamadas y tokens de hoy y del mes, usuarios con más consumo, errores por tipo, interruptor global y límites.
+- [x] Pestaña «IA» en `AdminPage` con el interruptor de emergencia y la posibilidad de bloquear a un usuario (`ai_blocked`).
+- [x] Alerta en `error_logs` cuando se alcanza el 80 % del tope global.
+- [x] Tests de permisos: un no administrador no puede leer ni cambiar nada.
+- [x] Commit `feat(admin): AI usage overview and kill switch`.
 
 ### Fase 9 · Documentación, verificación y despliegue
 
 - [ ] Actualizar `README.md` (funcionalidad y sección de seguridad), `supabase/README.md` (migraciones, función `ai-assist`, secretos `GEMINI_API_KEY`, `GEMINI_MODELS`, `ALLOWED_ORIGIN`), `.env.example`, `CLAUDE.md` (sección AI) y marcar los puntos hechos en `features.md` sección 12.
-- [ ] `pnpm verify` completo y `deno test` en verde.
+- [ ] `pnpm verify` completo en verde.
 - [ ] Prueba manual en un proyecto de Supabase de pruebas con una clave de pruebas: agotar cada límite, apagar el interruptor, revocar el consentimiento, enviar una entrada con instrucciones maliciosas y confirmar en el panel de Google que las llamadas por modelo coinciden con `ai_usage`.
 - [ ] Despliegue: `supabase secrets set ...`, `supabase functions deploy ai-assist`, aplicar migraciones, activar `VITE_AI_ENABLED=true` solo en el entorno que corresponda. Empezar con límites bajos y subirlos tras una semana de datos.
 
@@ -200,5 +200,5 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 - Superar cualquier límite devuelve un error traducido y **no** llama a Gemini ni gasta cupo.
 - 10 peticiones simultáneas con cupo 5 consumen exactamente 5.
 - El usuario no puede ejecutar `ai_reserve`/`ai_complete` ni leer `ai_usage`/`ai_config`.
-- Cada función tiene tests de servidor, de cliente y de base de datos; `pnpm verify` y `deno test` pasan en CI.
+- Cada función tiene tests de servidor, de cliente y de base de datos; `pnpm verify` (incluye `test:functions`) pasa en CI.
 - La documentación describe la configuración, los límites y cómo apagar la IA.
