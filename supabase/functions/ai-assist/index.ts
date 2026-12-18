@@ -37,6 +37,34 @@ Deno.serve((request) => {
       })
       if (error) console.error('ai_complete_failed')
     },
+    async loadContext(userId, feature) {
+      const { data: period, error: periodError } =
+        await admin.rpc('ai_coach_week')
+      if (periodError || typeof period !== 'string') throw new Error('period')
+      const { data: cached } = await admin
+        .from('ai_coach_reports')
+        .select('content')
+        .eq('user_id', userId)
+        .eq('week_start', period)
+        .eq('feature', feature)
+        .maybeSingle()
+      if (cached?.content)
+        return { period, cached: cached.content, context: null }
+      const { data: context, error } = await admin.rpc('ai_coach_context', {
+        p_user: userId,
+      })
+      if (error) throw new Error('context')
+      return { period, cached: null, context }
+    },
+    async store(userId, feature, period, data) {
+      const { error } = await admin
+        .from('ai_coach_reports')
+        .upsert(
+          { user_id: userId, week_start: period, feature, content: data },
+          { onConflict: 'user_id,week_start,feature', ignoreDuplicates: true },
+        )
+      if (error) console.error('ai_store_failed')
+    },
     generate: (geminiRequest) =>
       callGemini({ apiKey, models, request: geminiRequest }),
   })

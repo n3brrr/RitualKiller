@@ -29,6 +29,35 @@ function makeDeps(overrides: Partial<AiGuardDeps> = {}) {
     authenticate: vi.fn(async () => 'user-1'),
     reserve: vi.fn(async () => 42),
     complete: vi.fn(async () => {}),
+    loadContext: vi.fn(async () => ({
+      period: '2026-12-14',
+      cached: null as unknown,
+      context: {
+        completionsThisWeek: 9,
+        completionsLastWeek: 5,
+        activeRituals: 2,
+        bestWeekday: 1,
+        rituals: [
+          {
+            n: 1,
+            difficulty: 'novice',
+            frequency: 'daily',
+            doneThisWeek: 7,
+            expectedThisWeek: 7,
+            doneLastWeek: 4,
+          },
+          {
+            n: 2,
+            difficulty: 'adept',
+            frequency: 'daily',
+            doneThisWeek: 2,
+            expectedThisWeek: 7,
+            doneLastWeek: 1,
+          },
+        ],
+      },
+    })),
+    store: vi.fn(async () => {}),
     generate: vi.fn(async () => ({
       text: JSON.stringify([
         {
@@ -290,6 +319,208 @@ describe('handleAiRequest', () => {
     expect(calls[0][0].systemInstruction).toContain('never master')
     expect(calls[1][0].systemInstruction).toContain('in Spanish')
     expect(calls[1][0].systemInstruction).toContain('novice, adept or master')
+  })
+})
+
+const coachBody = { feature: 'weekly_coach', locale: 'en' }
+const coachText = JSON.stringify({
+  summary: 'Better than last week.',
+  win: 'Ritual 1 was perfect.',
+  focus: 'Ritual 2 needs attention.',
+  tip: 'Pick one fixed time.',
+  focusRitual: 2,
+})
+
+describe('quick_add', () => {
+  const body = {
+    feature: 'quick_add',
+    locale: 'es',
+    text: 'Leer 20 min cada noche',
+  }
+  it('returns one sanitised ritual and downgrades master', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: JSON.stringify({
+          title: ' Leer ',
+          description: 'x',
+          difficulty: 'master',
+          frequency: 'weekly',
+          extra: 1,
+        }),
+        model: 'm',
+        tokensIn: 1,
+        tokensOut: 1,
+      })),
+    })
+    const response = await handleAiRequest(post(body), deps)
+    expect(await json(response)).toEqual({
+      data: {
+        title: 'Leer',
+        description: 'x',
+        difficulty: 'adept',
+        frequency: 'weekly',
+      },
+    })
+    expect(vi.mocked(deps.generate).mock.calls[0][0].maxOutputTokens).toBe(200)
+  })
+
+  it('rejects a long text and treats an empty title as unusable', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: JSON.stringify({
+          title: '',
+          description: '',
+          difficulty: 'novice',
+          frequency: 'daily',
+        }),
+        model: 'm',
+        tokensIn: 1,
+        tokensOut: 1,
+      })),
+    })
+    expect(
+      (await handleAiRequest(post({ ...body, text: 'a'.repeat(121) }), deps))
+        .status,
+    ).toBe(400)
+    expect((await handleAiRequest(post(body), deps)).status).toBe(502)
+  })
+})
+
+describe('goal_plan', () => {
+  const body = {
+    feature: 'goal_plan',
+    locale: 'en',
+    intent: 'Get fit',
+    existingTitles: [],
+  }
+  it('clamps numbers and keeps at most three rituals', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: JSON.stringify({
+          title: 'Get fit',
+          description: 'd',
+          targetValue: 99999,
+          days: 2,
+          rituals: Array.from({ length: 6 }, (_, i) => ({
+            title: `R${i}`,
+            description: '',
+            difficulty: 'novice',
+          })),
+        }),
+        model: 'm',
+        tokensIn: 1,
+        tokensOut: 1,
+      })),
+    })
+    const { data } = (await json(await handleAiRequest(post(body), deps))) as {
+      data: { targetValue: number; days: number; rituals: unknown[] }
+    }
+    expect(data.targetValue).toBe(365)
+    expect(data.days).toBe(7)
+    expect(data.rituals).toHaveLength(3)
+  })
+
+  it('is unusable without rituals or a title', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: JSON.stringify({
+          title: 'Goal',
+          description: '',
+          targetValue: 10,
+          days: 30,
+          rituals: [],
+        }),
+        model: 'm',
+        tokensIn: 1,
+        tokensOut: 1,
+      })),
+    })
+    expect((await handleAiRequest(post(body), deps)).status).toBe(502)
+  })
+})
+
+describe('weekly_coach', () => {
+  it('builds the prompt from database numbers only and stores the report', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: coachText,
+        model: 'm',
+        tokensIn: 3,
+        tokensOut: 3,
+      })),
+    })
+    const response = await handleAiRequest(post(coachBody), deps)
+    const { data } = (await json(response)) as { data: { focusRitual: number } }
+    expect(data.focusRitual).toBe(2)
+    const built = vi.mocked(deps.generate).mock.calls[0][0]
+    expect(JSON.parse(built.userText)).toMatchObject({ activeRituals: 2 })
+    expect(built.userText).not.toMatch(/user|email|title/i)
+    expect(deps.store).toHaveBeenCalledWith(
+      'user-1',
+      'weekly_coach',
+      '2026-12-14',
+      expect.any(Object),
+    )
+  })
+
+  it('returns the stored report without reserving quota or calling Gemini', async () => {
+    const report = {
+      summary: 's',
+      win: '',
+      focus: '',
+      tip: '',
+      focusRitual: null,
+    }
+    const deps = makeDeps({
+      loadContext: vi.fn(async () => ({
+        period: '2026-12-14',
+        cached: report,
+        context: {},
+      })),
+    })
+    const response = await handleAiRequest(post(coachBody), deps)
+    expect(await json(response)).toEqual({ data: report, cached: true })
+    expect(deps.reserve).not.toHaveBeenCalled()
+    expect(deps.generate).not.toHaveBeenCalled()
+  })
+
+  it('ignores a focus ritual the model invented', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: JSON.stringify({
+          summary: 's',
+          win: '',
+          focus: '',
+          tip: '',
+          focusRitual: 99,
+        }),
+        model: 'm',
+        tokensIn: 1,
+        tokensOut: 1,
+      })),
+    })
+    const { data } = (await json(
+      await handleAiRequest(post(coachBody), deps),
+    )) as {
+      data: { focusRitual: number | null }
+    }
+    expect(data.focusRitual).toBeNull()
+  })
+
+  it('rejects client-supplied context and does not store failed reports', async () => {
+    const deps = makeDeps()
+    expect(
+      (await handleAiRequest(post({ ...coachBody, context: { x: 1 } }), deps))
+        .status,
+    ).toBe(400)
+    const failing = makeDeps({
+      generate: vi.fn(async () => {
+        throw new Error('x')
+      }),
+    })
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    await handleAiRequest(post(coachBody), failing)
+    expect(failing.store).not.toHaveBeenCalled()
   })
 })
 

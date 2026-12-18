@@ -426,3 +426,171 @@ describe('ai_status and consent', () => {
     expect(revoked.ai_consent_at).toBeNull()
   })
 })
+
+describe('weekly coach context and reports', () => {
+  it('builds numbers only, from the caller data, and is service_role only', async () => {
+    const user = await eligibleUser()
+    const other = await eligibleUser()
+    const ritual = await t.as(user, () =>
+      t.one<{ id: string }>(
+        "insert into public.rituals (user_id, title, difficulty) values ($1, 'Secret title', 'novice') returning id",
+        [user],
+      ),
+    )
+    await t.query(
+      'insert into public.ritual_logs (ritual_id, user_id, date) values ($1, $2, current_date), ($1, $2, current_date - 1), ($1, $2, current_date - 9)',
+      [ritual.id, user],
+    )
+    const row = await t.as(
+      null,
+      () =>
+        t.one<{ ai_coach_context: Record<string, unknown> }>(
+          'select public.ai_coach_context($1)',
+          [user],
+        ),
+      'service_role',
+    )
+    const context = row.ai_coach_context as {
+      completionsThisWeek: number
+      completionsLastWeek: number
+      activeRituals: number
+      rituals: Record<string, unknown>[]
+    }
+    expect(context.completionsThisWeek).toBe(2)
+    expect(context.completionsLastWeek).toBe(1)
+    expect(context.activeRituals).toBe(1)
+    expect(context.rituals[0]).toMatchObject({ n: 1, difficulty: 'novice' })
+    expect(JSON.stringify(context)).not.toContain('Secret')
+    const empty = await t.as(
+      null,
+      () =>
+        t.one<{ ai_coach_context: { activeRituals: number } }>(
+          'select public.ai_coach_context($1)',
+          [other],
+        ),
+      'service_role',
+    )
+    expect(empty.ai_coach_context.activeRituals).toBe(0)
+
+    await expectError(
+      t.as(user, () => t.query('select public.ai_coach_context($1)', [user])),
+      /permission denied/,
+    )
+  })
+
+  it('lets users read only their own reports and never write them', async () => {
+    const a = await eligibleUser()
+    const b = await eligibleUser()
+    await t.query(
+      'insert into public.ai_coach_reports (user_id, week_start, content) values ($1, current_date, \'{"summary":"a"}\'), ($2, current_date, \'{"summary":"b"}\')',
+      [a, b],
+    )
+    const rows = await t.as(a, () =>
+      t.query<{ user_id: string }>(
+        'select user_id from public.ai_coach_reports',
+      ),
+    )
+    expect(rows).toEqual([{ user_id: a }])
+    await expectError(
+      t.as(a, () =>
+        t.query(
+          "insert into public.ai_coach_reports (user_id, week_start, content) values ($1, current_date - 7, '{}')",
+          [a],
+        ),
+      ),
+    )
+    await t.as(a, () =>
+      t.query("update public.ai_coach_reports set content = '{}'"),
+    )
+    const untouched = await t.one<{ content: { summary: string } }>(
+      'select content from public.ai_coach_reports where user_id = $1',
+      [a],
+    )
+    expect(untouched.content.summary).toBe('a')
+  })
+})
+
+describe('admin AI controls', () => {
+  it('lets only admins read the overview and change the config', async () => {
+    const admin = await t.createUser({ admin: true })
+    const user = await eligibleUser()
+    await reserve(user)
+    const overview = await t.as(admin, () =>
+      t.one<{
+        admin_ai_overview: {
+          today: { calls: number }
+          config: { enabled: boolean }
+        }
+      }>('select public.admin_ai_overview()'),
+    )
+    expect(overview.admin_ai_overview.today.calls).toBe(1)
+    expect(overview.admin_ai_overview.config.enabled).toBe(true)
+
+    await expectError(
+      t.as(user, () => t.query('select public.admin_ai_overview()')),
+      /forbidden/,
+    )
+    await expectError(
+      t.as(user, () =>
+        t.query('select public.admin_set_ai_config(false, 1, 1, 1, 1, 1)'),
+      ),
+      /forbidden/,
+    )
+    await expectError(
+      t.as(user, () =>
+        t.query('select public.admin_set_ai_block($1, true)', [user]),
+      ),
+      /forbidden/,
+    )
+  })
+
+  it('clamps and audits config changes, and blocks users', async () => {
+    const admin = await t.createUser({ admin: true })
+    const user = await eligibleUser()
+    await t.as(admin, () =>
+      t.query(
+        'select public.admin_set_ai_config(true, 999999, 999, 999, 99999, 9999999)',
+      ),
+    )
+    const config = await t.one<{
+      global_daily_calls: number
+      user_hourly: number
+      user_daily: number
+    }>(
+      'select global_daily_calls, user_hourly, user_daily from public.ai_config',
+    )
+    expect(config).toEqual({
+      global_daily_calls: 2000,
+      user_hourly: 20,
+      user_daily: 50,
+    })
+
+    await t.as(admin, () =>
+      t.query('select public.admin_set_ai_block($1, true)', [user]),
+    )
+    await expectError(reserve(user), /ai_not_eligible/)
+    await t.as(admin, () =>
+      t.query('select public.admin_set_ai_block($1, false)', [user]),
+    )
+    await t.query('select 1') // unblocked: eligible again
+    const audit = await t.query<{ action: string }>(
+      "select action from public.moderation_actions where action like 'ai_%' order by created_at",
+    )
+    expect(audit.map((r) => r.action)).toEqual([
+      'ai_config',
+      'ai_block',
+      'ai_unblock',
+    ])
+  })
+
+  it('logs one alert when the global cap reaches 80%', async () => {
+    const a = await eligibleUser()
+    await t.query('delete from public.error_logs')
+    await t.query('update public.ai_config set global_daily_calls = 5')
+    for (let i = 0; i < 4; i += 1) await reserve(a, 'quick_add')
+    const alerts = await t.query(
+      "select 1 from public.error_logs where message = 'ai_budget_80_percent'",
+    )
+    expect(alerts).toHaveLength(1)
+  })
+})

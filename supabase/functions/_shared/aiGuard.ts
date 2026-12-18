@@ -22,6 +22,21 @@ export interface AiGuardDeps {
     latencyMs: number,
   ): Promise<void>
   generate(request: GeminiRequest): Promise<GeminiResult>
+  /**
+   * Only for features with `context`: numbers computed by the database and the
+   * report already stored for the current period (if any).
+   */
+  loadContext(
+    userId: string,
+    feature: string,
+  ): Promise<{ period: string; cached: unknown; context: unknown }>
+  /** Stores the report of the period. Must never throw. */
+  store(
+    userId: string,
+    feature: string,
+    period: string,
+    data: unknown,
+  ): Promise<void>
   now?: () => number
 }
 
@@ -92,8 +107,24 @@ export async function handleAiRequest(
   const unknownKey = Object.keys(body).some(
     (key) => key !== 'feature' && !spec.keys.includes(key),
   )
-  const input = unknownKey ? null : spec.parse(body)
+  let input = unknownKey ? null : spec.parse(body)
   if (input === null) return reply(origin, { error: 'invalid_request' }, 400)
+
+  // Periodic features (weekly coach): an existing report costs nothing and is
+  // returned without reserving quota or calling the model.
+  let period = ''
+  if (spec.context) {
+    try {
+      const loaded = await deps.loadContext(userId, feature)
+      if (loaded.cached)
+        return reply(origin, { data: loaded.cached, cached: true })
+      period = loaded.period
+      input = { ...input, context: loaded.context }
+    } catch {
+      console.error('ai_context_failed')
+      return reply(origin, { error: 'internal' }, 500)
+    }
+  }
 
   // Reserve BEFORE calling the model: a rejected reservation never reaches Google.
   let usageId: number
@@ -140,6 +171,7 @@ export async function handleAiRequest(
     })
     if (data === null || !spec.isUseful(data))
       return reply(origin, { error: 'ai_unavailable' }, 502)
+    if (spec.context) await deps.store(userId, feature, period, data)
     return reply(origin, { data })
   } catch (error) {
     await close('failed', { model: '', tokensIn: 0, tokensOut: 0 })
