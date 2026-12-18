@@ -18,6 +18,7 @@ import { useI18n, type TranslationKey } from '@/i18n'
 import { errorMessage } from '@/lib/errors'
 import { formatDateTime } from '@/utils/dates'
 import { ADMIN_USERS_PAGE } from '@/services/adminService'
+import { AdminAiPanel } from '../components/AdminAiPanel'
 import Loading from '@/components/animations/Loading'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { Alert } from '@/components/ui/Alert'
@@ -411,6 +412,8 @@ export default function AdminPage() {
           </IconButton>
         </nav>
       </Card>
+
+      <AdminAiPanel />
 
       <Card as="section">
         <h2 className="mb-3 text-sm font-semibold text-zinc-300">
