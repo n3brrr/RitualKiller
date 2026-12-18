@@ -401,6 +401,13 @@ export const en: Record<TranslationKey, string> = {
     'You need the Binding Contract to create master-difficulty rituals.',
   'errors.rateLimited':
     'Too many actions in a row. Wait a moment and try again.',
+  'ai.errorQuota': 'You have reached your AI request limit. Try again later.',
+  'ai.errorDisabled': 'AI is not available right now.',
+  'ai.errorBudget':
+    'AI has used up its allowance for today. Come back tomorrow.',
+  'ai.errorNotEligible':
+    'Turn on AI in Settings and confirm your email to use it. New accounts wait 24 hours.',
+  'ai.errorUnavailable': 'AI is not responding. Try again in a few minutes.',
   'errors.invalidTimezone': 'Invalid time zone.',
   'errors.invalidRitual': 'One of the selected rituals no longer exists.',
   'errors.invalidCredentials': 'Incorrect email or password.',

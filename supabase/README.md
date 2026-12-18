@@ -5,18 +5,19 @@
 Aplica todas las migraciones de `supabase/migrations/` en orden, con la CLI de
 Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 
-| Migración                                             | Contenido                                                                                                  |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `20261113000100_schema.sql`                           | Tablas, catálogo de la tienda y trigger `handle_new_user`.                                                 |
-| `20261113000200_rls.sql`                              | Políticas RLS iniciales.                                                                                   |
-| `20261113000300_functions.sql`                        | RPC iniciales (completar, comprar, admin...).                                                              |
-| `20261116000100_ai_quota.sql`                         | Cuota por usuario para futuras funciones de IA.                                                            |
-| `20261116000200_security_hardening.sql`               | Bloqueo de escrituras directas, reglas de rituales, `public_profiles`, límites y permisos.                 |
-| `20261116000300_gameplay_rules.sql`                   | Zona horaria, ventana hoy/ayer, rachas desde el historial, efectos de objetos y archivado.                 |
-| `20261116000400_progress_and_import.sql`              | Esencia acumulada, logros en servidor, estadísticas, objetivos con `goal_rituals` e importación.           |
-| `20261116000500_account.sql`                          | Perfil y ajustes garantizados, idioma en `profiles.locale`, retirada de `delete_my_data`.                  |
-| `20261116000600_moderation_and_profiles.sql`          | Suspensiones, acciones de moderación auditadas y perfiles públicos ampliados.                              |
-| `20261118000100_social_notifications_and_streaks.sql` | Rango por esencia acumulada en `public_profiles`, notificaciones sociales y rachas con _gaps-and-islands_. |
+| Migración                                             | Contenido                                                                                                                                                                         |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `20261113000100_schema.sql`                           | Tablas, catálogo de la tienda y trigger `handle_new_user`.                                                                                                                        |
+| `20261113000200_rls.sql`                              | Políticas RLS iniciales.                                                                                                                                                          |
+| `20261113000300_functions.sql`                        | RPC iniciales (completar, comprar, admin...).                                                                                                                                     |
+| `20261116000100_ai_quota.sql`                         | Tabla y cuota iniciales de IA (sustituidas por `20261218000100`).                                                                                                                 |
+| `20261116000200_security_hardening.sql`               | Bloqueo de escrituras directas, reglas de rituales, `public_profiles`, límites y permisos.                                                                                        |
+| `20261116000300_gameplay_rules.sql`                   | Zona horaria, ventana hoy/ayer, rachas desde el historial, efectos de objetos y archivado.                                                                                        |
+| `20261116000400_progress_and_import.sql`              | Esencia acumulada, logros en servidor, estadísticas, objetivos con `goal_rituals` e importación.                                                                                  |
+| `20261116000500_account.sql`                          | Perfil y ajustes garantizados, idioma en `profiles.locale`, retirada de `delete_my_data`.                                                                                         |
+| `20261116000600_moderation_and_profiles.sql`          | Suspensiones, acciones de moderación auditadas y perfiles públicos ampliados.                                                                                                     |
+| `20261118000100_social_notifications_and_streaks.sql` | Rango por esencia acumulada en `public_profiles`, notificaciones sociales y rachas con _gaps-and-islands_.                                                                        |
+| `20261218000100_ai_limits.sql`                        | Límites estrictos de IA: interruptor, tope global, cuotas por usuario y función, consentimiento y reserva atómica (`ai_reserve`, solo `service_role`). Retira `consume_ai_quota`. |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo

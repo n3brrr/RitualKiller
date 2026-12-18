@@ -404,6 +404,14 @@ export const es = {
     'Necesitas el Contrato Vinculante para crear rituales de dificultad maestro.',
   'errors.rateLimited':
     'Demasiadas acciones seguidas. Espera un momento e inténtalo de nuevo.',
+  'ai.errorQuota':
+    'Has alcanzado tu límite de consultas de IA. Vuelve más tarde.',
+  'ai.errorDisabled': 'La IA no está disponible ahora mismo.',
+  'ai.errorBudget': 'La IA ha agotado su cupo de hoy. Vuelve mañana.',
+  'ai.errorNotEligible':
+    'Activa la IA en Ajustes y confirma tu correo para usarla. Las cuentas nuevas esperan 24 horas.',
+  'ai.errorUnavailable':
+    'La IA no responde. Inténtalo de nuevo en unos minutos.',
   'errors.invalidTimezone': 'Zona horaria no válida.',
   'errors.invalidRitual': 'Uno de los rituales seleccionados ya no existe.',
   'errors.invalidCredentials': 'Email o contraseña incorrectos.',
