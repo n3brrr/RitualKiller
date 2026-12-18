@@ -434,6 +434,35 @@ export const en: Record<TranslationKey, string> = {
   'ai.consentLimit.other': 'Limit: {count} requests per day.',
   'ai.consentOn': 'AI features turned on.',
   'ai.consentOff': 'AI features turned off.',
+  'ai.quickLabel': 'Describe it in one sentence',
+  'ai.quickPlaceholder': 'Read for 20 minutes every night',
+  'ai.quickHint': 'AI fills in the form; you review and save it.',
+  'ai.quickAsk': 'Fill in with AI',
+  'ai.quickEmpty': 'I could not turn that into a ritual. Try another sentence.',
+  'ai.quickNeedConsent': 'To fill in rituals with AI, turn it on in',
+  'ai.planLabel': 'Tell it in your own words',
+  'ai.planPlaceholder': 'I want to get fit before summer',
+  'ai.planHint': 'AI proposes a measurable goal and new rituals.',
+  'ai.planAsk': 'Propose a plan',
+  'ai.planEmpty': 'I could not prepare a plan for that. Try another idea.',
+  'ai.planSummary': 'Target: {count} completions in {days} days.',
+  'ai.planApplyNote.one':
+    'Applying creates {count} ritual and fills in the form; the goal is not saved until you confirm it.',
+  'ai.planApplyNote.other':
+    'Applying creates {count} rituals and fills in the form; the goal is not saved until you confirm it.',
+  'ai.planApply': 'Apply plan',
+  'oracle.coachTitle': 'Weekly report',
+  'oracle.coachIntro':
+    'A summary of your week built from your numbers; no names or texts are sent.',
+  'oracle.coachGenerate': "Generate this week's report",
+  'oracle.coachWin': 'What went well',
+  'oracle.coachFocus': 'To improve',
+  'oracle.coachTip': 'For next week',
+  'oracle.coachRitual': 'Ritual to watch: {title}',
+  'goals.planApplied.one':
+    '{count} ritual created and goal prepared. Review and save it.',
+  'goals.planApplied.other':
+    '{count} rituals created and goal prepared. Review and save it.',
   'ai.errorQuota': 'You have reached your AI request limit. Try again later.',
   'ai.errorDisabled': 'AI is not available right now.',
   'ai.errorBudget':

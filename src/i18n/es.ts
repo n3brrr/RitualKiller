@@ -440,6 +440,37 @@ export const es = {
   'ai.consentLimit.other': 'Límite: {count} consultas al día.',
   'ai.consentOn': 'Funciones de IA activadas.',
   'ai.consentOff': 'Funciones de IA desactivadas.',
+  'ai.quickLabel': 'Descríbelo en una frase',
+  'ai.quickPlaceholder': 'Leer 20 minutos cada noche',
+  'ai.quickHint': 'La IA rellena el formulario; tú lo revisas y lo guardas.',
+  'ai.quickAsk': 'Rellenar con IA',
+  'ai.quickEmpty':
+    'No he podido convertir eso en un ritual. Prueba con otra frase.',
+  'ai.quickNeedConsent': 'Para rellenar rituales con IA, actívala en',
+  'ai.planLabel': 'Cuéntalo con tus palabras',
+  'ai.planPlaceholder': 'Quiero ponerme en forma antes del verano',
+  'ai.planHint': 'La IA propone un objetivo medible y rituales nuevos.',
+  'ai.planAsk': 'Proponer plan',
+  'ai.planEmpty':
+    'No he podido preparar un plan para eso. Prueba con otra idea.',
+  'ai.planSummary': 'Meta: {count} compleciones en {days} días.',
+  'ai.planApplyNote.one':
+    'Al aplicarlo se creará {count} ritual y se rellenará el formulario; el objetivo no se guarda hasta que lo confirmes.',
+  'ai.planApplyNote.other':
+    'Al aplicarlo se crearán {count} rituales y se rellenará el formulario; el objetivo no se guarda hasta que lo confirmes.',
+  'ai.planApply': 'Aplicar plan',
+  'oracle.coachTitle': 'Informe semanal',
+  'oracle.coachIntro':
+    'Un resumen de tu semana a partir de tus cifras, sin enviar nombres ni textos.',
+  'oracle.coachGenerate': 'Generar el informe de esta semana',
+  'oracle.coachWin': 'Lo mejor',
+  'oracle.coachFocus': 'A mejorar',
+  'oracle.coachTip': 'Para la próxima semana',
+  'oracle.coachRitual': 'Ritual a vigilar: {title}',
+  'goals.planApplied.one':
+    '{count} ritual creado y objetivo preparado. Revísalo y guárdalo.',
+  'goals.planApplied.other':
+    '{count} rituales creados y objetivo preparado. Revísalo y guárdalo.',
   'ai.errorQuota':
     'Has alcanzado tu límite de consultas de IA. Vuelve más tarde.',
   'ai.errorDisabled': 'La IA no está disponible ahora mismo.',

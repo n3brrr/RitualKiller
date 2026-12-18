@@ -9,13 +9,23 @@ const mutateAsync = vi.fn()
 const createRitual = vi.fn()
 const toast = { success: vi.fn(), error: vi.fn(), show: vi.fn() }
 
+let coachReport: unknown = null
+const generate = vi.fn()
 vi.mock('@/hooks/useAi', () => ({
   useAiStatus: () => ({ data: status, isLoading: false, error: null }),
   useSuggestRituals: () => ({ mutateAsync, isPending: false }),
+  useCoachReport: () => ({
+    report: coachReport,
+    isLoading: false,
+    generate: { mutateAsync: generate, isPending: false },
+  }),
 }))
 vi.mock('@/hooks/useRituals', () => ({
   useRituals: () => ({
-    rituals: [{ title: 'Meditar' }],
+    rituals: [
+      { id: 'a', title: 'Meditar', created_at: '2026-01-01' },
+      { id: 'b', title: 'Correr', created_at: '2026-02-01' },
+    ],
     createRitual: (...args: unknown[]) => createRitual(...args),
   }),
 }))
@@ -34,7 +44,10 @@ const ready: AiStatus = {
   reason: null,
   dailyLimit: 10,
   dailyRemaining: 6,
-  features: { suggest_rituals: { limit: 4, remaining: 3 } },
+  features: {
+    suggest_rituals: { limit: 4, remaining: 3 },
+    weekly_coach: { limit: 1, remaining: 1 },
+  },
 }
 
 function renderPage() {
@@ -52,6 +65,8 @@ const askButton = () => screen.getByRole('button', { name: /oracle|oráculo/i })
 beforeEach(() => {
   status = ready
   mutateAsync.mockReset()
+  generate.mockReset()
+  coachReport = null
   createRitual.mockReset()
   toast.success.mockReset()
   toast.error.mockReset()
@@ -89,7 +104,7 @@ describe('OraclePage', () => {
 
     expect(mutateAsync).toHaveBeenCalledWith({
       goal: 'dormir mejor',
-      existingTitles: ['Meditar'],
+      existingTitles: ['Meditar', 'Correr'],
       allowMaster: false,
     })
     const boxes = await screen.findAllByRole('checkbox')
@@ -109,6 +124,35 @@ describe('OraclePage', () => {
       frequency: 'daily',
     })
     expect(toast.success).toHaveBeenCalled()
+  })
+
+  it('generates the weekly report on demand and shows the ritual to watch', async () => {
+    generate.mockResolvedValue(undefined)
+    const { unmount } = renderPage()
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: /generar el informe|generate this week/i,
+      }),
+    )
+    expect(generate).toHaveBeenCalledTimes(1)
+    unmount()
+
+    coachReport = {
+      summary: 'Mejor semana.',
+      win: 'Ritual 1 perfecto.',
+      focus: 'Ritual 2.',
+      tip: 'Hora fija.',
+      focusRitual: 2,
+    }
+    renderPage()
+    expect(screen.getByText('Mejor semana.')).toBeInTheDocument()
+    // Ritual n is the n-th by creation date: "Correr".
+    expect(screen.getByText(/Correr/)).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', {
+        name: /generar el informe|generate this week/i,
+      }),
+    ).not.toBeInTheDocument()
   })
 
   it('shows a translated error when the server refuses', async () => {

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Sparkles } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
-import { useAiStatus, useSuggestRituals } from '@/hooks/useAi'
+import { useAiStatus, useCoachReport, useSuggestRituals } from '@/hooks/useAi'
 import { useRituals } from '@/hooks/useRituals'
 import { useToast } from '@/hooks/useToast'
 import { useI18n } from '@/i18n'
@@ -26,6 +26,7 @@ export default function OraclePage() {
   const { rituals, createRitual } = useRituals()
   const { data: status, isLoading, error: statusError } = useAiStatus()
   const suggest = useSuggestRituals()
+  const coach = useCoachReport()
 
   const [goal, setGoal] = useState('')
   const [suggestions, setSuggestions] = useState<RitualSuggestion[]>([])
@@ -42,6 +43,27 @@ export default function OraclePage() {
     remaining > 0 &&
     goal.trim().length > 0 &&
     !suggest.isPending
+
+  // The coach names rituals by creation order (1-based), like the database.
+  const orderedRituals = [...rituals].sort((a, b) =>
+    a.created_at === b.created_at
+      ? a.id.localeCompare(b.id)
+      : a.created_at.localeCompare(b.created_at),
+  )
+  const report = coach.report
+  const focusTitle =
+    report?.focusRitual != null
+      ? orderedRituals[report.focusRitual - 1]?.title
+      : undefined
+  const coachRemaining = status?.features.weekly_coach?.remaining ?? 0
+
+  async function generateCoach() {
+    try {
+      await coach.generate.mutateAsync()
+    } catch (error) {
+      toast.error(errorMessage(error, t))
+    }
+  }
 
   async function ask(event: React.FormEvent) {
     event.preventDefault()
@@ -214,6 +236,65 @@ export default function OraclePage() {
           </div>
         )}
       </Card>
+
+      {status?.eligible && (
+        <Card as="section" className="space-y-3">
+          <h2 className="text-sm font-semibold text-zinc-300">
+            {t('oracle.coachTitle')}
+          </h2>
+          {report ? (
+            <dl className="space-y-2 text-sm">
+              <p className="text-zinc-200">{report.summary}</p>
+              {report.win && (
+                <div>
+                  <dt className="text-xs font-semibold text-zinc-400">
+                    {t('oracle.coachWin')}
+                  </dt>
+                  <dd className="text-zinc-300">{report.win}</dd>
+                </div>
+              )}
+              {report.focus && (
+                <div>
+                  <dt className="text-xs font-semibold text-zinc-400">
+                    {t('oracle.coachFocus')}
+                  </dt>
+                  <dd className="text-zinc-300">{report.focus}</dd>
+                </div>
+              )}
+              {report.tip && (
+                <div>
+                  <dt className="text-xs font-semibold text-zinc-400">
+                    {t('oracle.coachTip')}
+                  </dt>
+                  <dd className="text-zinc-300">{report.tip}</dd>
+                </div>
+              )}
+              {focusTitle && (
+                <p className="text-xs text-zinc-400">
+                  {t('oracle.coachRitual', { title: focusTitle })}
+                </p>
+              )}
+            </dl>
+          ) : (
+            <>
+              <p className="text-xs text-zinc-400">{t('oracle.coachIntro')}</p>
+              <Button
+                onClick={() => void generateCoach()}
+                disabled={
+                  coach.generate.isPending ||
+                  coach.isLoading ||
+                  coachRemaining === 0
+                }
+              >
+                <Sparkles size={16} aria-hidden="true" />
+                {coach.generate.isPending
+                  ? t('oracle.asking')
+                  : t('oracle.coachGenerate')}
+              </Button>
+            </>
+          )}
+        </Card>
+      )}
     </div>
   )
 }
