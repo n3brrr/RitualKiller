@@ -404,6 +404,20 @@ export const es = {
     'Necesitas el Contrato Vinculante para crear rituales de dificultad maestro.',
   'errors.rateLimited':
     'Demasiadas acciones seguidas. Espera un momento e inténtalo de nuevo.',
+  'ai.settingsTitle': 'Inteligencia artificial',
+  'ai.consentLabel': 'Permitir funciones de IA',
+  'ai.consentBody':
+    'El Oráculo usa un modelo de Google (Gemini) para proponer rituales. Es opcional y puedes retirar el permiso cuando quieras.',
+  'ai.consentSent':
+    'Se envía a Google solo el texto que escribes y los títulos de tus rituales activos.',
+  'ai.consentNotSent':
+    'No se envían tu nombre, tu correo, tus publicaciones ni tu historial.',
+  'ai.consentFreeTier':
+    'Usamos la capa gratuita de Google, que puede emplear estas peticiones para mejorar sus productos. No escribas datos sensibles.',
+  'ai.consentLimit.one': 'Límite: {count} consulta al día.',
+  'ai.consentLimit.other': 'Límite: {count} consultas al día.',
+  'ai.consentOn': 'Funciones de IA activadas.',
+  'ai.consentOff': 'Funciones de IA desactivadas.',
   'ai.errorQuota':
     'Has alcanzado tu límite de consultas de IA. Vuelve más tarde.',
   'ai.errorDisabled': 'La IA no está disponible ahora mismo.',

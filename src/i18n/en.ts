@@ -401,6 +401,19 @@ export const en: Record<TranslationKey, string> = {
     'You need the Binding Contract to create master-difficulty rituals.',
   'errors.rateLimited':
     'Too many actions in a row. Wait a moment and try again.',
+  'ai.settingsTitle': 'Artificial intelligence',
+  'ai.consentLabel': 'Allow AI features',
+  'ai.consentBody':
+    'The Oracle uses a Google model (Gemini) to suggest rituals. It is optional and you can withdraw your permission at any time.',
+  'ai.consentSent':
+    'Google only receives the text you type and the titles of your active rituals.',
+  'ai.consentNotSent': 'Your name, email, posts and history are never sent.',
+  'ai.consentFreeTier':
+    "We use Google's free tier, which may use these requests to improve its products. Do not enter sensitive data.",
+  'ai.consentLimit.one': 'Limit: {count} request per day.',
+  'ai.consentLimit.other': 'Limit: {count} requests per day.',
+  'ai.consentOn': 'AI features turned on.',
+  'ai.consentOff': 'AI features turned off.',
   'ai.errorQuota': 'You have reached your AI request limit. Try again later.',
   'ai.errorDisabled': 'AI is not available right now.',
   'ai.errorBudget':
