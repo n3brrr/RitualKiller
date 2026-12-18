@@ -16,9 +16,10 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "verify": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm test:db && pnpm test:functions && pnpm build",
+    "verify": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm test:db && pnpm test:functions && pnpm test:e2e && pnpm build",
     "analyze": "vite build --mode analyze",
     "test:db": "vitest run --config vitest.db.config.ts",
+    "test:e2e": "playwright test",
     "test:functions": "vitest run --config vitest.functions.config.ts"
   },
   "dependencies": {
@@ -33,8 +34,10 @@
     "recharts": "^2.12.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^8.0.0",

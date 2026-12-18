@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans. Los pasos usan checkboxes (`- [ ]`).
 
-**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 a 5 (base de datos, Edge Function, cliente, consentimiento y página Oráculo con sugerencias, todo con tests). Falta la Fase 0 manual (clave de Google, modelos) para probar contra Gemini real, y las fases 6-9 (alta rápida, plan de objetivo, coach, panel de admin y despliegue).
+**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 a 8 (base de datos, Edge Function con cuatro funciones, cliente, consentimiento, Oráculo, alta rápida, plan de objetivo, coach semanal y panel de admin), con tests de base de datos, de la función, de componentes y e2e con Playwright. Solo falta la Fase 0 manual (clave de Google y modelos) y la prueba contra Gemini real de la Fase 9.
 
 **Objetivo:** añadir un apartado de IA (`/app/oracle`) con cuatro funciones que llaman a la API de Gemini **solo desde una Edge Function**, con límites por usuario, límites globales, consentimiento explícito, interruptor de emergencia y tests de cada barrera.
 
@@ -154,24 +154,24 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 
 ### Fase 6 · Alta rápida y plan para un objetivo
 
-- [ ] `quick_add`: «Leer 20 min cada noche» → `{title, frequency, difficulty}`; rellena el formulario de `HabitsPage` sin guardar. Esquema estricto y validación con `utils/validation.ts`.
-- [ ] `goal_plan`: desde `GoalsPage`, propone rituales vinculados, `target_value` y fecha; el usuario edita y confirma, y solo entonces se llama a `save_goal`. Validar que `target_value` y fecha caben en los límites de `save_goal`.
-- [ ] Tests de servidor (Deno) y de cliente por función. Commits `feat(habits): AI quick add` y `feat(goals): AI goal plan`.
+- [x] `quick_add`: «Leer 20 min cada noche» → `{title, frequency, difficulty}`; rellena el formulario de `HabitsPage` sin guardar. Esquema estricto y validación con `utils/validation.ts`.
+- [x] `goal_plan`: desde `GoalsPage`, propone rituales vinculados, `target_value` y fecha; el usuario edita y confirma, y solo entonces se llama a `save_goal`. Validar que `target_value` y fecha caben en los límites de `save_goal`.
+- [x] Tests de servidor (Deno) y de cliente por función. Commits `feat(habits): AI quick add` y `feat(goals): AI goal plan`.
 
 ### Fase 7 · Coach semanal
 
-- [ ] Migración con `ai_coach_reports (user_id, week_start, content, created_at, unique(user_id, week_start))`, RLS de solo lectura del propio usuario; escritura únicamente por `service_role`.
-- [ ] La Edge Function calcula los agregados en el servidor (`my_stats`, cumplimiento por ritual y día de la semana) y envía solo números a Gemini. Si ya existe el informe de la semana, lo devuelve sin llamar a Google ni gastar cupo.
-- [ ] Tarjeta en el Altar o el Oráculo con el último informe. Tests: una sola llamada por semana y usuario, sin nombres ni textos libres en el _prompt_.
-- [ ] Commit `feat(oracle): weekly AI coach`.
+- [x] Migración con `ai_coach_reports (user_id, week_start, content, created_at, unique(user_id, week_start))`, RLS de solo lectura del propio usuario; escritura únicamente por `service_role`.
+- [x] La Edge Function calcula los agregados en el servidor (`my_stats`, cumplimiento por ritual y día de la semana) y envía solo números a Gemini. Si ya existe el informe de la semana, lo devuelve sin llamar a Google ni gastar cupo.
+- [x] Tarjeta en el Altar o el Oráculo con el último informe. Tests: una sola llamada por semana y usuario, sin nombres ni textos libres en el _prompt_.
+- [x] Commit `feat(oracle): weekly AI coach`.
 
 ### Fase 8 · Administración y observabilidad
 
-- [ ] RPC `admin_ai_overview()` y `admin_set_ai_config()` (con registro de auditoría): llamadas y tokens de hoy y del mes, usuarios con más consumo, errores por tipo, interruptor global y límites.
-- [ ] Pestaña «IA» en `AdminPage` con el interruptor de emergencia y la posibilidad de bloquear a un usuario (`ai_blocked`).
-- [ ] Alerta en `error_logs` cuando se alcanza el 80 % del tope global.
-- [ ] Tests de permisos: un no administrador no puede leer ni cambiar nada.
-- [ ] Commit `feat(admin): AI usage overview and kill switch`.
+- [x] RPC `admin_ai_overview()` y `admin_set_ai_config()` (con registro de auditoría): llamadas y tokens de hoy y del mes, usuarios con más consumo, errores por tipo, interruptor global y límites.
+- [x] Pestaña «IA» en `AdminPage` con el interruptor de emergencia y la posibilidad de bloquear a un usuario (`ai_blocked`).
+- [x] Alerta en `error_logs` cuando se alcanza el 80 % del tope global.
+- [x] Tests de permisos: un no administrador no puede leer ni cambiar nada.
+- [x] Commit `feat(admin): AI usage overview and kill switch`.
 
 ### Fase 9 · Documentación, verificación y despliegue
 

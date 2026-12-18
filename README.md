@@ -127,18 +127,20 @@ El detalle de cada migración y de las funciones está en [`supabase/README.md`]
 
 ## Scripts
 
-| Comando          | Descripción                                                                   |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `pnpm dev`       | Servidor de desarrollo de Vite en `localhost:3000`.                           |
-| `pnpm build`     | Build de producción en `dist/`.                                               |
-| `pnpm preview`   | Sirve el build localmente.                                                    |
-| `pnpm typecheck` | Comprobación de tipos con `tsc --noEmit`.                                     |
-| `pnpm lint`      | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).               |
-| `pnpm format`    | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).      |
-| `pnpm test`      | Tests del cliente con Vitest y Testing Library.                               |
-| `pnpm test:db`   | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite). |
-| `pnpm analyze`   | Genera el informe del bundle en `reports/` (no se publica).                   |
-| `pnpm verify`    | Ejecuta todo lo anterior, como la integración continua.                       |
+| Comando               | Descripción                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Servidor de desarrollo de Vite en `localhost:3000`.                                          |
+| `pnpm build`          | Build de producción en `dist/`.                                                              |
+| `pnpm preview`        | Sirve el build localmente.                                                                   |
+| `pnpm typecheck`      | Comprobación de tipos con `tsc --noEmit`.                                                    |
+| `pnpm lint`           | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).                              |
+| `pnpm format`         | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).                     |
+| `pnpm test`           | Tests del cliente con Vitest y Testing Library.                                              |
+| `pnpm test:db`        | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite).                |
+| `pnpm test:functions` | Lógica de las Edge Functions (Vitest, sin Deno).                                             |
+| `pnpm test:e2e`       | Tests end-to-end con Playwright (escritorio y móvil) contra el build y un Supabase simulado. |
+| `pnpm analyze`        | Genera el informe del bundle en `reports/` (no se publica).                                  |
+| `pnpm verify`         | Ejecuta todo lo anterior, como la integración continua.                                      |
 
 ## Calidad y tests
 

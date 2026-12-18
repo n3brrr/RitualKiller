@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-pnpm 12 is the only supported package manager (Node 22+). CI runs `format:check → typecheck → lint → test → test:db → test:functions → build` (`pnpm verify` runs the same locally). It also builds and health-checks the Docker image and reviews new dependencies on pull requests; CodeQL runs in its own workflow. Actions are pinned to commit SHAs (Dependabot updates them).
+pnpm 12 is the only supported package manager (Node 22+). CI runs `format:check → typecheck → lint → test → test:db → test:functions → test:e2e → build` (`pnpm verify` runs the same locally). It also builds and health-checks the Docker image and reviews new dependencies on pull requests; CodeQL runs in its own workflow. Actions are pinned to commit SHAs (Dependabot updates them).
 
 ```bash
 pnpm dev                 # Vite dev server on localhost:3000
@@ -18,7 +18,8 @@ pnpm test:db             # migrations + RLS + RPC tests on PGlite (supabase/test
 pnpm vitest run src/utils/test/dates.test.ts        # single test file
 pnpm vitest run -t "name of test"                   # single test by name
 pnpm test:functions      # Edge Function logic (supabase/functions/_shared/*.test.ts, no Deno needed)
-pnpm verify              # format:check + typecheck + lint + test + test:db + test:functions + build
+pnpm test:e2e            # Playwright (desktop + mobile) against the production build with a fake Supabase (e2e/)
+pnpm verify              # format:check + typecheck + lint + test + test:db + test:functions + test:e2e + build
 ```
 
 Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (optional `VITE_AI_ENABLED`, default `false`). Without them the app renders but authenticated features fail (`isSupabaseConfigured` in `src/lib/supabase.ts`).
