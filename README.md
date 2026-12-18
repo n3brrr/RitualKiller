@@ -66,7 +66,7 @@ flowchart LR
     H --> S[Servicios<br/>services/*]
   end
   S -->|anon key + JWT| API[(Supabase API<br/>PostgREST)]
-  S -->|JWT| EF[Edge Functions<br/>delete-account · ai-suggest-rituals]
+  S -->|JWT| EF[Edge Functions<br/>delete-account · ai-assist]
   API --> DB[(Postgres<br/>RLS + funciones SQL)]
   EF --> DB
   EF --> AUTH[Supabase Auth]
@@ -115,7 +115,7 @@ pnpm dev   # http://localhost:3000
 2. **Edge Functions:**
    ```bash
    supabase functions deploy delete-account        # necesaria para eliminar cuentas
-   supabase functions deploy ai-suggest-rituals    # opcional (punto de extensión de IA)
+   supabase functions deploy ai-assist             # opcional (IA con Gemini, ver supabase/README.md)
    ```
 3. **Auth (panel de Supabase):** longitud mínima de contraseña 8, _Leaked password protection_ y _Secure password change_ activados, y las URLs `https://<dominio>/auth/callback` y `https://<dominio>/reset-password` en las redirecciones permitidas.
 4. **Primer administrador:**

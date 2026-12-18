@@ -16,9 +16,10 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "verify": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm test:db && pnpm build",
+    "verify": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm test:db && pnpm test:functions && pnpm build",
     "analyze": "vite build --mode analyze",
-    "test:db": "vitest run --config vitest.db.config.ts"
+    "test:db": "vitest run --config vitest.db.config.ts",
+    "test:functions": "vitest run --config vitest.functions.config.ts"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.0",

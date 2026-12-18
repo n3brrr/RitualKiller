@@ -34,17 +34,22 @@ ejecuta los tests de `supabase/tests/` como los roles `anon` y `authenticated`.
 
 ```bash
 supabase functions deploy delete-account
-supabase functions deploy ai-suggest-rituals   # opcional, responde 501 sin proveedor
+supabase functions deploy ai-assist   # opcional, solo con IA activada
 ```
 
 - `delete-account` necesita el secreto `SUPABASE_SERVICE_ROLE_KEY` (disponible por
   defecto en las funciones de Supabase). Borra el usuario de Auth y, en cascada,
   todos sus datos.
-- `ai-suggest-rituals` es el punto de extensión para IA: valida la sesión y la
-  cuota (`consume_ai_quota`). Para activarla, implementa `generateSuggestions`,
-  guarda la clave del proveedor como secreto (`supabase secrets set ...`), define
-  `AI_PROVIDER` y pon `VITE_AI_ENABLED=true` en el cliente.
-- Opcional: `ALLOWED_ORIGIN` restringe el CORS de las funciones a tu dominio.
+- `ai-assist` es el único punto de entrada de la IA (Oráculo). Valida la sesión,
+  reserva la cuota de forma atómica (`ai_reserve`, solo `service_role`), llama a
+  Gemini con una cadena de modelos de la capa gratuita y devuelve JSON validado.
+  Secretos: `GEMINI_API_KEY` (clave de Google AI Studio de un proyecto **sin
+  facturación**), `GEMINI_MODELS` (identificadores separados por comas, por orden
+  de preferencia) y `ALLOWED_ORIGIN` (obligatorio: sin él la función responde 500).
+  La IA está apagada por defecto: un administrador pone `ai_config.enabled = true`
+  y el cliente necesita `VITE_AI_ENABLED=true`. Los tests de su lógica están en
+  `supabase/functions/_shared/*.test.ts` (`pnpm test:functions`).
+- `ALLOWED_ORIGIN` restringe el CORS de las funciones a tu dominio (obligatorio para `ai-assist`).
 
 ## Configuración de Auth (panel de Supabase)
 
