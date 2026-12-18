@@ -1,3 +1,5 @@
+import type { TranslationKey } from '@/i18n'
+import { AppError } from '@/lib/errors'
 import { supabase } from '@/lib/supabase'
 import { normalizeGoal, sanitizeSuggestions } from './sanitize'
 import {
@@ -7,7 +9,12 @@ import {
   type SuggestRitualsInput,
 } from './types'
 
-export type { AiProvider, RitualSuggestion, SuggestRitualsInput } from './types'
+export type {
+  AiProvider,
+  AiStatus,
+  RitualSuggestion,
+  SuggestRitualsInput,
+} from './types'
 export { AiUnavailableError } from './types'
 
 /** Feature flag: AI entry points stay hidden unless VITE_AI_ENABLED is "true". */
@@ -24,9 +31,40 @@ export const disabledProvider: AiProvider = {
   },
 }
 
+const SERVER_ERRORS: Record<string, TranslationKey> = {
+  quota_exceeded: 'ai.errorQuota',
+  ai_disabled: 'ai.errorDisabled',
+  ai_budget_exhausted: 'ai.errorBudget',
+  ai_not_eligible: 'ai.errorNotEligible',
+  ai_unavailable: 'ai.errorUnavailable',
+}
+
 /**
- * Calls the authenticated `ai-suggest-rituals` Edge Function. The function owns
- * the provider key, the quota and the prompt, so the browser never talks to a
+ * `functions.invoke` hides the JSON body of a non-2xx answer inside
+ * `error.context` (a Response). Turns the server error code into an AppError.
+ */
+export async function toAiError(error: unknown): Promise<Error> {
+  const context = (error as { context?: unknown } | null)?.context
+  if (context instanceof Response) {
+    try {
+      const body = (await context.clone().json()) as { error?: unknown }
+      if (typeof body.error === 'string') {
+        return new AppError(
+          SERVER_ERRORS[body.error] ?? 'ai.errorUnavailable',
+          { cause: error },
+        )
+      }
+    } catch {
+      // Not JSON: fall through.
+    }
+    return new AppError('ai.errorUnavailable', { cause: error })
+  }
+  return error instanceof Error ? error : new Error('AI request failed')
+}
+
+/**
+ * Calls the authenticated `ai-assist` Edge Function. The function owns the
+ * provider key, the quota and the prompt, so the browser never talks to a
  * model directly.
  */
 export const edgeFunctionProvider: AiProvider = {
@@ -37,14 +75,17 @@ export const edgeFunctionProvider: AiProvider = {
   ): Promise<RitualSuggestion[]> {
     const goal = normalizeGoal(input.goal)
     if (!goal) return []
-    const { data, error } = await supabase.functions.invoke(
-      'ai-suggest-rituals',
-      {
-        body: { goal, locale: input.locale },
+    const { data, error } = await supabase.functions.invoke('ai-assist', {
+      body: {
+        feature: 'suggest_rituals',
+        locale: input.locale,
+        goal,
+        existingTitles: (input.existingTitles ?? []).slice(0, 50),
+        allowMaster: input.allowMaster === true,
       },
-    )
-    if (error) throw error
-    return sanitizeSuggestions(data)
+    })
+    if (error) throw await toAiError(error)
+    return sanitizeSuggestions((data as { data?: unknown } | null)?.data)
   },
 }
 
