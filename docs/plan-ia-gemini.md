@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans. Los pasos usan checkboxes (`- [ ]`).
 
-**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 y 2 (base de datos y Edge Function, con tests). Falta la Fase 0 manual (clave de Google, modelos) para probar contra Gemini real, y las fases 3-9.
+**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 a 5 (base de datos, Edge Function, cliente, consentimiento y página Oráculo con sugerencias, todo con tests). Falta la Fase 0 manual (clave de Google, modelos) para probar contra Gemini real, y las fases 6-9 (alta rápida, plan de objetivo, coach, panel de admin y despliegue).
 
 **Objetivo:** añadir un apartado de IA (`/app/oracle`) con cuatro funciones que llaman a la API de Gemini **solo desde una Edge Function**, con límites por usuario, límites globales, consentimiento explícito, interruptor de emergencia y tests de cada barrera.
 
@@ -128,29 +128,29 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 
 **Files:** modificar `src/services/ai/index.ts`, `types.ts` · crear `src/hooks/useAi.ts`, tests en `src/services/ai/test/` y `src/hooks/test/`.
 
-- [ ] Tests: `getAiProvider()` devuelve el proveedor deshabilitado con el flag apagado; `edgeFunctionProvider` mapea 429/403/501 a los errores de `errors.ts`; la salida se vuelve a sanear.
-- [ ] Extender `AiProvider` con `quickAdd`, `planGoal` y `weeklyCoach` (cada una con su tipo de entrada/salida estricto). Todas llaman a `supabase.functions.invoke('ai-assist', ...)`.
-- [ ] `useAiStatus()` (consulta `ai_status`) y `useAiConsent()` (mutación `set_ai_consent`), con invalidación de `ai-status`.
-- [ ] Commit `feat(ai): client provider and hooks for ai-assist`.
+- [x] Tests: `getAiProvider()` devuelve el proveedor deshabilitado con el flag apagado; `edgeFunctionProvider` mapea 429/403/501 a los errores de `errors.ts`; la salida se vuelve a sanear.
+- [x] Extender `AiProvider` con `quickAdd`, `planGoal` y `weeklyCoach` (cada una con su tipo de entrada/salida estricto). Todas llaman a `supabase.functions.invoke('ai-assist', ...)`.
+- [x] `useAiStatus()` (consulta `ai_status`) y `useAiConsent()` (mutación `set_ai_consent`), con invalidación de `ai-status`.
+- [x] Commit `feat(ai): client provider and hooks for ai-assist`.
 
 ### Fase 4 · Ajustes y consentimiento
 
 **Files:** modificar `SettingsPage.tsx`, `es.ts`, `en.ts` · test de página.
 
-- [ ] Sección «Inteligencia artificial» en Ajustes: interruptor de consentimiento con texto claro (qué se envía a Google, qué no, límites diarios y cómo revocar).
-- [ ] Sin consentimiento, el apartado y los botones de IA no se muestran activos y explican por qué.
-- [ ] Test: activar y desactivar el consentimiento llama a la RPC y actualiza el estado.
-- [ ] Commit `feat(settings): AI consent toggle`.
+- [x] Sección «Inteligencia artificial» en Ajustes: interruptor de consentimiento con texto claro (qué se envía a Google, qué no, límites diarios y cómo revocar).
+- [x] Sin consentimiento, el apartado y los botones de IA no se muestran activos y explican por qué.
+- [x] Test: activar y desactivar el consentimiento llama a la RPC y actualiza el estado.
+- [x] Commit `feat(settings): AI consent toggle`.
 
 ### Fase 5 · Apartado Oráculo y sugerencias de rituales (primera entrega)
 
 **Files:** crear `src/features/oracle/pages/OraclePage.tsx`, `src/components/oracle/*` · modificar `src/App.tsx` (ruta lazy y `PAGE_TITLES`), `AppLayout.tsx` (menú, visible solo con `VITE_AI_ENABLED=true`), `es.ts`, `en.ts`.
 
-- [ ] Página con medidor de uso («Te quedan 7 de 10 consultas hoy»), estado de consentimiento y estados de error y de límite agotado con `errorMessage(error, t)`.
-- [ ] Sugerencias: campo de objetivo (200 caracteres), envío, lista con casillas y vista previa; solo se crean los rituales marcados, con las RPC y validaciones existentes. Se pasan al servidor los títulos existentes (máx. 50) para evitar duplicados y se respeta el bloqueo de dificultad `master`.
-- [ ] Botón de envío deshabilitado mientras hay una petición en curso y tras agotar el cupo (evita doble clic y reintentos).
-- [ ] Tests de página: estados vacío, cargando, límite alcanzado, error y creación solo de los marcados. Revisión a 390 px y en inglés.
-- [ ] Commit `feat(oracle): AI ritual suggestions page`.
+- [x] Página con medidor de uso («Te quedan 7 de 10 consultas hoy»), estado de consentimiento y estados de error y de límite agotado con `errorMessage(error, t)`.
+- [x] Sugerencias: campo de objetivo (200 caracteres), envío, lista con casillas y vista previa; solo se crean los rituales marcados, con las RPC y validaciones existentes. Se pasan al servidor los títulos existentes (máx. 50) para evitar duplicados y se respeta el bloqueo de dificultad `master`.
+- [x] Botón de envío deshabilitado mientras hay una petición en curso y tras agotar el cupo (evita doble clic y reintentos).
+- [x] Tests de página: estados vacío, cargando, límite alcanzado, error y creación solo de los marcados. Revisión a 390 px y en inglés.
+- [x] Commit `feat(oracle): AI ritual suggestions page`.
 
 ### Fase 6 · Alta rápida y plan para un objetivo
 

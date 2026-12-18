@@ -401,6 +401,26 @@ export const en: Record<TranslationKey, string> = {
     'You need the Binding Contract to create master-difficulty rituals.',
   'errors.rateLimited':
     'Too many actions in a row. Wait a moment and try again.',
+  'nav.oracle': 'Oracle',
+  'oracle.title': 'Oracle',
+  'oracle.subtitle':
+    'Tell it what you want to achieve and the Oracle suggests rituals. You choose which ones to create.',
+  'oracle.goalLabel': 'Your goal',
+  'oracle.goalPlaceholder': 'Sleep better, run 5 km, read more…',
+  'oracle.goalHint': 'Up to 200 characters. Do not enter sensitive data.',
+  'oracle.ask': 'Ask the Oracle',
+  'oracle.asking': 'Asking…',
+  'oracle.results': 'Suggested rituals',
+  'oracle.review': 'Review the proposal: nothing is created until you confirm.',
+  'oracle.create.one': 'Create {count} ritual',
+  'oracle.create.other': 'Create {count} rituals',
+  'oracle.created.one': '{count} ritual created',
+  'oracle.created.other': '{count} rituals created',
+  'oracle.empty': 'The Oracle found no new suggestions for that goal.',
+  'oracle.needConsent': 'To use the Oracle, turn on AI features in',
+  'oracle.usage': 'Requests today',
+  'oracle.featureExhausted':
+    "You have used today's suggestions. Come back tomorrow.",
   'ai.settingsTitle': 'Artificial intelligence',
   'ai.consentLabel': 'Allow AI features',
   'ai.consentBody':

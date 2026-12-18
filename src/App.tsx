@@ -29,6 +29,9 @@ const AuthCallbackPage = lazyWithRetry(
 const DashboardPage = lazyWithRetry(
   () => import('./features/dashboard/pages/DashboardPage'),
 )
+const OraclePage = lazyWithRetry(
+  () => import('./features/oracle/pages/OraclePage'),
+)
 const HabitsPage = lazyWithRetry(
   () => import('./features/rituals/pages/HabitsPage'),
 )
@@ -71,6 +74,7 @@ const PAGE_TITLES: Record<string, TranslationKey> = {
   '/auth/callback': 'auth.verifying',
   '/app/dashboard': 'nav.dashboard',
   '/app/habits': 'nav.habits',
+  '/app/oracle': 'nav.oracle',
   '/app/goals': 'nav.goals',
   '/app/social': 'nav.social',
   '/app/shop': 'nav.shop',
@@ -133,6 +137,7 @@ const router = createBrowserRouter([
           { path: 'dashboard', element: page(<DashboardPage />) },
           { path: 'habits', element: page(<HabitsPage />) },
           { path: 'goals', element: page(<GoalsPage />) },
+          { path: 'oracle', element: page(<OraclePage />) },
           { path: 'social', element: page(<SocialPage />) },
           { path: 'shop', element: page(<ShopPage />) },
           { path: 'inventory', element: page(<InventoryPage />) },

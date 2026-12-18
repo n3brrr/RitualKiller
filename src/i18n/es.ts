@@ -404,6 +404,28 @@ export const es = {
     'Necesitas el Contrato Vinculante para crear rituales de dificultad maestro.',
   'errors.rateLimited':
     'Demasiadas acciones seguidas. Espera un momento e inténtalo de nuevo.',
+  'nav.oracle': 'Oráculo',
+  'oracle.title': 'Oráculo',
+  'oracle.subtitle':
+    'Cuenta qué quieres lograr y el Oráculo propone rituales. Tú decides cuáles crear.',
+  'oracle.goalLabel': 'Tu objetivo',
+  'oracle.goalPlaceholder': 'Dormir mejor, correr 5 km, leer más…',
+  'oracle.goalHint': 'Máximo 200 caracteres. No escribas datos sensibles.',
+  'oracle.ask': 'Consultar al Oráculo',
+  'oracle.asking': 'Consultando…',
+  'oracle.results': 'Rituales propuestos',
+  'oracle.review':
+    'Revisa la propuesta: no se crea nada hasta que lo confirmes.',
+  'oracle.create.one': 'Crear {count} ritual',
+  'oracle.create.other': 'Crear {count} rituales',
+  'oracle.created.one': '{count} ritual creado',
+  'oracle.created.other': '{count} rituales creados',
+  'oracle.empty':
+    'El Oráculo no ha encontrado propuestas nuevas para ese objetivo.',
+  'oracle.needConsent': 'Para usar el Oráculo activa las funciones de IA en',
+  'oracle.usage': 'Consultas de hoy',
+  'oracle.featureExhausted':
+    'Has agotado las sugerencias de hoy. Vuelve mañana.',
   'ai.settingsTitle': 'Inteligencia artificial',
   'ai.consentLabel': 'Permitir funciones de IA',
   'ai.consentBody':

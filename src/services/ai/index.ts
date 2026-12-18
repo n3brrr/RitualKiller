@@ -16,6 +16,7 @@ export type {
   SuggestRitualsInput,
 } from './types'
 export { AiUnavailableError } from './types'
+export { MAX_GOAL_LENGTH } from './sanitize'
 
 /** Feature flag: AI entry points stay hidden unless VITE_AI_ENABLED is "true". */
 export function isAiEnabled(): boolean {
