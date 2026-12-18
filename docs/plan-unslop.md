@@ -1,5 +1,7 @@
 # Plan de acción unslop
 
+> **Estado (2026-12-18): ejecutado.** La rama `feat/unslop` se fusionó en `dev` (PR #10). Los checkboxes de abajo se conservan como estaban al planificar; el estado real de cada hallazgo está en la tabla de [`auditoria-unslop.md`](auditoria-unslop.md). Después se migró a Tailwind 4: ya no existe `tailwind.config.js` y el tema vive en `src/styles/main.css`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** corregir los fallos y las señales de slop de la auditoría sin cambiar la identidad de la app.

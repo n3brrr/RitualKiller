@@ -1,5 +1,7 @@
 # RitualKiller — Plan de desarrollo (2026-11-13)
 
+> **Estado (2026-12-18):** completado salvo la verificación de las migraciones contra un Supabase real. Ollama y su proxy `/ollama` se retiraron después (ya no hay rastro en el código ni en `docker-compose.yml`): la IA irá por una Edge Function con Gemini (`docs/plan-ia-gemini.md`). El build de la imagen Docker lo ejecuta y comprueba ahora la CI. El trabajo posterior está en `features.md`, `docs/plan-unslop.md` (ejecutado) y `docs/plan-ia-gemini.md` (siguiente).
+
 ## Objetivo
 
 Convertir el prototipo actual en una app móvil-first, segura y con datos persistentes en Supabase. Sin claves de Gemini en el cliente. IA local con Ollama en Docker.
@@ -91,7 +93,7 @@ Convertir el prototipo actual en una app móvil-first, segura y con datos persis
 - [x] README actualizado.
 - [x] Push a `origin/master`.
 - [ ] Verificación real de las migraciones contra un proyecto Supabase (requiere acceso al proyecto).
-- [ ] Build de la imagen Docker (el daemon no está disponible en este entorno).
+- [x] Build de la imagen Docker (lo hace la CI en cada push, con `HEALTHCHECK` en `/healthz`).
 
 ## Criterios de aceptación
 
