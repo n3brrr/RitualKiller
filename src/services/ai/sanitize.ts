@@ -57,6 +57,22 @@ export function parseSuggestionsText(text: string): RitualSuggestion[] {
   }
 }
 
+/** Room for titles inside the 4096 bytes the Edge Function accepts. */
+const MAX_TITLES_BYTES = 3000
+
+/** Keeps the first titles that fit in the request (accents take two bytes). */
+export function fitTitles(titles: string[]): string[] {
+  const encoder = new TextEncoder()
+  const kept: string[] = []
+  let bytes = 0
+  for (const title of titles.slice(0, 50)) {
+    bytes += encoder.encode(JSON.stringify(title)).length + 1
+    if (bytes > MAX_TITLES_BYTES) break
+    kept.push(title)
+  }
+  return kept
+}
+
 /** Normalises the user goal before it is sent to any provider. */
 export function normalizeGoal(goal: string): string {
   return goal.replace(/\s+/g, ' ').trim().slice(0, MAX_GOAL_LENGTH)
@@ -133,19 +149,16 @@ export function sanitizeCoach(value: unknown): CoachReport | null {
   const record = value as Record<string, unknown>
   const text = (key: string) =>
     typeof record[key] === 'string'
-      ? (record[key] as string).trim().slice(0, 300)
+      ? (record[key] as string).trim().slice(0, 600)
       : ''
   const summary = text('summary')
   if (!summary) return null
-  const n = record.focusRitual
+  const id = record.focusRitualId
   return {
     summary,
     win: text('win'),
     focus: text('focus'),
     tip: text('tip'),
-    focusRitual:
-      typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 10
-        ? n
-        : null,
+    focusRitualId: typeof id === 'string' && id ? id : null,
   }
 }

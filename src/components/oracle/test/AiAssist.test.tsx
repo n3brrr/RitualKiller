@@ -71,6 +71,26 @@ describe('AiQuickAdd', () => {
     )
   })
 
+  it('ignores an answer that arrives after the form was closed', async () => {
+    const onResult = vi.fn()
+    let answer: (value: unknown) => void = () => {}
+    quickMutate.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve
+      }),
+    )
+    const { unmount } = wrap(
+      <AiQuickAdd allowMaster={false} onResult={onResult} />,
+    )
+    await userEvent.type(screen.getByRole('textbox'), 'leer')
+    await userEvent.click(screen.getByRole('button'))
+    unmount()
+    answer({ title: 'Leer' })
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(onResult).not.toHaveBeenCalled()
+  })
+
   it('is hidden without the kill switch and hints at consent otherwise', () => {
     status = { ...ready, enabled: false }
     const { container, unmount } = wrap(
@@ -141,6 +161,8 @@ describe('AiGoalPlan', () => {
     await userEvent.click(
       await screen.findByRole('button', { name: /aplicar plan|apply plan/i }),
     )
-    expect(await screen.findByRole('status')).toHaveTextContent(/límite|limit/i)
+    expect(
+      await screen.findByText(/alcanzado tu límite|reached your AI/i),
+    ).toBeInTheDocument()
   })
 })

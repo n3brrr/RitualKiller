@@ -420,20 +420,22 @@ export const es = {
   'oracle.create.other': 'Crear {count} rituales',
   'oracle.created.one': '{count} ritual creado',
   'oracle.created.other': '{count} rituales creados',
+  'oracle.found.one': '{count} ritual propuesto',
+  'oracle.found.other': '{count} rituales propuestos',
   'oracle.empty':
     'El Oráculo no ha encontrado propuestas nuevas para ese objetivo.',
   'oracle.needConsent': 'Para usar el Oráculo activa las funciones de IA en',
   'oracle.usage': 'Consultas de hoy',
   'oracle.featureExhausted':
-    'Has agotado las sugerencias de hoy. Vuelve mañana.',
+    'Has llegado al límite de esta función por ahora. Prueba más tarde.',
   'ai.settingsTitle': 'Inteligencia artificial',
   'ai.consentLabel': 'Permitir funciones de IA',
   'ai.consentBody':
     'El Oráculo usa un modelo de Google (Gemini) para proponer rituales. Es opcional y puedes retirar el permiso cuando quieras.',
   'ai.consentSent':
-    'Se envía a Google solo el texto que escribes y los títulos de tus rituales activos.',
+    'Se envía a Google el texto que escribes y los títulos de tus rituales activos. Si pides el informe semanal, también cifras de tus dos últimas semanas: cuántas veces completas cada ritual, su dificultad y frecuencia, y tu mejor día, sin títulos.',
   'ai.consentNotSent':
-    'No se envían tu nombre, tu correo, tus publicaciones ni tu historial.',
+    'No se envían tu nombre, tu correo, tus publicaciones ni las fechas concretas de tu historial.',
   'ai.consentFreeTier':
     'Usamos la capa gratuita de Google, que puede emplear estas peticiones para mejorar sus productos. No escribas datos sensibles.',
   'ai.consentLimit.one': 'Límite: {count} consulta al día.',
@@ -444,6 +446,7 @@ export const es = {
   'ai.quickPlaceholder': 'Leer 20 minutos cada noche',
   'ai.quickHint': 'La IA rellena el formulario; tú lo revisas y lo guardas.',
   'ai.quickAsk': 'Rellenar con IA',
+  'ai.quickFilled': 'Formulario rellenado. Revísalo antes de guardar.',
   'ai.quickEmpty':
     'No he podido convertir eso en un ritual. Prueba con otra frase.',
   'ai.quickNeedConsent': 'Para rellenar rituales con IA, actívala en',
@@ -451,6 +454,7 @@ export const es = {
   'ai.planPlaceholder': 'Quiero ponerme en forma antes del verano',
   'ai.planHint': 'La IA propone un objetivo medible y rituales nuevos.',
   'ai.planAsk': 'Proponer plan',
+  'ai.planReady': 'Plan propuesto: {title}',
   'ai.planEmpty':
     'No he podido preparar un plan para eso. Prueba con otra idea.',
   'ai.planSummary': 'Meta: {count} compleciones en {days} días.',
@@ -492,10 +496,12 @@ export const es = {
   'admin.ai.userDaily': 'Por usuario y día',
   'admin.ai.userMonthly': 'Por usuario y mes',
   'admin.ai.userTokens': 'Tokens por usuario y día',
-  'admin.ai.topUsers': 'Mayor consumo hoy',
+  'admin.ai.topUsers': 'Mayor consumo hoy y usuarios bloqueados',
   'admin.ai.noUsage': 'Sin consumo hoy.',
   'admin.ai.block': 'Bloquear',
   'admin.ai.unblock': 'Desbloquear',
+  'admin.ai.blockUser': 'Bloquear a {name}',
+  'admin.ai.unblockUser': 'Desbloquear a {name}',
   'admin.moderationAction.ai_config': 'Configuración de IA cambiada',
   'admin.moderationAction.ai_block': 'IA bloqueada a un usuario',
   'admin.moderationAction.ai_unblock': 'IA desbloqueada a un usuario',

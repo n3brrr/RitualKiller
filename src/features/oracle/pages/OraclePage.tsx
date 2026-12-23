@@ -44,17 +44,10 @@ export default function OraclePage() {
     goal.trim().length > 0 &&
     !suggest.isPending
 
-  // The coach names rituals by creation order (1-based), like the database.
-  const orderedRituals = [...rituals].sort((a, b) =>
-    a.created_at === b.created_at
-      ? a.id.localeCompare(b.id)
-      : a.created_at.localeCompare(b.created_at),
-  )
   const report = coach.report
-  const focusTitle =
-    report?.focusRitual != null
-      ? orderedRituals[report.focusRitual - 1]?.title
-      : undefined
+  const focusTitle = rituals.find(
+    (ritual) => ritual.id === report?.focusRitualId,
+  )?.title
   const coachRemaining = status?.features.weekly_coach?.remaining ?? 0
 
   async function generateCoach() {
@@ -117,7 +110,20 @@ export default function OraclePage() {
       setGoal('')
     } catch (error) {
       toast.error(errorMessage(error, t))
-      if (created > 0) toast.success(tn('oracle.created', created))
+      if (created > 0) {
+        toast.success(tn('oracle.created', created))
+        // Keep only what is still missing: a retry must not create duplicates.
+        const done = new Set(chosen.slice(0, created))
+        const pending = suggestions.filter((item) => !done.has(item))
+        setSuggestions(pending)
+        setSelected(
+          new Set(
+            pending.flatMap((item, index) =>
+              chosen.includes(item) ? [index] : [],
+            ),
+          ),
+        )
+      }
     } finally {
       setCreating(false)
     }
@@ -191,6 +197,9 @@ export default function OraclePage() {
         </form>
 
         {message && <Alert tone="info">{message}</Alert>}
+        <p role="status" className="sr-only">
+          {suggestions.length > 0 && tn('oracle.found', suggestions.length)}
+        </p>
 
         {suggestions.length > 0 && (
           <div className="space-y-3">

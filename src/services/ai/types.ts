@@ -54,7 +54,7 @@ export interface CoachReport {
   focus: string
   tip: string
   /** Position (1-based, by creation order) of the ritual that needs attention. */
-  focusRitual: number | null
+  focusRitualId: string | null
 }
 
 /** What the signed-in user may know about AI availability (RPC `ai_status`). */

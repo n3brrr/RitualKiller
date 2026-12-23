@@ -153,6 +153,12 @@ export function AdminAiPanel() {
                 </span>
                 <Button
                   variant="secondary"
+                  aria-label={t(
+                    entry.blocked
+                      ? 'admin.ai.unblockUser'
+                      : 'admin.ai.blockUser',
+                    { name: entry.username },
+                  )}
                   onClick={() => void block(entry.userId, !entry.blocked)}
                 >
                   {entry.blocked ? t('admin.ai.unblock') : t('admin.ai.block')}

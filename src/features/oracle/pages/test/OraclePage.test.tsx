@@ -142,11 +142,10 @@ describe('OraclePage', () => {
       win: 'Ritual 1 perfecto.',
       focus: 'Ritual 2.',
       tip: 'Hora fija.',
-      focusRitual: 2,
+      focusRitualId: 'b',
     }
     renderPage()
     expect(screen.getByText('Mejor semana.')).toBeInTheDocument()
-    // Ritual n is the n-th by creation date: "Correr".
     expect(screen.getByText(/Correr/)).toBeInTheDocument()
     expect(
       screen.queryByRole('button', {
@@ -155,13 +154,44 @@ describe('OraclePage', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('does not create a ritual twice when retrying after a partial failure', async () => {
+    const item = (title: string) => ({
+      title,
+      description: '',
+      difficulty: 'novice',
+    })
+    mutateAsync.mockResolvedValue([item('A'), item('B'), item('C')])
+    createRitual
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('network'))
+      .mockResolvedValue(undefined)
+    renderPage()
+    await userEvent.type(screen.getByRole('textbox'), 'x')
+    await userEvent.click(askButton())
+    await userEvent.click(
+      await screen.findByRole('button', { name: /crear 3|create 3/i }),
+    )
+    await userEvent.click(
+      await screen.findByRole('button', { name: /crear 2|create 2/i }),
+    )
+    await waitFor(() => expect(createRitual).toHaveBeenCalledTimes(4))
+    expect(createRitual.mock.calls.map(([ritual]) => ritual.title)).toEqual([
+      'A',
+      'B',
+      'B',
+      'C',
+    ])
+  })
+
   it('shows a translated error when the server refuses', async () => {
     const { AppError } = await import('@/lib/errors')
     mutateAsync.mockRejectedValue(new AppError('ai.errorQuota'))
     renderPage()
     await userEvent.type(screen.getByRole('textbox'), 'x')
     await userEvent.click(askButton())
-    expect(await screen.findByRole('status')).toHaveTextContent(/límite|limit/i)
+    expect(
+      await screen.findByText(/alcanzado tu límite|reached your AI/i),
+    ).toBeInTheDocument()
   })
 
   it('says so when nothing new is proposed', async () => {

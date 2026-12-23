@@ -69,6 +69,56 @@ test.describe('AI quick add', () => {
 })
 
 test.describe('AI goal plan', () => {
+  test('does not duplicate rituals when applying again after a failure', async ({
+    page,
+  }) => {
+    const state = newState({
+      aiAnswers: {
+        goal_plan: {
+          data: {
+            title: 'Ponerme en forma',
+            description: '',
+            targetValue: 40,
+            days: 60,
+            rituals: [
+              { title: 'Correr', description: '', difficulty: 'novice' },
+              { title: 'Estirar', description: '', difficulty: 'novice' },
+            ],
+          },
+        },
+      },
+    })
+    await open(page, '/app/goals', state)
+    let failed = false
+    await page.route('**/rest/v1/rituals**', async (route) => {
+      const isSecond =
+        route.request().method() === 'POST' && state.rituals.length === 1
+      if (!isSecond || failed) return route.fallback()
+      failed = true
+      await route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify({ message: 'boom' }),
+      })
+    })
+    await page
+      .getByRole('button', { name: /nuevo objetivo/i })
+      .first()
+      .click()
+    await page.getByLabel('Cuéntalo con tus palabras').fill('Ponerme en forma')
+    await page.getByRole('button', { name: 'Proponer plan' }).click()
+    const apply = page.getByRole('button', { name: 'Aplicar plan' })
+    await apply.click()
+    await expect.poll(() => failed).toBe(true)
+    await apply.click()
+
+    await expect(page.getByLabel('Título', { exact: true })).toHaveValue(
+      'Ponerme en forma',
+    )
+    expect(state.rituals.map((r) => r.title)).toEqual(['Correr', 'Estirar'])
+  })
+
   test('creates the rituals only after applying and does not save the goal', async ({
     page,
   }) => {
@@ -122,7 +172,7 @@ test.describe('weekly coach', () => {
             win: 'Constancia.',
             focus: 'Fines de semana.',
             tip: 'Hora fija.',
-            focusRitual: null,
+            focusRitualId: null,
           },
         },
       },

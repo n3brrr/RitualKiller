@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { Calendar, Pencil, Plus, Target, Trash2 } from 'lucide-react'
 import { useAuth } from '@/features/auth/useAuth'
 import { useGoals } from '@/hooks/useGoals'
@@ -39,6 +39,7 @@ export default function GoalsPage() {
   const { t, tn, locale } = useI18n()
   const toast = useToast()
 
+  const planRitualIds = useRef(new WeakMap<object, string>())
   const [showCreator, setShowCreator] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<{
@@ -122,15 +123,23 @@ export default function GoalsPage() {
 
   // Creates the proposed rituals (the user clicked "Apply plan") and fills in
   // the goal form. The goal itself is only saved when the user submits it.
+  // Already created rituals are remembered, so retrying after a failure halfway
+  // does not create them twice.
   const applyPlan = async (plan: GoalPlan) => {
     const ids: string[] = []
     for (const ritual of plan.rituals) {
+      const existing = planRitualIds.current.get(ritual)
+      if (existing) {
+        ids.push(existing)
+        continue
+      }
       const created = await createRitual({
         title: ritual.title,
         description: ritual.description,
         difficulty: ritual.difficulty,
         frequency: 'daily',
       })
+      planRitualIds.current.set(ritual, created.id)
       ids.push(created.id)
     }
     setForm({

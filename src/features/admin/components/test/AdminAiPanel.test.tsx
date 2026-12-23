@@ -90,7 +90,7 @@ describe('AdminAiPanel', () => {
       ),
     )
     await userEvent.click(
-      screen.getByRole('button', { name: /bloquear|block/i }),
+      screen.getByRole('button', { name: /^(bloquear a|block) ana$/i }),
     )
     expect(setBlock).toHaveBeenCalledWith({ userId: 'u1', blocked: true })
   })

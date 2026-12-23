@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -28,6 +28,16 @@ export function AiQuickAdd({
   const quickAdd = useQuickAdd()
   const [text, setText] = useState('')
   const [message, setMessage] = useState<string | null>(null)
+  const [filled, setFilled] = useState(false)
+  // The form may have moved on (closed, or editing another ritual) by the time
+  // the answer arrives: then it must not be overwritten.
+  const mounted = useRef(false)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   if (!isAiEnabled() || !status || !status.enabled) return null
   if (!status.eligible) {
@@ -48,10 +58,13 @@ export function AiQuickAdd({
     event.preventDefault()
     if (!canAsk) return
     setMessage(null)
+    setFilled(false)
     try {
       const result = await quickAdd.mutateAsync({ text, allowMaster })
+      if (!mounted.current) return
       if (result) {
         onResult(result)
+        setFilled(true)
         setText('')
       } else {
         setMessage(t('ai.quickEmpty'))
@@ -76,6 +89,9 @@ export function AiQuickAdd({
         <Sparkles size={16} aria-hidden="true" />
         {quickAdd.isPending ? t('oracle.asking') : t('ai.quickAsk')}
       </Button>
+      <p role="status" className="text-xs text-zinc-400">
+        {filled && t('ai.quickFilled')}
+      </p>
     </form>
   )
 }

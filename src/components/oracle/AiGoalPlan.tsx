@@ -105,6 +105,9 @@ export function AiGoalPlan({
         </Button>
       </div>
       {message && <Alert tone="info">{message}</Alert>}
+      <p role="status" className="sr-only">
+        {plan && t('ai.planReady', { title: plan.title })}
+      </p>
       {plan && (
         <div className="space-y-2">
           <h3 className="text-sm font-semibold text-white">{plan.title}</h3>

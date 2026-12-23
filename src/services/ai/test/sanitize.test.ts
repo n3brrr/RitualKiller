@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  fitTitles,
   MAX_SUGGESTIONS,
   sanitizeCoach,
   sanitizeGoalPlan,
@@ -114,14 +115,33 @@ describe('new AI feature sanitizers', () => {
     ).toBeNull()
   })
 
-  it('coach: needs a summary and keeps a valid ritual number only', () => {
-    expect(sanitizeCoach({ summary: 's', focusRitual: 3 })?.focusRitual).toBe(3)
+  it('coach: needs a summary and keeps a ritual id only', () => {
     expect(
-      sanitizeCoach({ summary: 's', focusRitual: 0 })?.focusRitual,
-    ).toBeNull()
+      sanitizeCoach({ summary: 's', focusRitualId: 'r1' })?.focusRitualId,
+    ).toBe('r1')
     expect(
-      sanitizeCoach({ summary: 's', focusRitual: 99 })?.focusRitual,
+      sanitizeCoach({ summary: 's', focusRitualId: 3 })?.focusRitualId,
     ).toBeNull()
     expect(sanitizeCoach({ win: 'x' })).toBeNull()
+  })
+})
+
+describe('fitTitles', () => {
+  it('keeps a request with many long titles under the server limit', () => {
+    const titles = Array.from({ length: 50 }, () => 'ñ'.repeat(100))
+    const body = JSON.stringify({
+      feature: 'suggest_rituals',
+      locale: 'es',
+      goal: '目'.repeat(200),
+      existingTitles: fitTitles(titles),
+      allowMaster: false,
+    })
+    expect(fitTitles(titles).length).toBeGreaterThan(10)
+    expect(new TextEncoder().encode(body).length).toBeLessThanOrEqual(4096)
+  })
+
+  it('keeps every title when they are short', () => {
+    const titles = Array.from({ length: 50 }, (_, i) => `r${i}`)
+    expect(fitTitles(titles)).toEqual(titles)
   })
 })

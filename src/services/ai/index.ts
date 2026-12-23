@@ -2,6 +2,7 @@ import type { TranslationKey } from '@/i18n'
 import { AppError } from '@/lib/errors'
 import { supabase } from '@/lib/supabase'
 import {
+  fitTitles,
   normalizeGoal,
   sanitizeCoach,
   sanitizeGoalPlan,
@@ -90,11 +91,6 @@ export async function toAiError(error: unknown): Promise<Error> {
 
 /**
  * Calls the authenticated `ai-assist` Edge Function. The function owns the
- * provider key, the quota and the prompt, so the browser never talks to a
- * model directly.
- */
-/**
- * Calls the authenticated `ai-assist` Edge Function. The function owns the
  * provider key, the quota and the prompts, so the browser never talks to a
  * model directly.
  */
@@ -116,7 +112,7 @@ export const edgeFunctionProvider: AiProvider = {
       feature: 'suggest_rituals',
       locale: input.locale,
       goal,
-      existingTitles: (input.existingTitles ?? []).slice(0, 50),
+      existingTitles: fitTitles(input.existingTitles ?? []),
       allowMaster: input.allowMaster === true,
     })
     return sanitizeSuggestions(data)
@@ -139,7 +135,7 @@ export const edgeFunctionProvider: AiProvider = {
       feature: 'goal_plan',
       locale: input.locale,
       intent,
-      existingTitles: (input.existingTitles ?? []).slice(0, 50),
+      existingTitles: fitTitles(input.existingTitles ?? []),
       allowMaster: input.allowMaster === true,
     })
     return sanitizeGoalPlan(data, input.allowMaster === true)
