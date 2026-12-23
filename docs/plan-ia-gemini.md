@@ -6,6 +6,8 @@
 
 **Objetivo:** añadir un apartado de IA (`/app/oracle`) con cuatro funciones que llaman a la API de Gemini **solo desde una Edge Function**, con límites por usuario, límites globales, consentimiento explícito, interruptor de emergencia y tests de cada barrera.
 
+**Proveedor (provisional):** se empieza con la API de Gemini. Tras probarla con datos reales (Fase 9) se revisará si cumple los requisitos de este plan (cuota gratuita, privacidad, calidad y latencia) o si conviene otro proveedor.
+
 **Tech Stack:** Supabase Edge Functions (Deno), Postgres (RPC `SECURITY DEFINER`), API REST de Gemini (`generateContent`), React 19 + TanStack Query, Vitest, PGlite, `deno test`.
 
 ## 1. Estado de partida (verificado el 2026-12-18)
