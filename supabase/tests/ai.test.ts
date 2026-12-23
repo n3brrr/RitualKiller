@@ -54,6 +54,13 @@ async function resetConfig() {
 beforeEach(resetConfig)
 
 describe('ai defaults', () => {
+  it('allows a weekly report in months with five Mondays', async () => {
+    const row = await t.one<{ per_month: number }>(
+      "select per_month from public.ai_feature_limits where feature = 'weekly_coach'",
+    )
+    expect(row.per_month).toBe(5)
+  })
+
   it('ships switched off', async () => {
     const fresh = await createTestDb()
     const row = await fresh.one<{ enabled: boolean }>(
@@ -229,7 +236,9 @@ describe('ai_reserve limits', () => {
     await expectError(reserve(user, 'quick_add'), /quota_exceeded/)
   })
 
-  it('lets exactly the allowed number through under concurrent requests', async () => {
+  // PGlite has a single connection and runs these one after another, so this
+  // checks the count, not the advisory lock (not covered by automated tests).
+  it('lets exactly the allowed number through in a burst of requests', async () => {
     const user = await eligibleUser()
     await t.query(
       "update public.ai_feature_limits set per_hour = 5, per_day = 30 where feature = 'suggest_rituals'",
@@ -413,10 +422,24 @@ describe('ai_status and consent', () => {
     )
     expect(status.ai_status.eligible).toBe(true)
     expect(status.ai_status.daily_remaining).toBe(9)
+    // 3 left today, but only 1 this hour: the UI must show what is usable now.
     expect(status.ai_status.features.suggest_rituals).toEqual({
       limit: 4,
-      remaining: 3,
+      remaining: 1,
     })
+    await t.query(
+      "update public.ai_usage set created_at = now() - interval '61 minutes' where user_id = $1",
+      [ready],
+    )
+    await t.query(
+      "update public.ai_feature_limits set per_month = 0 where feature = 'suggest_rituals'",
+    )
+    const monthly = await t.as(ready, () =>
+      t.one<{ left: number }>(
+        "select (public.ai_status() #>> '{features,suggest_rituals,remaining}')::int as left",
+      ),
+    )
+    expect(monthly.left).toBe(0)
 
     await t.as(ready, () => t.query('select public.set_ai_consent(false)'))
     const revoked = await t.one<{ ai_consent_at: string | null }>(
@@ -544,6 +567,28 @@ describe('admin AI controls', () => {
     )
   })
 
+  it('keeps blocked users in the overview, once, so they can be unblocked', async () => {
+    const admin = await t.createUser({ admin: true })
+    const idle = await eligibleUser()
+    const active = await eligibleUser()
+    await reserve(active)
+    for (const id of [idle, active])
+      await t.as(admin, () =>
+        t.query('select public.admin_set_ai_block($1, true)', [id]),
+      )
+    const { users } = await t.as(admin, () =>
+      t.one<{ users: { userId: string; calls: number; blocked: boolean }[] }>(
+        "select public.admin_ai_overview() -> 'topUsers' as users",
+      ),
+    )
+    expect(
+      users.map(({ userId, calls, blocked }) => ({ userId, calls, blocked })),
+    ).toEqual([
+      { userId: active, calls: 1, blocked: true },
+      { userId: idle, calls: 0, blocked: true },
+    ])
+  })
+
   it('clamps and audits config changes, and blocks users', async () => {
     const admin = await t.createUser({ admin: true })
     const user = await eligibleUser()
@@ -572,9 +617,10 @@ describe('admin AI controls', () => {
     await t.as(admin, () =>
       t.query('select public.admin_set_ai_block($1, false)', [user]),
     )
-    await t.query('select 1') // unblocked: eligible again
+    await reserve(user) // unblocked: eligible again
     const audit = await t.query<{ action: string }>(
-      "select action from public.moderation_actions where action like 'ai_%' order by created_at",
+      "select action from public.moderation_actions where action like 'ai_%' and admin_id = $1 order by created_at",
+      [admin],
     )
     expect(audit.map((r) => r.action)).toEqual([
       'ai_config',

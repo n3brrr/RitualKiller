@@ -49,12 +49,22 @@ Deno.serve((request) => {
         .eq('feature', feature)
         .maybeSingle()
       if (cached?.content)
-        return { period, cached: cached.content, context: null }
+        return { period, cached: cached.content, context: null, rituals: [] }
       const { data: context, error } = await admin.rpc('ai_coach_context', {
         p_user: userId,
       })
       if (error) throw new Error('context')
-      return { period, cached: null, context }
+      // Same order and limit as `n` in ai_coach_context.
+      const { data: rituals, error: ritualsError } = await admin
+        .from('rituals')
+        .select('id, title')
+        .eq('user_id', userId)
+        .is('archived_at', null)
+        .order('created_at')
+        .order('id')
+        .limit(10)
+      if (ritualsError) throw new Error('rituals')
+      return { period, cached: null, context, rituals: rituals ?? [] }
     },
     async store(userId, feature, period, data) {
       const { error } = await admin

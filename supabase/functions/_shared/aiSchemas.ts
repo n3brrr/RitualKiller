@@ -36,6 +36,14 @@ export interface FeatureSpec<I, O> {
    * `loadContext` in aiGuard). The client only sends the locale.
    */
   context?: boolean
+  /** Last step of a `context` feature, with data that is never sent out. */
+  finish?(output: O, rituals: RitualRef[]): unknown
+}
+
+/** A ritual of the caller, in the order the model knows as `n` (1-based). */
+export interface RitualRef {
+  id: string
+  title: string
 }
 
 /** Removes the characters that could close the delimiter tags of the prompt. */
@@ -474,6 +482,40 @@ export function sanitizeCoach(
   }
 }
 
+/** What is stored and returned: ids and titles instead of positions. */
+export interface NamedCoachReport {
+  summary: string
+  win: string
+  focus: string
+  tip: string
+  focusRitualId: string | null
+}
+
+/**
+ * Positions change when a ritual is archived, so they are resolved once, here.
+ * The titles are added after the model answered: they never reach Google.
+ */
+export function nameRituals(
+  report: CoachReport,
+  rituals: RitualRef[],
+): NamedCoachReport {
+  const name = (text: string) =>
+    text.replace(/\b(ritual)\s+(\d{1,2})\b/gi, (match, word, n) => {
+      const ritual = rituals[Number(n) - 1]
+      return ritual ? `${word} «${ritual.title}»` : match
+    })
+  return {
+    summary: name(report.summary),
+    win: name(report.win),
+    focus: name(report.focus),
+    tip: name(report.tip),
+    focusRitualId:
+      report.focusRitual === null
+        ? null
+        : (rituals[report.focusRitual - 1]?.id ?? null),
+  }
+}
+
 export const weeklyCoach: FeatureSpec<CoachInput, CoachReport | null> = {
   keys: ['locale'],
   parse: parseCoach,
@@ -481,6 +523,7 @@ export const weeklyCoach: FeatureSpec<CoachInput, CoachReport | null> = {
   sanitize: sanitizeCoach,
   isUseful: (output) => output !== null,
   context: true,
+  finish: (output, rituals) => output && nameRituals(output, rituals),
 }
 
 // Only features listed here can be requested.

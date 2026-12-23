@@ -3,7 +3,7 @@
 // barrier is unit-tested (`pnpm test:functions`) without Deno or the network.
 import { FEATURES } from './aiSchemas.ts'
 import { GeminiError, type GeminiResult } from './gemini.ts'
-import type { GeminiRequest } from './aiSchemas.ts'
+import type { GeminiRequest, RitualRef } from './aiSchemas.ts'
 
 export const MAX_BODY_BYTES = 4096
 
@@ -23,13 +23,19 @@ export interface AiGuardDeps {
   ): Promise<void>
   generate(request: GeminiRequest): Promise<GeminiResult>
   /**
-   * Only for features with `context`: numbers computed by the database and the
-   * report already stored for the current period (if any).
+   * Only for features with `context`: numbers computed by the database, the
+   * report already stored for the current period (if any) and the rituals behind
+   * those numbers, which are used after the model answers and never sent to it.
    */
   loadContext(
     userId: string,
     feature: string,
-  ): Promise<{ period: string; cached: unknown; context: unknown }>
+  ): Promise<{
+    period: string
+    cached: unknown
+    context: unknown
+    rituals: RitualRef[]
+  }>
   /** Stores the report of the period. Must never throw. */
   store(
     userId: string,
@@ -113,12 +119,14 @@ export async function handleAiRequest(
   // Periodic features (weekly coach): an existing report costs nothing and is
   // returned without reserving quota or calling the model.
   let period = ''
+  let rituals: RitualRef[] = []
   if (spec.context) {
     try {
       const loaded = await deps.loadContext(userId, feature)
       if (loaded.cached)
         return reply(origin, { data: loaded.cached, cached: true })
       period = loaded.period
+      rituals = loaded.rituals
       input = { ...input, context: loaded.context }
     } catch {
       console.error('ai_context_failed')
@@ -163,15 +171,20 @@ export async function handleAiRequest(
     } catch {
       data = null
     }
-    // The call happened (and used the free quota), so it counts as ok.
-    await close('ok', {
+    const useful = data !== null && spec.isUseful(data)
+    // The call happened (and used the free quota), so it counts as ok. The
+    // exception is a periodic report: an unusable answer must not spend the only
+    // attempt of the day. Repeated failures have their own hourly cap.
+    await close(useful || !spec.context ? 'ok' : 'failed', {
       model: result.model,
       tokensIn: result.tokensIn,
       tokensOut: result.tokensOut,
     })
-    if (data === null || !spec.isUseful(data))
-      return reply(origin, { error: 'ai_unavailable' }, 502)
-    if (spec.context) await deps.store(userId, feature, period, data)
+    if (!useful) return reply(origin, { error: 'ai_unavailable' }, 502)
+    if (spec.context) {
+      if (spec.finish) data = spec.finish(data, rituals)
+      await deps.store(userId, feature, period, data)
+    }
     return reply(origin, { data })
   } catch (error) {
     await close('failed', { model: '', tokensIn: 0, tokensOut: 0 })

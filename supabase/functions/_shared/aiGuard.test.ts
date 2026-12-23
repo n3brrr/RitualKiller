@@ -56,6 +56,10 @@ function makeDeps(overrides: Partial<AiGuardDeps> = {}) {
           },
         ],
       },
+      rituals: [
+        { id: 'id-1', title: 'Meditar' },
+        { id: 'id-2', title: 'Correr' },
+      ],
     })),
     store: vi.fn(async () => {}),
     generate: vi.fn(async () => ({
@@ -450,8 +454,10 @@ describe('weekly_coach', () => {
       })),
     })
     const response = await handleAiRequest(post(coachBody), deps)
-    const { data } = (await json(response)) as { data: { focusRitual: number } }
-    expect(data.focusRitual).toBe(2)
+    const { data } = (await json(response)) as {
+      data: { focusRitualId: string }
+    }
+    expect(data.focusRitualId).toBe('id-2')
     const built = vi.mocked(deps.generate).mock.calls[0][0]
     expect(JSON.parse(built.userText)).toMatchObject({ activeRituals: 2 })
     expect(built.userText).not.toMatch(/user|email|title/i)
@@ -469,19 +475,72 @@ describe('weekly_coach', () => {
       win: '',
       focus: '',
       tip: '',
-      focusRitual: null,
+      focusRitualId: null,
     }
     const deps = makeDeps({
       loadContext: vi.fn(async () => ({
         period: '2026-12-14',
         cached: report,
         context: {},
+        rituals: [],
       })),
     })
     const response = await handleAiRequest(post(coachBody), deps)
     expect(await json(response)).toEqual({ data: report, cached: true })
     expect(deps.reserve).not.toHaveBeenCalled()
     expect(deps.generate).not.toHaveBeenCalled()
+  })
+
+  it('names the rituals after the answer and never sends titles out', async () => {
+    const generate = vi.fn(async () => ({
+      text: JSON.stringify({
+        summary: 'El ritual 1 va bien; el ritual 9 no existe.',
+        win: 'Ritual 1.',
+        focus: 'ritual 2',
+        tip: 't',
+        focusRitual: 2,
+      }),
+      model: 'm',
+      tokensIn: 1,
+      tokensOut: 1,
+    }))
+    const deps = makeDeps({ generate })
+    const response = await handleAiRequest(post(coachBody), deps)
+    const expected = {
+      summary: 'El ritual «Meditar» va bien; el ritual 9 no existe.',
+      win: 'Ritual «Meditar».',
+      focus: 'ritual «Correr»',
+      tip: 't',
+      focusRitualId: 'id-2',
+    }
+    expect(await json(response)).toEqual({ data: expected })
+    expect(deps.store).toHaveBeenCalledWith(
+      'user-1',
+      'weekly_coach',
+      '2026-12-14',
+      expected,
+    )
+    expect(JSON.stringify(generate.mock.calls)).not.toMatch(/Meditar|id-1/)
+  })
+
+  it('does not spend the attempt of the day on an unusable answer', async () => {
+    const deps = makeDeps({
+      generate: vi.fn(async () => ({
+        text: '{}',
+        model: 'm',
+        tokensIn: 1,
+        tokensOut: 1,
+      })),
+    })
+    const response = await handleAiRequest(post(coachBody), deps)
+    expect(response.status).toBe(502)
+    expect(deps.complete).toHaveBeenCalledWith(
+      42,
+      'failed',
+      expect.anything(),
+      expect.any(Number),
+    )
+    expect(deps.store).not.toHaveBeenCalled()
   })
 
   it('ignores a focus ritual the model invented', async () => {
@@ -502,9 +561,9 @@ describe('weekly_coach', () => {
     const { data } = (await json(
       await handleAiRequest(post(coachBody), deps),
     )) as {
-      data: { focusRitual: number | null }
+      data: { focusRitualId: string | null }
     }
-    expect(data.focusRitual).toBeNull()
+    expect(data.focusRitualId).toBeNull()
   })
 
   it('rejects client-supplied context and does not store failed reports', async () => {

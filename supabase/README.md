@@ -19,6 +19,7 @@ Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 | `20261118000100_social_notifications_and_streaks.sql` | Rango por esencia acumulada en `public_profiles`, notificaciones sociales y rachas con _gaps-and-islands_.                                                                        |
 | `20261218000100_ai_limits.sql`                        | Límites estrictos de IA: interruptor, tope global, cuotas por usuario y función, consentimiento y reserva atómica (`ai_reserve`, solo `service_role`). Retira `consume_ai_quota`. |
 | `20261218000200_ai_coach_and_admin.sql`               | Informe semanal del coach (solo agregados numéricos), aviso al 80 % del tope global y controles de IA para administradores.                                                       |
+| `20261223000100_ai_review_fixes.sql`                  | Cupo restante real en `ai_status`, bloqueados siempre visibles en el panel y 5 informes del coach al mes.                                                                         |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo
