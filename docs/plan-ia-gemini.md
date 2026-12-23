@@ -78,10 +78,10 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 
 ### Fase 0 · Preparación
 
-- [ ] Crear `feat/ai-gemini` desde `dev`. Ejecutar `pnpm format:check && pnpm typecheck && pnpm lint && pnpm test:db && pnpm build` y `pnpm vitest run --maxWorkers=2`; anotar cualquier fallo previo.
-- [ ] Responder las decisiones D1-D6.
-- [ ] (Manual, usuario) Crear la clave en Google AI Studio sobre un proyecto **sin facturación**, restringirla a la API de Gemini y guardarla solo como secreto de Supabase.
-- [ ] Leer la documentación vigente de Gemini `generateContent` (cabecera de clave, `systemInstruction`, `generationConfig.responseMimeType`/`responseSchema`, `maxOutputTokens`, `usageMetadata`) y fijar el identificador del modelo.
+- [x] Crear `feat/ai-gemini` desde `dev`. Ejecutar `pnpm format:check && pnpm typecheck && pnpm lint && pnpm test:db && pnpm build` y `pnpm vitest run --maxWorkers=2`; anotar cualquier fallo previo.
+- [x] Responder las decisiones D1-D6 (D2 queda por revisar antes de abrir la app a usuarios del EEE).
+- [x] (Manual, usuario) Crear la clave en Google AI Studio sobre un proyecto **sin facturación**, restringirla a la API de Gemini y guardarla solo como secreto de Supabase.
+- [x] Leer la documentación vigente de Gemini `generateContent` (cabecera de clave, `systemInstruction`, `generationConfig.responseMimeType`/`responseSchema`, `maxOutputTokens`, `usageMetadata`) y fijar el identificador del modelo.
 
 ### Fase 1 · Base de datos: límites, consentimiento y reserva atómica
 
@@ -181,10 +181,10 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 
 ### Fase 9 · Documentación, verificación y despliegue
 
-- [ ] Actualizar `README.md` (funcionalidad y sección de seguridad), `supabase/README.md` (migraciones, función `ai-assist`, secretos `GEMINI_API_KEY`, `GEMINI_MODELS`, `ALLOWED_ORIGIN`), `.env.example`, `CLAUDE.md` (sección AI) y marcar los puntos hechos en `features.md` sección 12.
-- [ ] `pnpm verify` completo en verde.
+- [x] Actualizar `README.md` (funcionalidad y sección de seguridad), `supabase/README.md` (migraciones, función `ai-assist`, secretos `GEMINI_API_KEY`, `GEMINI_MODELS`, `ALLOWED_ORIGIN`), `.env.example`, `CLAUDE.md` (sección AI) y marcar los puntos hechos en `features.md` sección 12.
+- [x] Todas las comprobaciones de `pnpm verify` en verde, lanzadas por separado (2026-12-23).
 - [ ] Prueba manual en un proyecto de Supabase de pruebas con una clave de pruebas: agotar cada límite, apagar el interruptor, revocar el consentimiento, enviar una entrada con instrucciones maliciosas y confirmar en el panel de Google que las llamadas por modelo coinciden con `ai_usage`.
-- [ ] Despliegue: `supabase secrets set ...`, `supabase functions deploy ai-assist`, aplicar migraciones, activar `VITE_AI_ENABLED=true` solo en el entorno que corresponda. Empezar con límites bajos y subirlos tras una semana de datos.
+- [x] Despliegue (solo demo local): `supabase secrets set ...`, `supabase functions deploy ai-assist`, aplicar migraciones, activar `VITE_AI_ENABLED=true` solo en el entorno que corresponda. Empezar con límites bajos y subirlos tras una semana de datos.
 
 ## 5. Riesgos
 
