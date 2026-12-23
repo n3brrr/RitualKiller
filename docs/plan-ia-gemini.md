@@ -34,7 +34,7 @@
 | D1  | Modelos                       | **Solo capa gratuita.** Lista ordenada de 2-3 modelos Flash/Flash-Lite gratuitos en el secreto `GEMINI_MODELS` (separados por comas). La función prueba el primero y, si Google responde 429 (cuota) o 5xx, pasa al siguiente; así se reparte el cupo gratuito de cada modelo. **Comprobar en la documentación de Gemini qué modelos tienen capa gratuita y sus límites (RPM, RPD) antes de la Fase 2**; no se fijan en el código. |
 | D2  | Quién paga                    | **Nadie: sin pagos.** Clave de Google AI Studio en un proyecto **sin facturación activada**; si se agota la cuota gratuita, Google rechaza y la app muestra «IA agotada hoy». Nunca se activa la facturación en ese proyecto. Cuotas por usuario pequeñas (3.2).                                                                                                                                                                   |
 | D3  | Quién puede usar la IA        | Solo usuarios con email confirmado, cuenta de más de 24 h y consentimiento activo en Ajustes. Los administradores pueden desactivarla a un usuario concreto.                                                                                                                                                                                                                                                                       |
-| D4  | Idiomas                       | `es` y `en`, el del usuario (`profiles.locale`). Si se añaden más diccionarios a la app, se añade el idioma a la lista blanca y a los textos de la función; nada más.                                                                                                                                                                                                                                                              |
+| D4  | Idiomas                       | `es` y `en`, el que usa la app en ese momento (lo envía el cliente y se valida contra una lista blanca). Si se añaden más diccionarios a la app, se añade el idioma a la lista blanca y a los textos de la función; nada más.                                                                                                                                                                                                      |
 | D5  | Alcance de la primera entrega | Fases 0-5 (infraestructura, sugerencias de rituales y apartado). Alta rápida, plan de objetivo y coach semanal en las fases 6-7, cada una detrás de su propio interruptor.                                                                                                                                                                                                                                                         |
 | D6  | Datos que salen hacia Google  | Solo el texto que el usuario escribe y, para el coach, agregados numéricos. Nunca nombre de usuario, email, notas ni publicaciones. **En la capa gratuita Google puede usar las peticiones para mejorar sus productos** (comprobar las condiciones vigentes y si cambian en el EEE/Reino Unido/Suiza): la pantalla de consentimiento debe decirlo claramente.                                                                      |
 
@@ -46,10 +46,10 @@
 2. **Interruptor global** `ai_config.enabled`: si es `false`, todas las funciones responden `ai_disabled` sin llamar a Google. Lo cambia un admin desde el panel.
 3. **Tope global diario:** `ai_config.global_daily_calls` (y, por modelo, una cifra por debajo del RPD gratuito de Google). Al alcanzarlo, `ai_budget_exhausted` hasta el día siguiente (UTC). Protege contra el registro masivo de cuentas, que ningún límite por usuario detiene, y evita agotar la cuota gratuita compartida por todos.
 4. **Límites por usuario y función:** por hora, por día y por mes, más un tope de tokens por día. Valores por defecto en la sección 3.2.
-5. **Reserva atómica:** la Edge Function reserva el cupo **antes** de llamar a Google con una RPC que toma un `pg_advisory_xact_lock` por usuario. Dos peticiones simultáneas no pueden superar el límite.
+5. **Reserva atómica:** la Edge Function reserva el cupo **antes** de llamar a Google con una RPC que toma un único `pg_advisory_xact_lock` para todas las reservas. Dos peticiones simultáneas no pueden superar el límite.
 6. **Elegibilidad:** sesión válida, email confirmado, antigüedad mínima, consentimiento vigente y usuario no suspendido.
 7. **Validación de entrada:** cuerpo máximo de 4 KB, `Content-Type: application/json`, campos con lista blanca, longitud máxima por campo, idioma `es|en`.
-8. **Llamada acotada:** `AbortController` con 10 s, `maxOutputTokens` por función, salida JSON con `responseSchema`, un solo reintento solo ante 429/5xx de Google, sin _streaming_.
+8. **Llamada acotada:** `AbortController` con 8 s por modelo, `maxOutputTokens` por función, salida JSON con `responseSchema`, hasta 3 modelos por petición ante 404/408/429/5xx o _timeout_, sin _streaming_.
 9. **Salida no confiable:** se valida y se recorta en el servidor (módulo compartido con el cliente) y otra vez en el cliente. La IA nunca escribe en la base de datos: propone, el usuario confirma y la acción pasa por las RPC normales (`save_goal`, creación de rituales).
 10. **Inyección de instrucciones:** las instrucciones van en `systemInstruction`; el texto del usuario va como dato dentro de un bloque delimitado y el esquema de salida impide texto libre fuera de los campos esperados.
 11. **Sin secretos ni PII en registros:** no se guardan _prompts_ ni respuestas; solo función, estado, tokens, latencia y fecha.
@@ -61,7 +61,7 @@
 | `suggest_rituals` | 2    | 4                | 30  | 600               |                                                                                                     |
 | `quick_add`       | 4    | 8                | 60  | 200               | Entrada de 120 caracteres                                                                           |
 | `goal_plan`       | 1    | 2                | 10  | 800               |                                                                                                     |
-| `weekly_coach`    | 1    | 1                | 4   | 500               | Una por semana y usuario; se guarda                                                                 |
+| `weekly_coach`    | 1    | 1                | 5   | 500               | Una por semana y usuario; se guarda en el idioma en que se pidió                                    |
 | **Total usuario** | 5    | 10               | 80  | 12 000 tokens/día |                                                                                                     |
 | **Global**        | —    | 300 llamadas/día | —   | —                 | Calibrar con los RPD gratuitos reales de los modelos elegidos; el tope es por llamada, no por coste |
 
@@ -96,12 +96,12 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
   - `authenticated` y `anon` no pueden ejecutar `ai_reserve` ni `ai_complete`; `service_role` sí.
   - Un usuario no puede leer ni escribir `ai_usage` ni `ai_config` (RLS), y `delete from` de otro usuario no afecta.
   - Un valor de `ai_config` por encima del techo se recorta al techo.
-  - Un usuario suspendido o con `ai_blocked` no puede reservar.
+  - Un usuario suspendido o presente en `ai_blocks` no puede reservar.
 - [x] Migración:
-  - `user_settings.ai_consent_at timestamptz` y `profiles.ai_blocked boolean default false`.
+  - `user_settings.ai_consent_at timestamptz` y tabla `ai_blocks`.
   - `ai_config` (fila única, RLS sin políticas): `enabled`, límites por función, totales por usuario, topes globales.
   - Ampliar `ai_usage`: `feature`, `model`, `status` (`reserved|ok|failed`), `tokens_in`, `tokens_out`, `latency_ms`, `completed_at`. Conservar 35 días; limpieza con `pg_cron` si está disponible o al reservar.
-  - `ai_reserve(p_user uuid, p_feature text)` → devuelve `usage_id`. `SECURITY DEFINER`, `search_path` fijo, `pg_advisory_xact_lock(hashtext(user))`, comprobaciones de la sección 3.1 y techos con `least`.
+  - `ai_reserve(p_user uuid, p_feature text)` → devuelve `usage_id`. `SECURITY DEFINER`, `search_path` fijo, `pg_advisory_xact_lock` global, comprobaciones de la sección 3.1 y techos con `least`.
   - `ai_complete(p_usage_id, p_status, p_tokens_in, p_tokens_out, p_latency_ms)`: cierra la reserva. Si el estado es `failed` por error de Google, no cuenta para el límite diario (sí para un máximo de 5 fallos por hora, contra bucles de reintentos).
   - `ai_status()` (ejecutable por `authenticated`): devuelve solo para `auth.uid()` el consentimiento, lo que queda por función hoy y el interruptor global. Nada más.
   - `set_ai_consent(p_enabled boolean)` para `authenticated`; revocar elimina el consentimiento y no borra historial.
@@ -117,14 +117,14 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
   - Sin `Authorization` → 401. Método distinto de POST → 405. Cuerpo > 4 KB → 413. Campo desconocido o función no permitida → 400.
   - `ai_reserve` rechaza → 429/403 con el código correcto y **sin** llamar a Gemini.
   - Gemini responde 500 dos veces → `ai_unavailable` y la reserva se cierra como `failed`.
-  - Gemini tarda más de 10 s → se aborta y se cierra como `failed`.
+  - Gemini tarda más de 8 s → se aborta y se cierra como `failed`.
   - Respuesta con JSON roto, campos extra o textos largos → se sanea o se descarta; nunca se devuelve texto sin validar.
   - La clave no aparece en ninguna respuesta ni en `console.*`.
   - Un texto de usuario que intenta cambiar las instrucciones («ignora lo anterior…») no altera el esquema de salida.
 - [x] `_shared/gemini.ts`: cliente mínimo (`fetch`, cabecera `x-goog-api-key`, `AbortController`, lectura de `usageMetadata`) con **cadena de modelos**: lee `GEMINI_MODELS`, prueba cada uno por orden y salta al siguiente ante 429/5xx/_timeout_ (máximo 3 intentos por petición). Si todos fallan, `ai_unavailable`. Registra el modelo que respondió. Sin dependencias nuevas. Test: el primer modelo da 429 y responde el segundo; todos dan 429 y se cierra la reserva como `failed`.
 - [x] `_shared/aiGuard.ts`: valida JWT con `getCaller`, cuerpo y tamaño, llama a `ai_reserve` con el cliente `service_role`, ejecuta la función y siempre cierra con `ai_complete` (en `finally`).
 - [x] `_shared/aiSchemas.ts`: por función, esquema de entrada, `systemInstruction`, `responseSchema` y saneado de salida. Compartir la lógica de `src/services/ai/sanitize.ts` o duplicarla con un test que compruebe que ambas coinciden.
-- [x] `ai-assist/index.ts`: enruta por `feature`, devuelve JSON con `{ data, remaining }`.
+- [x] `ai-assist/index.ts`: enruta por `feature`, devuelve JSON con `{ data }`; el cupo restante lo da `ai_status`.
 - [x] CORS: exigir `ALLOWED_ORIGIN` en producción (sin él, la función responde 500 al arrancar en vez de usar `*`).
 - [x] `verify_jwt`: no hace falta `config.toml`; Supabase lo exige por defecto (igual que `delete-account`) y además la función valida el token con `getCaller`.
 - [x] Añadir `pnpm test:functions` a `ci.yml` y a `pnpm verify` (cubre `ai-assist`; `delete-account` sigue sin tests).
@@ -174,7 +174,7 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 ### Fase 8 · Administración y observabilidad
 
 - [x] RPC `admin_ai_overview()` y `admin_set_ai_config()` (con registro de auditoría): llamadas y tokens de hoy y del mes, usuarios con más consumo, errores por tipo, interruptor global y límites.
-- [x] Pestaña «IA» en `AdminPage` con el interruptor de emergencia y la posibilidad de bloquear a un usuario (`ai_blocked`).
+- [x] Pestaña «IA» en `AdminPage` con el interruptor de emergencia y la posibilidad de bloquear a un usuario (`ai_blocks`).
 - [x] Alerta en `error_logs` cuando se alcanza el 80 % del tope global.
 - [x] Tests de permisos: un no administrador no puede leer ni cambiar nada.
 - [x] Commit `feat(admin): AI usage overview and kill switch`.
@@ -191,12 +191,12 @@ Los techos absolutos (`least(valor, techo)`) están en la función SQL, de modo 
 | Riesgo                                                                                         | Mitigación                                                                                                                        |
 | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Registro masivo de cuentas para saltar los límites                                             | Tope global, email confirmado, antigüedad mínima, consentimiento, cuota en Google y alerta                                        |
-| Condición de carrera al reservar cupo                                                          | `pg_advisory_xact_lock` por usuario y test de concurrencia                                                                        |
+| Condición de carrera al reservar cupo                                                          | `pg_advisory_xact_lock` global; PGlite ejecuta en serie, así que el bloqueo no tiene test automático                              |
 | Agotar la cuota gratuita de Google                                                             | Cuotas por usuario pequeñas, tope global por debajo del RPD, cadena de modelos de respaldo, interruptor, mensaje «IA agotada hoy» |
 | Inyección de instrucciones en el texto del usuario                                             | `systemInstruction`, esquema de salida, validación servidor y cliente, la IA no escribe en la base                                |
 | Fuga de la clave                                                                               | Solo secreto del servidor, cabecera y no URL, sin registrar peticiones, rotación documentada                                      |
 | Datos personales enviados a un tercero (la capa gratuita puede usarlos para mejorar productos) | Solo entrada explícita y agregados, consentimiento informado que lo advierte, sin guardar _prompts_                               |
-| Google caído o lento                                                                           | _Timeout_ de 10 s, modelo de respaldo, errores que no consumen cupo diario, mensaje claro en la interfaz                          |
+| Google caído o lento                                                                           | _Timeout_ de 8 s por modelo, modelo de respaldo, errores que no consumen cupo diario, mensaje claro en la interfaz                |
 | Respuesta inapropiada o inútil                                                                 | Vista previa obligatoria, saneado, y la persona confirma siempre antes de crear nada                                              |
 
 ## 6. Criterios de aceptación
