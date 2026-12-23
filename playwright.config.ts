@@ -1,6 +1,13 @@
+import { createRequire } from 'node:module'
+import path from 'node:path'
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 4173
+
+// Vite runs directly with Node, not through `pnpm exec`: on Linux the extra
+// process kept the preview server alive and Playwright never finished in CI.
+const vitePackage = createRequire(import.meta.url).resolve('vite/package.json')
+const vite = `node "${path.join(path.dirname(vitePackage), 'bin/vite.js')}"`
 
 // The suite runs against a production build served by `vite preview`, with a
 // fake Supabase (e2e/fixtures/mockSupabase.ts): no real backend or Gemini key.
@@ -22,7 +29,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: `pnpm exec vite build --outDir dist-e2e && pnpm exec vite preview --outDir dist-e2e --port ${PORT} --strictPort`,
+    command: `${vite} build --outDir dist-e2e && ${vite} preview --outDir dist-e2e --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
