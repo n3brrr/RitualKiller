@@ -8,6 +8,10 @@
 
 **Proveedor (provisional):** se empieza con la API de Gemini. Tras probarla con datos reales (Fase 9) se revisará si cumple los requisitos de este plan (cuota gratuita, privacidad, calidad y latencia) o si conviene otro proveedor.
 
+**Modelos elegidos (2026-12-23):** `GEMINI_MODELS=gemini-3.1-flash-lite,gemini-3.5-flash-lite`. Prueba real con `scripts/probar-ia.mjs` (una pasada, 6 casos por modelo): el 3.1 dio 6/6 respuestas utilizables en 0,5-1,9 s y sin cortes; el 3.5 dio 3/6, con los otros tres casos en `503` por saturación de Google. Queda el 3.1 como principal y el 3.5 como respaldo. Google retira el 3.1 el 2027-05-07.
+
+**Alcance actual:** solo demo en local, sin usuarios externos. Los [términos de Google](https://aistudio.google.com/docs/terms) exigen servicios de pago para ofrecer la app a usuarios del EEE, Suiza o Reino Unido. Antes de abrirla hay que revisar D2 (activar la facturación con un tope bajo) o cambiar de proveedor.
+
 **Tech Stack:** Supabase Edge Functions (Deno), Postgres (RPC `SECURITY DEFINER`), API REST de Gemini (`generateContent`), React 19 + TanStack Query, Vitest, PGlite, `deno test`.
 
 ## 1. Estado de partida (verificado el 2026-12-18)
