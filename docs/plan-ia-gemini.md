@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans. Los pasos usan checkboxes (`- [ ]`).
 
-**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 a 8 (base de datos, Edge Function con cuatro funciones, cliente, consentimiento, Oráculo, alta rápida, plan de objetivo, coach semanal y panel de admin), con tests de base de datos, de la función, de componentes y e2e con Playwright. Solo falta la Fase 0 manual (clave de Google y modelos) y la prueba contra Gemini real de la Fase 9.
+**Fecha:** 2026-12-18 · **Rama de trabajo:** `feat/ai-gemini` desde `dev` · **Estado:** decisiones confirmadas (sección 2). Hechas las fases 1 a 8 (base de datos, Edge Function con cuatro funciones, cliente, consentimiento, Oráculo, alta rápida, plan de objetivo, coach semanal y panel de admin), con tests de base de datos, de la función, de componentes y e2e con Playwright. Hechos también la clave, los modelos y el despliegue de demo (2026-12-23): migraciones aplicadas, `ai-assist` desplegada con `ALLOWED_ORIGIN=http://localhost:3000` e IA encendida en `ai_config`. Falta la prueba manual completa de la Fase 9 desde la app.
 
 **Objetivo:** añadir un apartado de IA (`/app/oracle`) con cuatro funciones que llaman a la API de Gemini **solo desde una Edge Function**, con límites por usuario, límites globales, consentimiento explícito, interruptor de emergencia y tests de cada barrera.
 
