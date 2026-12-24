@@ -23,6 +23,7 @@ Las impone la base de datos (`supabase/migrations/`), no la pantalla. Cada archi
 - El rango usa la esencia acumulada: comprar no baja de rango (`src/utils/rank.ts`, `supabase/tests/progress.test.ts`).
 - Crear un ritual de dificultad Maestro exige el Contrato vinculante (`supabase/tests/security.test.ts`).
 - Importar una copia no da esencia, y repetirla no duplica nada (`supabase/tests/progress.test.ts`).
+- Importar una copia conserva los logros que ya tiene la cuenta, pero el historial importado no cuenta para la racha ni da logros de racha (`supabase/tests/hardening.test.ts`).
 - Borrar la cuenta elimina todos sus datos (`supabase/tests/migrations.test.ts`).
 
 ## Qué no hace
@@ -42,5 +43,3 @@ Las ideas pendientes están en [`features.md`](../features.md).
 - **Racha:** periodos seguidos cumplidos. El periodo en curso no la rompe mientras siga abierto.
 - **Archivar:** quitar un ritual de la lista sin borrar su historial. No es eliminar.
 - **Altar, Coven, Mercado, Oráculo:** nombres de pantallas (`src/i18n/es.ts`, claves `nav.*`); no se traducen por «panel» o «comunidad».
-
-Pendiente: al importar una copia, ¿qué logros anteriores se recuperan y cómo se comprueba que eran reales?

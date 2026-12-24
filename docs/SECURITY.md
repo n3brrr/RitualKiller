@@ -48,7 +48,7 @@ Las migraciones están en `supabase/migrations/` y los tests en `supabase/tests/
 
 ## Decidido y sin construir
 
-- **Segundo factor:** debe existir; no es un riesgo aceptado. Todavía no está hecho.
+- **Segundo factor:** obligatorio para administradores y recomendado para todos los demás. Todavía no está hecho.
 
 ## Nunca
 
