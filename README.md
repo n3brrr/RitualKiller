@@ -168,15 +168,9 @@ La imagen compila la app con Node 22 y la sirve con **nginx sin privilegios de r
 
 ## Seguridad
 
-- **RLS en todas las tablas** y escrituras sensibles únicamente a través de funciones del servidor que validan `auth.uid()`.
-- **Valores calculados en el servidor:** recompensas, fechas válidas (hoy o ayer en la zona horaria del usuario), rachas, logros y efectos de objetos.
-- **Privacidad:** los perfiles ajenos se leen desde `public_profiles`, sin datos privados; los avatares solo admiten `https` y se cargan sin _referrer_.
-- **Abuso:** límites de frecuencia en publicaciones, comentarios, reportes y seguimientos, reportes únicos por objetivo y suspensiones auditadas.
-- **Cuenta:** contraseña mínima de 8 caracteres, reautenticación para cambiarla y eliminación completa (Auth y datos en cascada).
-- **Superficie mínima:** funciones no ejecutables por usuarios anónimos salvo concesión explícita, ninguna clave privada en el bundle y la IA solo a través de una Edge Function autenticada, con límites por usuario y globales, consentimiento revocable e interruptor de apagado. No se guardan ni el texto enviado ni las respuestas, salvo el informe semanal del coach.
-- **Observabilidad:** errores del cliente en `error_logs` con límites de tamaño y frecuencia y sin datos personales.
+La autorización la imponen RLS y las funciones del servidor, no la pantalla: recompensas, fechas, rachas y logros se calculan en Postgres, y no hay claves privadas en el navegador. Qué se protege, cómo y qué riesgos se aceptan está en [`docs/SECURITY.md`](docs/SECURITY.md).
 
-¿Has encontrado una vulnerabilidad? Escribe a los autores en privado en lugar de abrir una incidencia pública.
+¿Has encontrado una vulnerabilidad? Sigue [`SECURITY.md`](SECURITY.md) en lugar de abrir una incidencia pública.
 
 ## Estructura del proyecto
 
