@@ -13,7 +13,8 @@ export function useAdminAi() {
   })
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['admin'] })
   const saveConfig = useMutation({
-    mutationFn: (values: AiConfigValues) => adminService.setAiConfig(values),
+    mutationFn: (values: Partial<AiConfigValues>) =>
+      adminService.setAiConfig(values),
     onSuccess: refresh,
   })
   const setBlock = useMutation({

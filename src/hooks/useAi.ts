@@ -26,8 +26,13 @@ export function useAiConsent() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (enabled: boolean) => aiService.setConsent(enabled),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['ai-status', user?.id] }),
+    onSuccess: (_data, enabled) => {
+      // The server deletes the stored report when the consent is withdrawn.
+      if (!enabled) queryClient.setQueryData(['ai-coach', user?.id], null)
+      return queryClient.invalidateQueries({
+        queryKey: ['ai-status', user?.id],
+      })
+    },
   })
 }
 

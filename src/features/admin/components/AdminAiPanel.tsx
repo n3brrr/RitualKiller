@@ -10,8 +10,10 @@ import { useI18n, type TranslationKey } from '@/i18n'
 import { errorMessage } from '@/lib/errors'
 import type { AiConfigValues } from '@/services/adminService'
 
+type LimitKey = keyof Omit<AiConfigValues, 'enabled'>
+
 const NUMBER_FIELDS: {
-  key: keyof Omit<AiConfigValues, 'enabled'>
+  key: LimitKey
   label: TranslationKey
 }[] = [
   { key: 'globalDailyCalls', label: 'admin.ai.globalDaily' },
@@ -26,7 +28,7 @@ export function AdminAiPanel() {
   const { t } = useI18n()
   const toast = useToast()
   const { overview, isLoading, error, saveConfig, setBlock } = useAdminAi()
-  const [draft, setDraft] = useState<AiConfigValues | null>(null)
+  const [draft, setDraft] = useState<Partial<Record<LimitKey, string>>>({})
   const [confirmSwitch, setConfirmSwitch] = useState<boolean | null>(null)
 
   if (isLoading) return null
@@ -34,16 +36,27 @@ export function AdminAiPanel() {
     return <Alert tone="error">{errorMessage(error, t)}</Alert>
   }
 
-  const values = draft ?? overview.config
+  // Only what changed is sent, so an old tab cannot undo other changes, such as
+  // turning the AI off.
+  const edited = Object.entries(draft) as [LimitKey, string][]
+  const valid = edited.every(([, value]) => /^\d+$/.test(value))
 
-  async function save(next: AiConfigValues, message: string) {
+  async function save(next: Partial<AiConfigValues>, message: string) {
     try {
       await saveConfig.mutateAsync(next)
-      setDraft(null)
       toast.success(message)
+      return true
     } catch (saveError) {
       toast.error(errorMessage(saveError, t))
+      return false
     }
+  }
+
+  async function saveLimits() {
+    const limits = Object.fromEntries(
+      edited.map(([key, value]) => [key, Number(value)]),
+    )
+    if (await save(limits, t('admin.ai.saved'))) setDraft({})
   }
 
   async function block(userId: string, blocked: boolean) {
@@ -106,7 +119,7 @@ export function AdminAiPanel() {
         className="grid grid-cols-1 gap-3 sm:grid-cols-2"
         onSubmit={(event) => {
           event.preventDefault()
-          void save(values, t('admin.ai.saved'))
+          void saveLimits()
         }}
       >
         {NUMBER_FIELDS.map(({ key, label }) => (
@@ -117,16 +130,20 @@ export function AdminAiPanel() {
             <input
               type="number"
               min={0}
-              value={values[key]}
+              required
+              value={draft[key] ?? overview.config[key]}
               onChange={(event) =>
-                setDraft({ ...values, [key]: Number(event.target.value) })
+                setDraft({ ...draft, [key]: event.target.value })
               }
               className="min-h-11 w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 text-sm text-white"
             />
           </label>
         ))}
         <div className="sm:col-span-2">
-          <Button type="submit" disabled={!draft || saveConfig.isPending}>
+          <Button
+            type="submit"
+            disabled={edited.length === 0 || !valid || saveConfig.isPending}
+          >
             {t('common.save')}
           </Button>
         </div>
@@ -183,7 +200,7 @@ export function AdminAiPanel() {
           const next = confirmSwitch === true
           setConfirmSwitch(null)
           void save(
-            { ...overview.config, enabled: next },
+            { enabled: next },
             t(next ? 'admin.ai.turnedOn' : 'admin.ai.turnedOff'),
           )
         }}

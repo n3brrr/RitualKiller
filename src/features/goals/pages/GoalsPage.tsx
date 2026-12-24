@@ -40,6 +40,8 @@ export default function GoalsPage() {
   const toast = useToast()
 
   const planRitualIds = useRef(new WeakMap<object, string>())
+  // Changes every time the form is opened or closed.
+  const formSession = useRef(0)
   const [showCreator, setShowCreator] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<{
@@ -62,6 +64,7 @@ export default function GoalsPage() {
   }
 
   const openCreator = () => {
+    formSession.current += 1
     setEditingId(null)
     setForm(emptyForm())
     setFormError(null)
@@ -69,6 +72,7 @@ export default function GoalsPage() {
   }
 
   const openEditor = (goal: (typeof goals)[number]) => {
+    formSession.current += 1
     setEditingId(goal.id)
     setForm({
       title: goal.title,
@@ -83,6 +87,7 @@ export default function GoalsPage() {
   }
 
   const closeForm = () => {
+    formSession.current += 1
     setShowCreator(false)
     setEditingId(null)
     setForm(emptyForm())
@@ -126,6 +131,7 @@ export default function GoalsPage() {
   // Already created rituals are remembered, so retrying after a failure halfway
   // does not create them twice.
   const applyPlan = async (plan: GoalPlan) => {
+    const session = formSession.current
     const ids: string[] = []
     for (const ritual of plan.rituals) {
       const existing = planRitualIds.current.get(ritual)
@@ -141,6 +147,11 @@ export default function GoalsPage() {
       })
       planRitualIds.current.set(ritual, created.id)
       ids.push(created.id)
+    }
+    // Another goal may have been opened meanwhile: do not write over it.
+    if (session !== formSession.current) {
+      toast.success(tn('goals.planNotFilled', ids.length))
+      return
     }
     setForm({
       title: plan.title,

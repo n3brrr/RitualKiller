@@ -70,10 +70,16 @@ describe('AdminAiPanel', () => {
       )!,
     )
     await waitFor(() =>
-      expect(saveConfig).toHaveBeenCalledWith(
-        expect.objectContaining({ enabled: false, globalDailyCalls: 300 }),
-      ),
+      expect(saveConfig).toHaveBeenCalledWith({ enabled: false }),
     )
+  })
+
+  it('does not save an empty limit as zero', async () => {
+    renderPanel()
+    const field = screen.getAllByRole('spinbutton')[2]!
+    await userEvent.clear(field)
+    expect(field).toHaveValue(null)
+    expect(screen.getByRole('button', { name: /guardar|save/i })).toBeDisabled()
   })
 
   it('saves edited limits and blocks a heavy user', async () => {
@@ -85,9 +91,8 @@ describe('AdminAiPanel', () => {
     await userEvent.type(field, '3')
     await userEvent.click(save)
     await waitFor(() =>
-      expect(saveConfig).toHaveBeenCalledWith(
-        expect.objectContaining({ userDaily: 3 }),
-      ),
+      // Never `enabled`: the AI may have been turned off from another tab.
+      expect(saveConfig).toHaveBeenCalledWith({ userDaily: 3 }),
     )
     await userEvent.click(
       screen.getByRole('button', { name: /^(bloquear a|block) ana$/i }),

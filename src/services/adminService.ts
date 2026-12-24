@@ -130,14 +130,15 @@ export const adminService = {
     return mapAiOverview((data ?? {}) as AiOverviewRow)
   },
 
-  async setAiConfig(values: AiConfigValues): Promise<void> {
+  /** Changes only the given values: the server keeps the ones sent as null. */
+  async setAiConfig(values: Partial<AiConfigValues>): Promise<void> {
     const { error } = await supabase.rpc('admin_set_ai_config', {
-      p_enabled: values.enabled,
-      p_global_daily_calls: values.globalDailyCalls,
-      p_user_hourly: values.userHourly,
-      p_user_daily: values.userDaily,
-      p_user_monthly: values.userMonthly,
-      p_user_daily_tokens: values.userDailyTokens,
+      p_enabled: values.enabled ?? null,
+      p_global_daily_calls: values.globalDailyCalls ?? null,
+      p_user_hourly: values.userHourly ?? null,
+      p_user_daily: values.userDaily ?? null,
+      p_user_monthly: values.userMonthly ?? null,
+      p_user_daily_tokens: values.userDailyTokens ?? null,
     })
     if (error) throw error
   },

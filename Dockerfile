@@ -9,8 +9,10 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
+ARG VITE_AI_ENABLED=false
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
 ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
+ENV VITE_AI_ENABLED=$VITE_AI_ENABLED
 RUN pnpm build
 
 # Runs as an unprivileged user (no root inside the container).
