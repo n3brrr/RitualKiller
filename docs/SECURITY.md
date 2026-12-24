@@ -46,7 +46,9 @@ Las migraciones están en `supabase/migrations/` y los tests en `supabase/tests/
 - **Avatares en servidores ajenos:** ese servidor ve la IP de quien carga la imagen. Solo se exige `https` y no se envía la página de origen.
 - **IA en la capa gratuita de Google:** puede usar los textos para mejorar sus productos. Se avisa y se pide permiso. Solo vale para la demo local: antes de abrirla a usuarios hay que revisar la decisión D2 de [`plan-ia-gemini.md`](plan-ia-gemini.md).
 
-Pendiente: ¿se acepta no tener segundo factor, al menos para administradores, o se añade antes de abrir la app?
+## Decidido y sin construir
+
+- **Segundo factor:** debe existir; no es un riesgo aceptado. Todavía no está hecho.
 
 ## Nunca
 

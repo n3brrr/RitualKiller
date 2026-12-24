@@ -31,6 +31,8 @@ Las impone la base de datos (`supabase/migrations/`), no la pantalla. Cada archi
 - **La IA no actúa sola:** propone, y nada se guarda hasta que la persona confirma.
 - **No comprueba los rituales:** confía en lo que cada persona marca; no pide pruebas ni usa sensores.
 
+Los anuncios y la cesión de datos no están descartados para el futuro. Hoy no existe ninguno de los dos: añadirlos lo decide el operador.
+
 Las ideas pendientes están en [`features.md`](../features.md).
 
 ## Palabras
@@ -41,4 +43,4 @@ Las ideas pendientes están en [`features.md`](../features.md).
 - **Archivar:** quitar un ritual de la lista sin borrar su historial. No es eliminar.
 - **Altar, Coven, Mercado, Oráculo:** nombres de pantallas (`src/i18n/es.ts`, claves `nav.*`); no se traducen por «panel» o «comunidad».
 
-Pendiente: ¿se descartan también los anuncios y la cesión de datos con fines comerciales?
+Pendiente: al importar una copia, ¿qué logros anteriores se recuperan y cómo se comprueba que eran reales?

@@ -27,7 +27,7 @@ Solemne, austero y constante: el mundo del altar y el grimorio, para alguien que
 
 ## Móvil y accesibilidad
 
-- Primero móvil. Se comprueba a 390 px y en escritorio, sin desplazamiento horizontal.
+- Primero móvil. Se comprueba a 390 px y en escritorio, sin desplazamiento horizontal. Por debajo de 390 px no se diseña nada específico.
 - Zonas táctiles de 44 px, foco visible y todo usable con teclado. Los modales atrapan el foco (`src/hooks/useFocusTrap.ts`).
 - Objetivo: contraste WCAG 2.1 AA. `e2e/accessibility.spec.ts` pasa axe en Oráculo, Ajustes y Admin; el resto se mira a mano.
 - Cada gráfico tiene su alternativa en texto.
@@ -43,5 +43,3 @@ Solemne, austero y constante: el mundo del altar y el grimorio, para alguien que
 - Presentar datos inventados como actividad real en la portada.
 
 El porqué de cada regla está en [`auditoria-unslop.md`](auditoria-unslop.md), que es histórico: no lo edites.
-
-Pendiente: ¿cuál es el ancho mínimo que se soporta por debajo de 390 px?
