@@ -469,9 +469,9 @@ export const en: Record<TranslationKey, string> = {
   'goals.planApplied.other':
     '{count} rituals created and goal prepared. Review and save it.',
   'goals.planNotFilled.one':
-    '{count} ritual created. The goal of the plan was not filled in because you opened another form.',
+    '{count} ritual created. The goal of the plan was not filled in because the form changed.',
   'goals.planNotFilled.other':
-    '{count} rituals created. The goal of the plan was not filled in because you opened another form.',
+    '{count} rituals created. The goal of the plan was not filled in because the form changed.',
   'admin.ai.title': 'Artificial intelligence',
   'admin.ai.on': 'AI is on for users who consented.',
   'admin.ai.off': 'AI is off: nobody can use it.',

@@ -476,9 +476,9 @@ export const es = {
   'goals.planApplied.other':
     '{count} rituales creados y objetivo preparado. Revísalo y guárdalo.',
   'goals.planNotFilled.one':
-    '{count} ritual creado. El objetivo del plan no se ha rellenado porque abriste otro formulario.',
+    '{count} ritual creado. El objetivo del plan no se ha rellenado porque el formulario cambió.',
   'goals.planNotFilled.other':
-    '{count} rituales creados. El objetivo del plan no se ha rellenado porque abriste otro formulario.',
+    '{count} rituales creados. El objetivo del plan no se ha rellenado porque el formulario cambió.',
   'admin.ai.title': 'Inteligencia artificial',
   'admin.ai.on': 'La IA está activada para los usuarios con permiso.',
   'admin.ai.off': 'La IA está apagada: nadie puede usarla.',
