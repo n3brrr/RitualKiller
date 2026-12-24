@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   fitTitles,
   MAX_SUGGESTIONS,
@@ -64,7 +64,10 @@ describe('AI suggestion sanitizing', () => {
 })
 
 describe('AI provider selection', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
   it('is disabled unless the feature flag is on', async () => {
+    vi.stubEnv('VITE_AI_ENABLED', 'false')
     expect(getAiProvider()).toBe(disabledProvider)
     expect(disabledProvider.available).toBe(false)
     await expect(

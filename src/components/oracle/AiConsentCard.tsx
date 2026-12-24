@@ -28,6 +28,7 @@ export function AiConsentCard() {
   }
 
   const unavailable = status ? !status.enabled : false
+  const checked = chosen ?? status?.consent ?? false
 
   return (
     <Card as="section" className="space-y-3" aria-labelledby="ai-consent-title">
@@ -51,9 +52,15 @@ export function AiConsentCard() {
         <span className="text-sm text-zinc-300">{t('ai.consentLabel')}</span>
         <input
           type="checkbox"
-          checked={chosen ?? status?.consent ?? false}
+          checked={checked}
           onChange={(event) => void toggle(event.target.checked)}
-          disabled={isLoading || !status || unavailable || consent.isPending}
+          // With the AI off, the consent can still be withdrawn.
+          disabled={
+            isLoading ||
+            !status ||
+            (unavailable && !checked) ||
+            consent.isPending
+          }
           className="h-5 w-5 accent-ritual-accent"
         />
       </label>

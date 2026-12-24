@@ -69,6 +69,74 @@ test.describe('AI quick add', () => {
 })
 
 test.describe('AI goal plan', () => {
+  test('does not overwrite another goal opened while applying', async ({
+    page,
+  }) => {
+    const state = newState({
+      aiAnswers: {
+        goal_plan: {
+          data: {
+            title: 'Ponerme en forma',
+            description: '',
+            targetValue: 40,
+            days: 60,
+            rituals: [
+              { title: 'Correr', description: '', difficulty: 'novice' },
+            ],
+          },
+        },
+      },
+    })
+    // Registered after the mock, so it answers first.
+    await installMockSupabase(page, state)
+    await page.route('**/rest/v1/goals_with_progress**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify([
+          {
+            id: 'goal-1',
+            title: 'Leer doce libros',
+            description: '',
+            target_date: '2099-12-31',
+            target_value: 12,
+            ritual_ids: [],
+            progress: 0,
+          },
+        ]),
+      }),
+    )
+    await page.goto('/app/goals')
+    let release = () => {}
+    const released = new Promise<void>((resolve) => (release = resolve))
+    let waiting = false
+    await page.route('**/rest/v1/rituals**', async (route) => {
+      if (route.request().method() === 'POST') {
+        waiting = true
+        await released
+      }
+      await route.fallback()
+    })
+    await page
+      .getByRole('button', { name: /nuevo objetivo/i })
+      .first()
+      .click()
+    await page.getByLabel('Cuéntalo con tus palabras').fill('Ponerme en forma')
+    await page.getByRole('button', { name: 'Proponer plan' }).click()
+    await page.getByRole('button', { name: 'Aplicar plan' }).click()
+    await expect.poll(() => waiting).toBe(true)
+    await page
+      .getByRole('button', { name: /editar.*leer doce libros/i })
+      .click()
+    release()
+
+    await expect(page.getByText(/no se ha rellenado/)).toBeVisible()
+    await expect(page.getByLabel('Título', { exact: true })).toHaveValue(
+      'Leer doce libros',
+    )
+  })
+
   test('does not duplicate rituals when applying again after a failure', async ({
     page,
   }) => {

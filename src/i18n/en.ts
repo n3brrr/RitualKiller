@@ -426,7 +426,7 @@ export const en: Record<TranslationKey, string> = {
   'ai.settingsTitle': 'Artificial intelligence',
   'ai.consentLabel': 'Allow AI features',
   'ai.consentBody':
-    'The Oracle uses a Google model (Gemini) to suggest rituals. It is optional and you can withdraw your permission at any time.',
+    'The Oracle uses a Google model (Gemini) to suggest rituals. It is optional and you can withdraw your permission at any time: the stored weekly reports are deleted.',
   'ai.consentSent':
     'Google receives the text you type and the titles of your active rituals. If you ask for the weekly report, it also receives figures from your last two weeks: how often you complete each ritual, its difficulty and frequency, and your best day, without titles.',
   'ai.consentNotSent':
@@ -468,6 +468,10 @@ export const en: Record<TranslationKey, string> = {
     '{count} ritual created and goal prepared. Review and save it.',
   'goals.planApplied.other':
     '{count} rituals created and goal prepared. Review and save it.',
+  'goals.planNotFilled.one':
+    '{count} ritual created. The goal of the plan was not filled in because the form changed.',
+  'goals.planNotFilled.other':
+    '{count} rituals created. The goal of the plan was not filled in because the form changed.',
   'admin.ai.title': 'Artificial intelligence',
   'admin.ai.on': 'AI is on for users who consented.',
   'admin.ai.off': 'AI is off: nobody can use it.',

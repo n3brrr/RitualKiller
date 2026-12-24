@@ -67,6 +67,14 @@ describe('AiConsentCard', () => {
     await waitFor(() => expect(toast.error).toHaveBeenCalled())
   })
 
+  it('lets the user withdraw the consent while the AI is off', async () => {
+    status = { ...base, enabled: false, consent: true }
+    mutateAsync.mockResolvedValue(undefined)
+    renderCard()
+    await userEvent.click(screen.getByRole('checkbox'))
+    expect(mutateAsync).toHaveBeenCalledWith(false)
+  })
+
   it('is disabled while the global kill switch is off', () => {
     status = { ...base, enabled: false }
     renderCard()

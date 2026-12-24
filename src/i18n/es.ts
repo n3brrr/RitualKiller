@@ -431,7 +431,7 @@ export const es = {
   'ai.settingsTitle': 'Inteligencia artificial',
   'ai.consentLabel': 'Permitir funciones de IA',
   'ai.consentBody':
-    'El Oráculo usa un modelo de Google (Gemini) para proponer rituales. Es opcional y puedes retirar el permiso cuando quieras.',
+    'El Oráculo usa un modelo de Google (Gemini) para proponer rituales. Es opcional y puedes retirar el permiso cuando quieras: se borran los informes semanales guardados.',
   'ai.consentSent':
     'Se envía a Google el texto que escribes y los títulos de tus rituales activos. Si pides el informe semanal, también cifras de tus dos últimas semanas: cuántas veces completas cada ritual, su dificultad y frecuencia, y tu mejor día, sin títulos.',
   'ai.consentNotSent':
@@ -475,6 +475,10 @@ export const es = {
     '{count} ritual creado y objetivo preparado. Revísalo y guárdalo.',
   'goals.planApplied.other':
     '{count} rituales creados y objetivo preparado. Revísalo y guárdalo.',
+  'goals.planNotFilled.one':
+    '{count} ritual creado. El objetivo del plan no se ha rellenado porque el formulario cambió.',
+  'goals.planNotFilled.other':
+    '{count} rituales creados. El objetivo del plan no se ha rellenado porque el formulario cambió.',
   'admin.ai.title': 'Inteligencia artificial',
   'admin.ai.on': 'La IA está activada para los usuarios con permiso.',
   'admin.ai.off': 'La IA está apagada: nadie puede usarla.',

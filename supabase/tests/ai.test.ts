@@ -657,6 +657,48 @@ describe('weekly coach context and reports', () => {
   })
 })
 
+describe('withdrawing the consent', () => {
+  const addReport = (user: string, week = 'current_date') =>
+    t.query(
+      `insert into public.ai_coach_reports (user_id, week_start, content)
+       values ($1, ${week}, '{"summary":"s"}')`,
+      [user],
+    )
+  const weeks = (user: string) =>
+    t.query('select 1 from public.ai_coach_reports where user_id = $1', [user])
+
+  it.each([
+    ['the RPC', 'select public.set_ai_consent(false)'],
+    [
+      'a direct update',
+      'update public.user_settings set ai_consent_at = null where user_id = auth.uid()',
+    ],
+  ])('deletes only the reports of the user, through %s', async (_, sql) => {
+    const user = await eligibleUser()
+    const other = await eligibleUser()
+    await addReport(user)
+    await addReport(other)
+    await t.as(user, () => t.query(sql))
+    expect(await weeks(user)).toHaveLength(0)
+    expect(await weeks(other)).toHaveLength(1)
+  })
+
+  it('does not store a report that was being generated', async () => {
+    const user = await eligibleUser()
+    await t.as(user, () => t.query('select public.set_ai_consent(false)'))
+    await addReport(user)
+    expect(await weeks(user)).toHaveLength(0)
+  })
+
+  it('removes reports older than five weeks when a new one is stored', async () => {
+    const user = await eligibleUser()
+    await addReport(user, 'current_date - 36')
+    await addReport(user, 'current_date - 7')
+    await addReport(user)
+    expect(await weeks(user)).toHaveLength(2)
+  })
+})
+
 describe('admin AI controls', () => {
   it('lets only admins read the overview and change the config', async () => {
     const admin = await t.createUser({ admin: true })
