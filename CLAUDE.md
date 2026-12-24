@@ -43,6 +43,14 @@ Client-only React 19 + TypeScript SPA (Vite, Tailwind 4 with the theme in `src/s
 
 **Deployment:** Vercel (`vercel.json`) or Docker (`Dockerfile` + `docker/nginx.conf` + `docker/security-headers.conf`, unprivileged nginx on :8080 with CSP/HSTS and no-cache `index.html`). Edge Functions: `delete-account` (required) and `ai-assist`. See `supabase/README.md` for Auth dashboard settings.
 
+## Documents
+
+- `docs/PRODUCT.md`: before adding or changing what the product does, or naming something in the interface.
+- `docs/SECURITY.md`: before touching login, permissions, personal data, the database or the AI.
+- `docs/DESIGN.md`: before creating or changing a screen.
+- `REVIEW.md`: before reviewing a change or opening a PR.
+- `.claude/skills/verify/SKILL.md`: before opening a PR that changes something the user can notice.
+
 ## Conventions
 
 - Tests live next to code (`*.test.ts`) or in `test/` subfolders; DB tests live in `supabase/tests/`.

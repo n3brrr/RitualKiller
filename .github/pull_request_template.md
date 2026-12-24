@@ -1,9 +1,15 @@
-## What changed
+## What changes and why
 
--
+## Risk
 
-## Why
+<!-- low, medium or high. REVIEW.md lists what is always high. -->
 
-## How it was tested
+## Evidence that it works
+
+<!-- Screenshot, or command and output. -->
 
 - [ ] `pnpm verify`
+
+## Tests deleted or changed, and why
+
+## Decided along the way, and not checked
