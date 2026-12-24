@@ -511,6 +511,9 @@ export const es = {
   'ai.errorBudget': 'La IA ha agotado su cupo de hoy. Vuelve mañana.',
   'ai.errorNotEligible':
     'Activa la IA en Ajustes y confirma tu correo para usarla. Las cuentas nuevas esperan 24 horas.',
+  'ai.errorBlocked':
+    'La IA no puede responder a ese texto. Prueba con otras palabras.',
+  'ai.errorNoData': 'Crea un ritual para poder recibir el informe semanal.',
   'ai.errorUnavailable':
     'La IA no responde. Inténtalo de nuevo en unos minutos.',
   'errors.invalidTimezone': 'Zona horaria no válida.',

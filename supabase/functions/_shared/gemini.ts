@@ -21,14 +21,27 @@ export interface GeminiResult {
 }
 
 export class GeminiError extends Error {
+  readonly status?: number
+  readonly usage?: Omit<GeminiResult, 'text'>
+
   constructor(
     message: string,
-    readonly status?: number,
+    status?: number,
+    /** Set when the model answered, so its tokens can be recorded. */
+    usage?: Omit<GeminiResult, 'text'>,
   ) {
     super(message)
     this.name = 'GeminiError'
+    this.status = status
+    this.usage = usage
   }
 }
+
+/**
+ * Reasons that point at the text of the user: another model would refuse it too.
+ * RECITATION is not here, because it depends on what the model wrote.
+ */
+const BLOCKED_REASONS = ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII']
 
 /** Parses the GEMINI_MODELS secret ("a,b,c") keeping only safe identifiers. */
 export function parseModels(value: string | undefined): string[] {
@@ -52,6 +65,8 @@ export async function callGemini(options: {
   request: GeminiRequest
   fetchImpl?: typeof fetch
   timeoutMs?: number
+  /** Runs before every request to Google, including the fallbacks. */
+  onAttempt?: () => void
 }): Promise<GeminiResult> {
   const { apiKey, request } = options
   const fetchImpl = options.fetchImpl ?? fetch
@@ -75,6 +90,7 @@ export async function callGemini(options: {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), timeoutMs)
     try {
+      options.onAttempt?.()
       const response = await fetchImpl(
         `${GEMINI_BASE_URL}/${model}:generateContent`,
         {
@@ -93,27 +109,41 @@ export async function callGemini(options: {
         throw new GeminiError('rejected', response.status)
       }
       const payload = (await response.json()) as {
-        candidates?: { content?: { parts?: { text?: unknown }[] } }[]
+        promptFeedback?: { blockReason?: unknown }
+        candidates?: {
+          finishReason?: unknown
+          content?: { parts?: { text?: unknown }[] }
+        }[]
         usageMetadata?: {
           promptTokenCount?: unknown
           candidatesTokenCount?: unknown
+          thoughtsTokenCount?: unknown
         }
-      }
-      const text = payload.candidates?.[0]?.content?.parts?.[0]?.text
-      if (typeof text !== 'string' || !text) {
-        lastStatus = 200
-        continue
       }
       const count = (value: unknown) =>
         typeof value === 'number' && Number.isFinite(value) && value > 0
           ? Math.floor(value)
           : 0
-      return {
-        text,
+      const usage = {
         model,
         tokensIn: count(payload.usageMetadata?.promptTokenCount),
-        tokensOut: count(payload.usageMetadata?.candidatesTokenCount),
+        // Reasoning tokens are billed and limited as output.
+        tokensOut:
+          count(payload.usageMetadata?.candidatesTokenCount) +
+          count(payload.usageMetadata?.thoughtsTokenCount),
       }
+      const candidate = payload.candidates?.[0]
+      if (
+        payload.promptFeedback?.blockReason ||
+        BLOCKED_REASONS.includes(String(candidate?.finishReason))
+      )
+        throw new GeminiError('blocked', 200, usage)
+      const text = candidate?.content?.parts?.[0]?.text
+      if (typeof text !== 'string' || !text) {
+        lastStatus = 200
+        continue
+      }
+      return { text, ...usage }
     } catch (error) {
       if (error instanceof GeminiError) throw error
       // Network error or timeout: try the next model.

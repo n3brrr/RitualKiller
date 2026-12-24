@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { handleAiRequest, MAX_BODY_BYTES, type AiGuardDeps } from './aiGuard.ts'
-import { sanitizeSuggestions } from './aiSchemas.ts'
+import { nameRituals, sanitizeSuggestions } from './aiSchemas.ts'
+import { GeminiError } from './gemini.ts'
 import { sanitizeSuggestions as clientSanitize } from '../../../src/services/ai/sanitize.ts'
 
 const validBody = {
@@ -236,6 +237,31 @@ describe('handleAiRequest', () => {
     const logged = JSON.stringify(vi.mocked(console.error).mock.calls)
     expect(logged).not.toContain('SECRET-KEY')
   })
+
+  it.each([
+    [validBody, 'ok'],
+    [{ feature: 'weekly_coach', locale: 'es' }, 'failed'],
+  ])(
+    'reports a blocked text and closes the reservation',
+    async (body, status) => {
+      const usage = { model: 'm', tokensIn: 9, tokensOut: 0 }
+      const deps = makeDeps({
+        generate: vi.fn(async () => {
+          throw new GeminiError('blocked', 200, usage)
+        }),
+      })
+      const response = await handleAiRequest(post(body), deps)
+      expect(response.status).toBe(422)
+      expect(await json(response)).toEqual({ error: 'ai_blocked' })
+      expect(deps.complete).toHaveBeenCalledTimes(1)
+      expect(deps.complete).toHaveBeenCalledWith(
+        42,
+        status,
+        usage,
+        expect.any(Number),
+      )
+    },
+  )
 
   it('discards unusable model output but still counts the call', async () => {
     const deps = makeDeps({
@@ -521,6 +547,46 @@ describe('weekly_coach', () => {
       expected,
     )
     expect(JSON.stringify(generate.mock.calls)).not.toMatch(/Meditar|id-1/)
+  })
+
+  it('does not call the model for a user without active rituals', async () => {
+    const deps = makeDeps({
+      loadContext: vi.fn(async () => ({
+        period: '2026-12-14',
+        cached: null,
+        context: { activeRituals: 0, rituals: [] },
+        rituals: [],
+      })),
+    })
+    const response = await handleAiRequest(post(coachBody), deps)
+    expect(response.status).toBe(422)
+    expect(await json(response)).toEqual({ error: 'no_data' })
+    expect(deps.reserve).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [
+      'Los rituales 1 y 2 van bien',
+      'Los rituales «Leer» y «Ritual 1» van bien',
+    ],
+    ['Rituals 1, 2 and 3', 'Rituals «Leer», «Ritual 1» and «Correr»'],
+    ['El ritual número 3', 'El ritual «Correr»'],
+    ['ritual nº 3', 'ritual «Correr»'],
+    ['ritual 1, 3 veces por semana', 'ritual «Leer», 3 veces por semana'],
+    ['rituales 1 y 9', 'rituales 1 y 9'],
+    ['rituales 1, 2 veces por semana', 'rituales «Leer», 2 veces por semana'],
+    ['Rituales 1 de 3 cumplidos', 'Rituales 1 de 3 cumplidos'],
+    ['rituales 1 y 3 de la semana', 'rituales «Leer» y «Correr» de la semana'],
+    ['Has hecho 3 rituales', 'Has hecho 3 rituales'],
+  ])('names the rituals of "%s"', (text, expected) => {
+    const report = { summary: text, win: '', focus: '', tip: '' }
+    const rituals = ['Leer', 'Ritual 1', 'Correr'].map((title) => ({
+      id: title,
+      title,
+    }))
+    expect(nameRituals({ ...report, focusRitual: null }, rituals).summary).toBe(
+      expected,
+    )
   })
 
   it('does not spend the attempt of the day on an unusable answer', async () => {

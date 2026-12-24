@@ -64,6 +64,8 @@ const SERVER_ERRORS: Record<string, TranslationKey> = {
   ai_budget_exhausted: 'ai.errorBudget',
   ai_not_eligible: 'ai.errorNotEligible',
   ai_unavailable: 'ai.errorUnavailable',
+  ai_blocked: 'ai.errorBlocked',
+  no_data: 'ai.errorNoData',
 }
 
 /**

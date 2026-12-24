@@ -125,6 +125,8 @@ export async function handleAiRequest(
       const loaded = await deps.loadContext(userId, feature)
       if (loaded.cached)
         return reply(origin, { data: loaded.cached, cached: true })
+      if (spec.hasData && !spec.hasData(loaded.context))
+        return reply(origin, { error: 'no_data' }, 422)
       period = loaded.period
       rituals = loaded.rituals
       input = { ...input, context: loaded.context }
@@ -187,6 +189,15 @@ export async function handleAiRequest(
     }
     return reply(origin, { data })
   } catch (error) {
+    if (error instanceof GeminiError && error.message === 'blocked') {
+      // The user's text was refused: it spends their quota, or sending refused
+      // texts would be free. A periodic report has no text from the user.
+      await close(
+        spec.context ? 'failed' : 'ok',
+        error.usage ?? { model: '', tokensIn: 0, tokensOut: 0 },
+      )
+      return reply(origin, { error: 'ai_blocked' }, 422)
+    }
     await close('failed', { model: '', tokensIn: 0, tokensOut: 0 })
     console.error(
       'ai_generate_failed',

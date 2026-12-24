@@ -14,6 +14,8 @@ Deno.serve((request) => {
   const admin = getAdminClient()
   const apiKey = Deno.env.get('GEMINI_API_KEY') ?? ''
   const models = parseModels(Deno.env.get('GEMINI_MODELS'))
+  // Requests sent to Google for this call, fallbacks included.
+  let attempts = 0
 
   return handleAiRequest(request, {
     allowedOrigin: Deno.env.get('ALLOWED_ORIGIN') || undefined,
@@ -34,6 +36,7 @@ Deno.serve((request) => {
         p_tokens_in: result.tokensIn,
         p_tokens_out: result.tokensOut,
         p_latency_ms: latencyMs,
+        p_attempts: attempts,
       })
       if (error) console.error('ai_complete_failed')
     },
@@ -76,6 +79,13 @@ Deno.serve((request) => {
       if (error) console.error('ai_store_failed')
     },
     generate: (geminiRequest) =>
-      callGemini({ apiKey, models, request: geminiRequest }),
+      callGemini({
+        apiKey,
+        models,
+        request: geminiRequest,
+        onAttempt: () => {
+          attempts += 1
+        },
+      }),
   })
 })

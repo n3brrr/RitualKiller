@@ -133,6 +133,57 @@ describe('callGemini', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(3)
   })
 
+  it.each([
+    [{ promptFeedback: { blockReason: 'SAFETY' } }],
+    [{ candidates: [{ finishReason: 'PROHIBITED_CONTENT' }] }],
+  ])('does not try other models when the text is blocked', async (answer) => {
+    const fetchImpl = vi.fn(async () =>
+      Response.json({ ...answer, usageMetadata: { promptTokenCount: 9 } }),
+    )
+    await expect(
+      callGemini({ apiKey: 'k', models: ['a1', 'a2'], request, fetchImpl }),
+    ).rejects.toMatchObject({
+      message: 'blocked',
+      usage: { model: 'a1', tokensIn: 9, tokensOut: 0 },
+    })
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+  })
+
+  it('tries the next model after an empty answer or a recitation', async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({}))
+      .mockResolvedValueOnce(
+        Response.json({ candidates: [{ finishReason: 'RECITATION' }] }),
+      )
+      .mockResolvedValueOnce(ok())
+    const onAttempt = vi.fn()
+    const result = await callGemini({
+      apiKey: 'k',
+      models: ['a1', 'a2', 'a3'],
+      request,
+      fetchImpl,
+      onAttempt,
+    })
+    expect(result.model).toBe('a3')
+    expect(onAttempt).toHaveBeenCalledTimes(3)
+  })
+
+  it('counts reasoning tokens as output', async () => {
+    const result = await callGemini({
+      apiKey: 'k',
+      models: ['a1'],
+      request,
+      fetchImpl: vi.fn(async () =>
+        Response.json({
+          candidates: [{ content: { parts: [{ text: '[]' }] } }],
+          usageMetadata: { candidatesTokenCount: 7, thoughtsTokenCount: 30 },
+        }),
+      ),
+    })
+    expect(result.tokensOut).toBe(37)
+  })
+
   it('refuses to run without key or models', async () => {
     await expect(
       callGemini({ apiKey: '', models: ['a1'], request }),

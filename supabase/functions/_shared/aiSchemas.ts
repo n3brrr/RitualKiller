@@ -36,6 +36,8 @@ export interface FeatureSpec<I, O> {
    * `loadContext` in aiGuard). The client only sends the locale.
    */
   context?: boolean
+  /** False when the context has nothing to analyse: the model is not called. */
+  hasData?(context: unknown): boolean
   /** Last step of a `context` feature, with data that is never sent out. */
   finish?(output: O, rituals: RitualRef[]): unknown
 }
@@ -491,6 +493,17 @@ export interface NamedCoachReport {
   focusRitualId: string | null
 }
 
+const MARK = String.raw`(?:(?:number|número|n\.?º|#)\s*)?`
+const NUMBERED = new RegExp(String.raw`${MARK}(\d{1,2})`, 'gi')
+// In a list, a number that counts something ("2 veces", "4 de 5") is not a ritual.
+const LISTED = String.raw`${MARK}\d{1,2}\b(?!\s*(?:veces|times|días|days|(?:de|of)\s+\d))`
+// One ritual, or a list after the plural. "ritual 1, 3 times a week" is not a
+// list. A single expression, so titles already inserted are not read again.
+const RITUAL_NUMBERS = new RegExp(
+  String.raw`\b(ritual)\s+(${MARK}\d{1,2})\b|\b(rituales|rituals)\s+(${LISTED}(?:(?:\s*,\s*|\s*,?\s+(?:y|e|and)\s+)${LISTED})*)`,
+  'gi',
+)
+
 /**
  * Positions change when a ritual is archived, so they are resolved once, here.
  * The titles are added after the model answered: they never reach Google.
@@ -499,10 +512,13 @@ export function nameRituals(
   report: CoachReport,
   rituals: RitualRef[],
 ): NamedCoachReport {
+  const title = (n: string) => rituals[Number(n) - 1]?.title
   const name = (text: string) =>
-    text.replace(/\b(ritual)\s+(\d{1,2})\b/gi, (match, word, n) => {
-      const ritual = rituals[Number(n) - 1]
-      return ritual ? `${word} «${ritual.title}»` : match
+    text.replace(RITUAL_NUMBERS, (match, one, oneRef, many, manyRefs) => {
+      const refs = String(oneRef ?? manyRefs)
+      if (!(refs.match(/\d+/g) ?? []).every((n) => title(n))) return match
+      const named = refs.replace(NUMBERED, (_, n) => `«${title(n)}»`)
+      return `${one ?? many} ${named}`
     })
   return {
     summary: name(report.summary),
@@ -523,6 +539,8 @@ export const weeklyCoach: FeatureSpec<CoachInput, CoachReport | null> = {
   sanitize: sanitizeCoach,
   isUseful: (output) => output !== null,
   context: true,
+  hasData: (context) =>
+    ((context as CoachContext | null)?.activeRituals ?? 0) > 0,
   finish: (output, rituals) => output && nameRituals(output, rituals),
 }
 
