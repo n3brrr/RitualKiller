@@ -22,6 +22,8 @@ Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 | `20261223000100_ai_review_fixes.sql`                  | Cupo restante real en `ai_status`, bloqueados siempre visibles en el panel y 5 informes del coach al mes.                                                                         |
 | `20261224000100_protect_best_streak.sql`              | `best_streak` solo lo calcula el servidor.                                                                                                                                        |
 | `20261224000200_close_api_bypasses.sql`               | Perfiles y vistas sin escritura directa, funciones cerradas a `anon`, fechas del servidor en los límites y rachas sin historial importado.                                        |
+| `20261224000400_rate_limit_events.sql`                | Los límites contra el spam cuentan eventos que el usuario no puede borrar; la poción ignora el historial importado.                                                               |
+| `20261224000500_ai_consent_withdrawal.sql`            | Retirar el permiso de IA borra los informes semanales; no se guardan informes sin permiso.                                                                                        |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo

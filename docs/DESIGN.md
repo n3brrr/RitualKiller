@@ -7,7 +7,7 @@ Solemne, austero y constante: el mundo del altar y el grimorio, para alguien que
 - Colores, tipografías y animaciones: `src/styles/main.css` (`@theme`). Usa esos nombres, no valores sueltos.
 - Componentes compartidos: `src/components/ui/`. Mira ahí antes de crear uno; para enlaces con aspecto de botón, `buttonClass.ts`.
 - Colores de dificultad: `src/data/difficulty.ts`. Iconos de objetos: `src/data/items.ts`.
-- Cinzel (`font-display`) solo para títulos de página y de la portada. El resto, Inter.
+- Cinzel (`font-display`) solo para la marca, los títulos de página y de la portada, y el nombre del perfil. El resto, Inter.
 - El verde marca la acción principal, lo activo y lo cumplido. Si todo es verde, nada destaca.
 
 ## Cómo se comportan las pantallas
@@ -22,7 +22,7 @@ Solemne, austero y constante: el mundo del altar y el grimorio, para alguien que
 
 - Español e inglés, siempre con `t()` o `tn()`; las reglas están en `CLAUDE.md`.
 - Tuteo, frases cortas y tono sobrio. El vocabulario propio está en [`PRODUCT.md`](PRODUCT.md).
-- El menú y el título de la página usan el mismo nombre.
+- El menú y el título de la página usan el mismo nombre. Excepción: «Admin» abre «Panel de administración».
 - Mayúscula solo al empezar. Números con separador de millares según el idioma.
 
 ## Móvil y accesibilidad

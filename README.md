@@ -15,7 +15,7 @@ Aplicación web _mobile-first_ para convertir hábitos en rituales medibles: rac
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 
-[Demo](https://ritualkiller.vercel.app/) · [Informar de un problema](https://github.com/n3brrr/RitualKiller/issues) · [Auditoría del proyecto](features.md)
+[Demo](https://ritualkiller.vercel.app/) · [Informar de un problema](https://github.com/n3brrr/RitualKiller/issues) · [Mejoras pendientes](features.md)
 
 </div>
 
@@ -192,7 +192,7 @@ RitualKiller/
 │   └── tests/             # Tests de base de datos con PGlite
 ├── docker/                # nginx y cabeceras de seguridad
 ├── public/                # Recursos estáticos
-├── features.md            # Informe de auditoría y estado de cada hallazgo
+├── features.md            # Mejoras y funciones propuestas, con su estado
 └── .github/workflows/     # Integración continua
 ```
 

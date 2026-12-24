@@ -22,14 +22,14 @@ Las impone la base de datos (`supabase/migrations/`), no la pantalla. Cada archi
 - No se deshace una compleción cuya esencia ya se gastó (`supabase/tests/gameplay.test.ts`).
 - El rango usa la esencia acumulada: comprar no baja de rango (`src/utils/rank.ts`, `supabase/tests/progress.test.ts`).
 - Crear un ritual de dificultad Maestro exige el Contrato vinculante (`supabase/tests/security.test.ts`).
-- Importar una copia no da esencia, y repetirla no duplica nada (`supabase/tests/progress.test.ts`).
+- Importar una copia no da esencia, y repetirla no duplica nada (`supabase/tests/progress.test.ts`). Los rituales archivados de la copia vuelven como activos.
 - Importar una copia conserva los logros que ya tiene la cuenta, pero el historial importado no cuenta para la racha ni da logros de racha (`supabase/tests/hardening.test.ts`).
-- Borrar la cuenta elimina todos sus datos (`supabase/tests/migrations.test.ts`).
+- Borrar la cuenta elimina su perfil, rituales, historial, objetivos y publicaciones (`supabase/tests/migrations.test.ts`). Quedan, sin vincular a la cuenta, los errores registrados y las acciones de moderación, y su nombre en las notificaciones que ya recibieron otras personas.
 
 ## Qué no hace
 
 - **No cobra dinero real:** la esencia solo se gana con rituales, nunca se compra.
-- **La IA no actúa sola:** propone, y nada se guarda hasta que la persona confirma.
+- **La IA no actúa sola:** propone, y nada se guarda hasta que la persona confirma. La excepción es el informe semanal, que se guarda al pedirlo.
 - **No comprueba los rituales:** confía en lo que cada persona marca; no pide pruebas ni usa sensores.
 
 Los anuncios y la cesión de datos no están descartados para el futuro. Hoy no existe ninguno de los dos: añadirlos lo decide el operador.
@@ -38,8 +38,8 @@ Las ideas pendientes están en [`features.md`](../features.md).
 
 ## Palabras
 
-- **Esencia disponible / acumulada:** la primera se gasta en el mercado; la segunda solo sube y decide el rango.
-- **Día protegido:** ayer, rellenado por la Poción del olvido. Mantiene la racha, pero no da esencia ni cuenta como compleción.
+- **Esencia disponible / acumulada:** la primera se gasta en el mercado; la segunda decide el rango y no baja al gastar, solo al deshacer una compleción.
+- **Día protegido:** ayer, rellenado por la Poción del olvido. Mantiene la racha, pero no da esencia ni cuenta como compleción. Sí cuenta para el logro de la semana perfecta.
 - **Racha:** periodos seguidos cumplidos. El periodo en curso no la rompe mientras siga abierto.
 - **Archivar:** quitar un ritual de la lista sin borrar su historial. No es eliminar.
 - **Altar, Coven, Mercado, Oráculo:** nombres de pantallas (`src/i18n/es.ts`, claves `nav.*`); no se traducen por «panel» o «comunidad».

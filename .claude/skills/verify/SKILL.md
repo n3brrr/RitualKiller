@@ -9,7 +9,7 @@ Que pasen los tests no basta: usa la app.
 
 ## Arrancar
 
-No hace falta backend. Playwright compila la app, la sirve en `http://localhost:4173` y la conecta a un Supabase falso (`e2e/fixtures/mockSupabase.ts`), con datos inventados y la sesión ya iniciada como `ana`.
+No hace falta backend. La primera vez instala el navegador con `pnpm exec playwright install chromium`. Playwright compila la app, la sirve en `http://localhost:4173` y la conecta a un Supabase falso (`e2e/fixtures/mockSupabase.ts`), con datos inventados y la sesión ya iniciada como `ana`.
 
 1. Crea `e2e/tmp-verify.spec.ts` con el recorrido:
 
@@ -25,6 +25,9 @@ No hace falta backend. Playwright compila la app, la sirve en `http://localhost:
      await page.getByRole('button', { name: /nuevo ritual/i }).first().click()
      await page.getByLabel('Título').fill('Leer')
      await page.getByRole('button', { name: 'Crear ritual' }).click()
+     // Espera al guardado: navegar antes lo cortaría.
+     await expect(page.getByText('Leer', { exact: true }).first()).toBeVisible()
+     expect(state.rituals).toHaveLength(1)
      await page.goto('/app/dashboard')
      await expect(page.getByText('Leer', { exact: true }).first()).toBeVisible()
      await page.screenshot({
@@ -71,4 +74,3 @@ Playwright cierra el servidor al terminar. Borra `e2e/tmp-verify.spec.ts` y comp
 - El Supabase falso dice siempre que hoy es 2026-12-18, aunque el navegador use la fecha real.
 - Las funciones que el falso no conoce devuelven `null`: completar un ritual o comprar no se comporta como el real. Añade el caso a `mockSupabase.ts` si lo necesitas.
 - Sin `reducedMotion`, la captura puede salir oscura, a mitad de la animación de entrada.
-- Si tu `.env` local enciende la IA, `pnpm test` falla en `sanitize.test.ts`. Usa `VITE_AI_ENABLED=false pnpm test`.
