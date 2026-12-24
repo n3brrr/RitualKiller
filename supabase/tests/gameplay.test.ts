@@ -254,6 +254,20 @@ describe('shop items (COD-03)', () => {
     ).toEqual([])
   })
 
+  it('does not restore a day that only exists in an imported backup', async () => {
+    const user = await t.createUser()
+    const id = await ritual(user)
+    await seedLog(user, id, 2)
+    await t.query(
+      'update public.ritual_logs set imported = true where ritual_id = $1',
+      [id],
+    )
+    await give(user, 'potion_oblivion')
+    expect((await consume(user, 'potion_oblivion')).reason).toBe(
+      'nothing_to_restore',
+    )
+  })
+
   it('does not consume the potion when there is nothing to restore', async () => {
     const user = await t.createUser()
     await give(user, 'potion_oblivion')
