@@ -1,5 +1,6 @@
 {
   "permissions": {
-    "deny": ["Read(./.env)", "Read(./.env.*)"]
+    "deny": ["Read(./.env)", "Read(./.env.*)"],
+    "ask": ["Bash(gh pr merge*)", "PowerShell(gh pr merge*)"]
   }
 }
