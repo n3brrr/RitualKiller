@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
+  fitTitles,
   MAX_SUGGESTIONS,
+  sanitizeCoach,
+  sanitizeGoalPlan,
+  sanitizeQuickAdd,
   normalizeGoal,
   parseSuggestionsText,
   sanitizeSuggestions,
@@ -60,11 +64,87 @@ describe('AI suggestion sanitizing', () => {
 })
 
 describe('AI provider selection', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
   it('is disabled unless the feature flag is on', async () => {
+    vi.stubEnv('VITE_AI_ENABLED', 'false')
     expect(getAiProvider()).toBe(disabledProvider)
     expect(disabledProvider.available).toBe(false)
     await expect(
       disabledProvider.suggestRituals({ goal: 'x', locale: 'es' }),
     ).rejects.toBeInstanceOf(AiUnavailableError)
+  })
+})
+
+describe('new AI feature sanitizers', () => {
+  it('quick add: clamps, downgrades master and rejects empty titles', () => {
+    expect(
+      sanitizeQuickAdd({
+        title: ' Leer ',
+        difficulty: 'master',
+        frequency: 'weekly',
+      }),
+    ).toEqual({
+      title: 'Leer',
+      description: '',
+      difficulty: 'adept',
+      frequency: 'weekly',
+    })
+    expect(
+      sanitizeQuickAdd({ title: 'Leer', difficulty: 'master' }, true)
+        ?.difficulty,
+    ).toBe('master')
+    expect(sanitizeQuickAdd({ title: '  ' })).toBeNull()
+    expect(sanitizeQuickAdd([])).toBeNull()
+    expect(sanitizeQuickAdd(null)).toBeNull()
+  })
+
+  it('goal plan: clamps numbers and caps rituals', () => {
+    const plan = sanitizeGoalPlan({
+      title: 'Meta',
+      targetValue: 100000,
+      days: 1,
+      rituals: Array.from({ length: 6 }, (_, i) => ({
+        title: `R${i}`,
+        difficulty: 'master',
+      })),
+    })
+    expect(plan).toMatchObject({ targetValue: 365, days: 7 })
+    expect(plan?.rituals).toHaveLength(3)
+    expect(plan?.rituals[0]?.difficulty).toBe('adept')
+    expect(sanitizeGoalPlan({ title: 'Meta', rituals: [] })).toBeNull()
+    expect(
+      sanitizeGoalPlan({ title: 'M', rituals: [{ title: 'a' }] }),
+    ).toBeNull()
+  })
+
+  it('coach: needs a summary and keeps a ritual id only', () => {
+    expect(
+      sanitizeCoach({ summary: 's', focusRitualId: 'r1' })?.focusRitualId,
+    ).toBe('r1')
+    expect(
+      sanitizeCoach({ summary: 's', focusRitualId: 3 })?.focusRitualId,
+    ).toBeNull()
+    expect(sanitizeCoach({ win: 'x' })).toBeNull()
+  })
+})
+
+describe('fitTitles', () => {
+  it('keeps a request with many long titles under the server limit', () => {
+    const titles = Array.from({ length: 50 }, () => 'ñ'.repeat(100))
+    const body = JSON.stringify({
+      feature: 'suggest_rituals',
+      locale: 'es',
+      goal: '目'.repeat(200),
+      existingTitles: fitTitles(titles),
+      allowMaster: false,
+    })
+    expect(fitTitles(titles).length).toBeGreaterThan(10)
+    expect(new TextEncoder().encode(body).length).toBeLessThanOrEqual(4096)
+  })
+
+  it('keeps every title when they are short', () => {
+    const titles = Array.from({ length: 50 }, (_, i) => `r${i}`)
+    expect(fitTitles(titles)).toEqual(titles)
   })
 })

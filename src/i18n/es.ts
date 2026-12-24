@@ -404,6 +404,122 @@ export const es = {
     'Necesitas el Contrato Vinculante para crear rituales de dificultad maestro.',
   'errors.rateLimited':
     'Demasiadas acciones seguidas. Espera un momento e inténtalo de nuevo.',
+  'nav.oracle': 'Oráculo',
+  'oracle.title': 'Oráculo',
+  'oracle.subtitle':
+    'Cuenta qué quieres lograr y el Oráculo propone rituales. Tú decides cuáles crear.',
+  'oracle.goalLabel': 'Tu objetivo',
+  'oracle.goalPlaceholder': 'Dormir mejor, correr 5 km, leer más…',
+  'oracle.goalHint': 'Máximo 200 caracteres. No escribas datos sensibles.',
+  'oracle.ask': 'Consultar al Oráculo',
+  'oracle.asking': 'Consultando…',
+  'oracle.results': 'Rituales propuestos',
+  'oracle.review':
+    'Revisa la propuesta: no se crea nada hasta que lo confirmes.',
+  'oracle.create.one': 'Crear {count} ritual',
+  'oracle.create.other': 'Crear {count} rituales',
+  'oracle.created.one': '{count} ritual creado',
+  'oracle.created.other': '{count} rituales creados',
+  'oracle.found.one': '{count} ritual propuesto',
+  'oracle.found.other': '{count} rituales propuestos',
+  'oracle.empty':
+    'El Oráculo no ha encontrado propuestas nuevas para ese objetivo.',
+  'oracle.needConsent': 'Para usar el Oráculo activa las funciones de IA en',
+  'oracle.usage': 'Consultas de hoy',
+  'oracle.featureExhausted':
+    'Has llegado al límite de esta función por ahora. Prueba más tarde.',
+  'ai.settingsTitle': 'Inteligencia artificial',
+  'ai.consentLabel': 'Permitir funciones de IA',
+  'ai.consentBody':
+    'El Oráculo usa un modelo de Google (Gemini) para proponer rituales. Es opcional y puedes retirar el permiso cuando quieras: se borran los informes semanales guardados.',
+  'ai.consentSent':
+    'Se envía a Google el texto que escribes y los títulos de tus rituales activos. Si pides el informe semanal, también cifras de tus dos últimas semanas: cuántas veces completas cada ritual, su dificultad y frecuencia, y tu mejor día, sin títulos.',
+  'ai.consentNotSent':
+    'No se envían tu nombre, tu correo, tus publicaciones ni las fechas concretas de tu historial.',
+  'ai.consentFreeTier':
+    'Usamos la capa gratuita de Google, que puede emplear estas peticiones para mejorar sus productos. No escribas datos sensibles.',
+  'ai.consentLimit.one': 'Límite: {count} consulta al día.',
+  'ai.consentLimit.other': 'Límite: {count} consultas al día.',
+  'ai.consentOn': 'Funciones de IA activadas.',
+  'ai.consentOff': 'Funciones de IA desactivadas.',
+  'ai.quickLabel': 'Descríbelo en una frase',
+  'ai.quickPlaceholder': 'Leer 20 minutos cada noche',
+  'ai.quickHint': 'La IA rellena el formulario; tú lo revisas y lo guardas.',
+  'ai.quickAsk': 'Rellenar con IA',
+  'ai.quickFilled': 'Formulario rellenado. Revísalo antes de guardar.',
+  'ai.quickEmpty':
+    'No he podido convertir eso en un ritual. Prueba con otra frase.',
+  'ai.quickNeedConsent': 'Para rellenar rituales con IA, actívala en',
+  'ai.planLabel': 'Cuéntalo con tus palabras',
+  'ai.planPlaceholder': 'Quiero ponerme en forma antes del verano',
+  'ai.planHint': 'La IA propone un objetivo medible y rituales nuevos.',
+  'ai.planAsk': 'Proponer plan',
+  'ai.planReady': 'Plan propuesto: {title}',
+  'ai.planEmpty':
+    'No he podido preparar un plan para eso. Prueba con otra idea.',
+  'ai.planSummary': 'Meta: {count} compleciones en {days} días.',
+  'ai.planApplyNote.one':
+    'Al aplicarlo se creará {count} ritual y se rellenará el formulario; el objetivo no se guarda hasta que lo confirmes.',
+  'ai.planApplyNote.other':
+    'Al aplicarlo se crearán {count} rituales y se rellenará el formulario; el objetivo no se guarda hasta que lo confirmes.',
+  'ai.planApply': 'Aplicar plan',
+  'oracle.coachTitle': 'Informe semanal',
+  'oracle.coachIntro':
+    'Un resumen de tu semana a partir de tus cifras, sin enviar nombres ni textos.',
+  'oracle.coachGenerate': 'Generar el informe de esta semana',
+  'oracle.coachWin': 'Lo mejor',
+  'oracle.coachFocus': 'A mejorar',
+  'oracle.coachTip': 'Para la próxima semana',
+  'oracle.coachRitual': 'Ritual a vigilar: {title}',
+  'goals.planApplied.one':
+    '{count} ritual creado y objetivo preparado. Revísalo y guárdalo.',
+  'goals.planApplied.other':
+    '{count} rituales creados y objetivo preparado. Revísalo y guárdalo.',
+  'goals.planNotFilled.one':
+    '{count} ritual creado. El objetivo del plan no se ha rellenado porque el formulario cambió.',
+  'goals.planNotFilled.other':
+    '{count} rituales creados. El objetivo del plan no se ha rellenado porque el formulario cambió.',
+  'admin.ai.title': 'Inteligencia artificial',
+  'admin.ai.on': 'La IA está activada para los usuarios con permiso.',
+  'admin.ai.off': 'La IA está apagada: nadie puede usarla.',
+  'admin.ai.turnOn': 'Activar la IA',
+  'admin.ai.turnOff': 'Apagar la IA',
+  'admin.ai.turnOnPrompt':
+    'Los usuarios con consentimiento podrán usar las funciones de IA dentro de sus límites.',
+  'admin.ai.turnOffPrompt':
+    'Se detendrán de inmediato todas las llamadas a la IA.',
+  'admin.ai.turnedOn': 'IA activada.',
+  'admin.ai.turnedOff': 'IA apagada.',
+  'admin.ai.saved': 'Límites guardados.',
+  'admin.ai.callsToday': 'Llamadas hoy',
+  'admin.ai.failedToday': 'Fallidas hoy',
+  'admin.ai.tokensToday': 'Tokens hoy',
+  'admin.ai.callsMonth': 'Llamadas este mes',
+  'admin.ai.globalDaily': 'Tope global diario (llamadas)',
+  'admin.ai.userHourly': 'Por usuario y hora',
+  'admin.ai.userDaily': 'Por usuario y día',
+  'admin.ai.userMonthly': 'Por usuario y mes',
+  'admin.ai.userTokens': 'Tokens por usuario y día',
+  'admin.ai.topUsers': 'Mayor consumo hoy y usuarios bloqueados',
+  'admin.ai.noUsage': 'Sin consumo hoy.',
+  'admin.ai.block': 'Bloquear',
+  'admin.ai.unblock': 'Desbloquear',
+  'admin.ai.blockUser': 'Bloquear a {name}',
+  'admin.ai.unblockUser': 'Desbloquear a {name}',
+  'admin.moderationAction.ai_config': 'Configuración de IA cambiada',
+  'admin.moderationAction.ai_block': 'IA bloqueada a un usuario',
+  'admin.moderationAction.ai_unblock': 'IA desbloqueada a un usuario',
+  'ai.errorQuota':
+    'Has alcanzado tu límite de consultas de IA. Vuelve más tarde.',
+  'ai.errorDisabled': 'La IA no está disponible ahora mismo.',
+  'ai.errorBudget': 'La IA ha agotado su cupo de hoy. Vuelve mañana.',
+  'ai.errorNotEligible':
+    'Activa la IA en Ajustes y confirma tu correo para usarla. Las cuentas nuevas esperan 24 horas.',
+  'ai.errorBlocked':
+    'La IA no puede responder a ese texto. Prueba con otras palabras.',
+  'ai.errorNoData': 'Crea un ritual para poder recibir el informe semanal.',
+  'ai.errorUnavailable':
+    'La IA no responde. Inténtalo de nuevo en unos minutos.',
   'errors.invalidTimezone': 'Zona horaria no válida.',
   'errors.invalidRitual': 'Uno de los rituales seleccionados ya no existe.',
   'errors.invalidCredentials': 'Email o contraseña incorrectos.',

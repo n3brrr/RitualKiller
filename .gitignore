@@ -21,6 +21,10 @@ dist-ssr
 .superpowers/
 .opencode/
 
+# Local Claude Code files
+CLAUDE.local.md
+.claude/worktrees/
+
 # Test output
 coverage/
 
@@ -44,3 +48,6 @@ supabase/.branches/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+dist-e2e
+playwright-report
+test-results

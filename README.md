@@ -15,7 +15,7 @@ Aplicación web _mobile-first_ para convertir hábitos en rituales medibles: rac
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 
-[Demo](https://ritualkiller.vercel.app/) · [Informar de un problema](https://github.com/n3brrr/RitualKiller/issues) · [Auditoría del proyecto](features.md)
+[Demo](https://ritualkiller.vercel.app/) · [Informar de un problema](https://github.com/n3brrr/RitualKiller/issues) · [Mejoras pendientes](features.md)
 
 </div>
 
@@ -44,18 +44,19 @@ La interfaz está disponible en **español e inglés**, se adapta a móvil y esc
 
 ## Funcionalidades
 
-| Área                 | Qué ofrece                                                                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rituales**         | Rituales diarios o semanales, creación manual o desde una biblioteca de plantillas, edición y archivado sin perder el historial.                  |
-| **Rachas y esencia** | Rachas calculadas desde el historial en la zona horaria del usuario (hoy o ayer), bonus por continuidad, esencia acumulada y rangos.              |
-| **Objetivos**        | Metas vinculadas a rituales con progreso calculado automáticamente entre su creación y la fecha objetivo.                                         |
-| **Logros**           | Trece logros evaluados y concedidos por el servidor, con notificaciones in-app.                                                                   |
-| **Mercado**          | Objetos consumibles (elixir de esencia, poción que protege la racha) y permanentes (amuleto cosmético, contrato que desbloquea rituales maestro). |
-| **Comunidad**        | Feed paginado (todos / siguiendo), likes, comentarios, seguimiento, perfiles públicos y reportes.                                                 |
-| **Analíticas**       | Heatmap anual, calendario mensual, métricas de productividad y gráficos de 7/30/90 días con alternativa textual accesible.                        |
-| **Datos**            | Exportación JSON/CSV del historial completo e importación transaccional e idempotente de copias de seguridad.                                     |
-| **Administración**   | Métricas globales, moderación de reportes con contexto, borrado auditado de contenido, suspensiones temporales y registro de errores.             |
-| **Cuenta**           | Registro, recuperación de contraseña, cambio de contraseña con reautenticación y eliminación completa de la cuenta.                               |
+| Área                 | Qué ofrece                                                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rituales**         | Rituales diarios o semanales, creación manual o desde una biblioteca de plantillas, edición y archivado sin perder el historial.                                       |
+| **Rachas y esencia** | Rachas calculadas desde el historial en la zona horaria del usuario (hoy o ayer), bonus por continuidad, esencia acumulada y rangos.                                   |
+| **Objetivos**        | Metas vinculadas a rituales con progreso calculado automáticamente entre su creación y la fecha objetivo.                                                              |
+| **Logros**           | Trece logros evaluados y concedidos por el servidor, con notificaciones in-app.                                                                                        |
+| **Mercado**          | Objetos consumibles (elixir de esencia, poción que protege la racha) y permanentes (amuleto cosmético, contrato que desbloquea rituales maestro).                      |
+| **Comunidad**        | Feed paginado (todos / siguiendo), likes, comentarios, seguimiento, perfiles públicos y reportes.                                                                      |
+| **Oráculo (IA)**     | Opcional y con consentimiento: sugerencias de rituales, alta rápida en lenguaje natural, plan para un objetivo y coach semanal. Siempre propone y la persona confirma. |
+| **Analíticas**       | Heatmap anual, calendario mensual, métricas de productividad y gráficos de 7/30/90 días con alternativa textual accesible.                                             |
+| **Datos**            | Exportación JSON/CSV del historial completo e importación transaccional e idempotente de copias de seguridad.                                                          |
+| **Administración**   | Métricas globales, moderación de reportes con contexto, borrado auditado de contenido, suspensiones temporales y registro de errores.                                  |
+| **Cuenta**           | Registro, recuperación de contraseña, cambio de contraseña con reautenticación y eliminación completa de la cuenta.                                                    |
 
 ## Arquitectura
 
@@ -66,7 +67,7 @@ flowchart LR
     H --> S[Servicios<br/>services/*]
   end
   S -->|anon key + JWT| API[(Supabase API<br/>PostgREST)]
-  S -->|JWT| EF[Edge Functions<br/>delete-account · ai-suggest-rituals]
+  S -->|JWT| EF[Edge Functions<br/>delete-account · ai-assist]
   API --> DB[(Postgres<br/>RLS + funciones SQL)]
   EF --> DB
   EF --> AUTH[Supabase Auth]
@@ -101,7 +102,7 @@ Rellena `.env`:
 | ------------------------ | ----------- | -------------------------------------------------------------------------- |
 | `VITE_SUPABASE_URL`      | Sí          | URL del proyecto de Supabase.                                              |
 | `VITE_SUPABASE_ANON_KEY` | Sí          | Clave pública (`anon`). La autorización real la aplican RLS y el servidor. |
-| `VITE_AI_ENABLED`        | No          | `true` solo cuando la Edge Function de IA tenga un proveedor configurado.  |
+| `VITE_AI_ENABLED`        | No          | `true` solo cuando `ai-assist` esté desplegada con sus secretos.           |
 
 Prepara la base de datos (ver la sección siguiente) y arranca el entorno de desarrollo:
 
@@ -115,7 +116,7 @@ pnpm dev   # http://localhost:3000
 2. **Edge Functions:**
    ```bash
    supabase functions deploy delete-account        # necesaria para eliminar cuentas
-   supabase functions deploy ai-suggest-rituals    # opcional (punto de extensión de IA)
+   supabase functions deploy ai-assist             # opcional (IA con Gemini, ver supabase/README.md)
    ```
 3. **Auth (panel de Supabase):** longitud mínima de contraseña 8, _Leaked password protection_ y _Secure password change_ activados, y las URLs `https://<dominio>/auth/callback` y `https://<dominio>/reset-password` en las redirecciones permitidas.
 4. **Primer administrador:**
@@ -127,22 +128,24 @@ El detalle de cada migración y de las funciones está en [`supabase/README.md`]
 
 ## Scripts
 
-| Comando          | Descripción                                                                   |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `pnpm dev`       | Servidor de desarrollo de Vite en `localhost:3000`.                           |
-| `pnpm build`     | Build de producción en `dist/`.                                               |
-| `pnpm preview`   | Sirve el build localmente.                                                    |
-| `pnpm typecheck` | Comprobación de tipos con `tsc --noEmit`.                                     |
-| `pnpm lint`      | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).               |
-| `pnpm format`    | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).      |
-| `pnpm test`      | Tests del cliente con Vitest y Testing Library.                               |
-| `pnpm test:db`   | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite). |
-| `pnpm analyze`   | Genera el informe del bundle en `reports/` (no se publica).                   |
-| `pnpm verify`    | Ejecuta todo lo anterior, como la integración continua.                       |
+| Comando               | Descripción                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Servidor de desarrollo de Vite en `localhost:3000`.                                          |
+| `pnpm build`          | Build de producción en `dist/`.                                                              |
+| `pnpm preview`        | Sirve el build localmente.                                                                   |
+| `pnpm typecheck`      | Comprobación de tipos con `tsc --noEmit`.                                                    |
+| `pnpm lint`           | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).                              |
+| `pnpm format`         | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).                     |
+| `pnpm test`           | Tests del cliente con Vitest y Testing Library.                                              |
+| `pnpm test:db`        | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite).                |
+| `pnpm test:functions` | Lógica de las Edge Functions (Vitest, sin Deno).                                             |
+| `pnpm test:e2e`       | Tests end-to-end con Playwright (escritorio y móvil) contra el build y un Supabase simulado. |
+| `pnpm analyze`        | Genera el informe del bundle en `reports/` (no se publica).                                  |
+| `pnpm verify`         | Ejecuta todo lo anterior, como la integración continua.                                      |
 
 ## Calidad y tests
 
-- **Integración continua** (GitHub Actions): formato, tipos, lint, tests del cliente, tests de base de datos y build en cada push y pull request.
+- **Integración continua** (GitHub Actions): formato, tipos, lint, tests del cliente, de base de datos, de Edge Functions y end-to-end, y build en cada push y pull request.
 - **Tests de base de datos sin Docker:** `pnpm test:db` aplica todas las migraciones sobre [PGlite](https://pglite.dev/) con un _stub_ mínimo de Supabase y ejecuta las pruebas como los roles `anon` y `authenticated`. Reproducen los ataques conocidos (inventario o ventajas forjadas, logros autoconcedidos, fechas arbitrarias, publicaciones de sistema falsas…) y verifican que se rechazan.
 - **Tests del cliente:** utilidades de fechas y analítica, validación, exportación/importación, mapeo de errores, coherencia de los diccionarios de i18n y servicios.
 - **Accesibilidad:** etiquetas en todos los formularios, contraste AA, regiones _live_ para avisos, tablas alternativas a los gráficos y objetivos táctiles de 44 px.
@@ -165,15 +168,9 @@ La imagen compila la app con Node 22 y la sirve con **nginx sin privilegios de r
 
 ## Seguridad
 
-- **RLS en todas las tablas** y escrituras sensibles únicamente a través de funciones del servidor que validan `auth.uid()`.
-- **Valores calculados en el servidor:** recompensas, fechas válidas (hoy o ayer en la zona horaria del usuario), rachas, logros y efectos de objetos.
-- **Privacidad:** los perfiles ajenos se leen desde `public_profiles`, sin datos privados; los avatares solo admiten `https` y se cargan sin _referrer_.
-- **Abuso:** límites de frecuencia en publicaciones, comentarios, reportes y seguimientos, reportes únicos por objetivo y suspensiones auditadas.
-- **Cuenta:** contraseña mínima de 8 caracteres, reautenticación para cambiarla y eliminación completa (Auth y datos en cascada).
-- **Superficie mínima:** funciones no ejecutables por usuarios anónimos salvo concesión explícita, ninguna clave privada en el bundle y la IA solo a través de una Edge Function autenticada con cuota.
-- **Observabilidad:** errores del cliente en `error_logs` con límites de tamaño y frecuencia y sin datos personales.
+La autorización la imponen RLS y las funciones del servidor, no la pantalla: recompensas, fechas, rachas y logros se calculan en Postgres, y no hay claves privadas en el navegador. Qué se protege, cómo y qué riesgos se aceptan está en [`docs/SECURITY.md`](docs/SECURITY.md).
 
-¿Has encontrado una vulnerabilidad? Escribe a los autores en privado en lugar de abrir una incidencia pública.
+¿Has encontrado una vulnerabilidad? Sigue [`SECURITY.md`](SECURITY.md) en lugar de abrir una incidencia pública.
 
 ## Estructura del proyecto
 
@@ -183,7 +180,7 @@ RitualKiller/
 │   ├── components/        # UI compartida (ui/, layout/, rituales, social, analíticas…)
 │   ├── features/          # Páginas por dominio (auth, rituals, goals, social, admin…)
 │   ├── hooks/             # Hooks de datos (TanStack Query) y de UI
-│   ├── services/          # Acceso a Supabase y punto de extensión de IA
+│   ├── services/          # Acceso a Supabase y cliente de IA
 │   ├── lib/               # Cliente Supabase, errores, observabilidad, utilidades de carga
 │   ├── i18n/              # Diccionarios ES/EN, proveedor y helpers
 │   ├── data/              # Contenido estático (logros, biblioteca, iconos, citas)
@@ -195,7 +192,7 @@ RitualKiller/
 │   └── tests/             # Tests de base de datos con PGlite
 ├── docker/                # nginx y cabeceras de seguridad
 ├── public/                # Recursos estáticos
-├── features.md            # Informe de auditoría y estado de cada hallazgo
+├── features.md            # Mejoras y funciones propuestas, con su estado
 └── .github/workflows/     # Integración continua
 ```
 
