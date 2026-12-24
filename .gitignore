@@ -21,6 +21,10 @@ dist-ssr
 .superpowers/
 .opencode/
 
+# Local Claude Code files
+CLAUDE.local.md
+.claude/worktrees/
+
 # Test output
 coverage/
 
