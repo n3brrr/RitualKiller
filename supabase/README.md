@@ -22,6 +22,7 @@ Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 | `20261223000100_ai_review_fixes.sql`                  | Cupo restante real en `ai_status`, bloqueados siempre visibles en el panel y 5 informes del coach al mes.                                                                         |
 | `20261224000100_protect_best_streak.sql`              | `best_streak` solo lo calcula el servidor.                                                                                                                                        |
 | `20261224000200_close_api_bypasses.sql`               | Perfiles y vistas sin escritura directa, funciones cerradas a `anon`, fechas del servidor en los límites y rachas sin historial importado.                                        |
+| `20261224000300_ai_call_limits.sql`                   | El tope global de IA cuenta todas las llamadas a Google (`ai_daily_calls`), también las fallidas; máximo de fallos diarios por usuario.                                           |
 | `20261224000400_rate_limit_events.sql`                | Los límites contra el spam cuentan eventos que el usuario no puede borrar; la poción ignora el historial importado.                                                               |
 | `20261224000500_ai_consent_withdrawal.sql`            | Retirar el permiso de IA borra los informes semanales; no se guardan informes sin permiso.                                                                                        |
 
@@ -49,6 +50,7 @@ supabase functions deploy ai-assist   # opcional, solo con IA activada
 - `ai-assist` es el único punto de entrada de la IA (Oráculo). Valida la sesión,
   reserva la cuota de forma atómica (`ai_reserve`, solo `service_role`), llama a
   Gemini con una cadena de modelos de la capa gratuita y devuelve JSON validado.
+  Aplica siempre las migraciones **antes** de desplegarla.
   Secretos: `GEMINI_API_KEY` (clave de Google AI Studio de un proyecto **sin
   facturación**), `GEMINI_MODELS` (identificadores separados por comas, por orden
   de preferencia) y `ALLOWED_ORIGIN` (obligatorio: sin él la función responde 500).
