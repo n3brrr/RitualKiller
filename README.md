@@ -13,7 +13,7 @@ Aplicación web _mobile-first_ para convertir hábitos en rituales medibles: rac
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?logo=tailwindcss&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 
 [Demo](https://ritualkiller.vercel.app/) · [Informar de un problema](https://github.com/n3brrr/RitualKiller/issues) · [Auditoría del proyecto](features.md)
 

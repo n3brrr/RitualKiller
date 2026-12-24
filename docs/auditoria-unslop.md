@@ -6,6 +6,8 @@ Metodología: skill `unslop` de Damir Sokolovsky ([@heydamir](https://x.com/heyd
 
 ## Estado tras la rama `feat/unslop`
 
+La rama se fusionó en `dev` (PR #10) y el proyecto pasó después a Tailwind 4: las referencias a `tailwind.config.js` de este documento describen el punto de partida (el tema está ahora en `src/styles/main.css`).
+
 Revisado el 2026-12-07 con tests y con capturas «después» en español e inglés a 1440×900 y 390×844, incluidos estados vacíos, error, modales, avisos y menú móvil. El resto del documento describe el punto de partida.
 
 | ID             | Estado            | Nota                                                                                       |
