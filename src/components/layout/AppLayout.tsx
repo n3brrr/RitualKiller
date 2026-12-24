@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Package,
   Settings,
+  Sparkles,
   Menu,
   X,
   Flame,
@@ -33,6 +34,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useRituals } from '@/hooks/useRituals'
 import { NotificationBell } from './NotificationBell'
 import { Avatar } from '@/components/ui/Avatar'
+import { isAiEnabled } from '@/services/ai'
 
 type NavGroupID = 'main' | 'circle' | 'record' | 'account'
 
@@ -107,6 +109,14 @@ const NAV_ITEMS: NavItem[] = [
   },
 ]
 
+/** Only listed when the AI feature flag is on. */
+const ORACLE_ITEM: NavItem = {
+  to: '/app/oracle',
+  labelKey: 'nav.oracle',
+  icon: <Sparkles size={18} />,
+  group: 'main',
+}
+
 const MOBILE_QUICK = [
   NAV_ITEMS[0]!,
   NAV_ITEMS[1]!,
@@ -174,9 +184,12 @@ export const AppLayout: React.FC = () => {
   const doneToday = rituals.filter((ritual) =>
     isCompletedIn(completionIndex, ritual, todayDate),
   ).length
+  const baseItems = isAiEnabled()
+    ? [...NAV_ITEMS.slice(0, 3), ORACLE_ITEM, ...NAV_ITEMS.slice(3)]
+    : NAV_ITEMS
   const navItems = user.isAdmin
     ? [
-        ...NAV_ITEMS,
+        ...baseItems,
         {
           to: '/app/admin',
           labelKey: 'nav.admin' as const,
@@ -184,7 +197,7 @@ export const AppLayout: React.FC = () => {
           group: 'account' as const,
         },
       ]
-    : NAV_ITEMS
+    : baseItems
 
   // 36 px rows with a mouse, 44 px wherever the pointer is a finger.
   const navClass = ({ isActive }: { isActive: boolean }) =>
