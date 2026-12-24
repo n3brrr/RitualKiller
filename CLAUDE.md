@@ -46,7 +46,7 @@ Client-only React 19 + TypeScript SPA (Vite, Tailwind 4 with the theme in `src/s
 ## Conventions
 
 - Tests live next to code (`*.test.ts`) or in `test/` subfolders; DB tests live in `supabase/tests/`.
-- Branch from `dev` and open the PR to `dev`. `master` is the deployed branch and only receives PRs from `dev`; the operator merges.
+- Branch from `dev` and open the PR to `dev`. `master` is the deployed branch and only receives PRs from `dev`, except Dependabot security updates; the operator merges.
 - Commit style is conventional commits with scope (e.g. `feat(ui): ...`, `fix(a11y): ...`).
 - Files use LF line endings (`.gitattributes`); run `pnpm format` before committing.
 - `features.md` is the backlog of proposed improvements and features, with their status.
