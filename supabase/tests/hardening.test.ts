@@ -238,6 +238,38 @@ describe('spam limits', () => {
     await expectError(follow(), /rate_limited/)
   })
 
+  it('limits reports to different users', async () => {
+    const user = await t.createUser()
+    const report = async () => {
+      const target = await t.createUser()
+      await t.as(user, () =>
+        t.query(
+          `insert into public.reports (reporter_id, target_user_id, reason)
+           values ($1, $2, 'spam')`,
+          [user, target],
+        ),
+      )
+    }
+    for (let i = 0; i < 10; i++) await report()
+    await expectError(report(), /rate_limited/)
+  })
+
+  it('purges old events of users who stopped writing', async () => {
+    const gone = await t.createUser()
+    await newPost(gone)
+    await t.query(
+      `update public.rate_limit_events set created_at = ${OLD} where user_id = $1`,
+      [gone],
+    )
+    await newPost(await t.createUser())
+    expect(
+      await t.query(
+        'select 1 from public.rate_limit_events where user_id = $1',
+        [gone],
+      ),
+    ).toEqual([])
+  })
+
   it('does not limit admins and does not count rejected rows', async () => {
     const admin = await t.createUser({ admin: true })
     for (let i = 0; i < 12; i++) await newPost(admin)

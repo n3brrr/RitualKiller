@@ -9,6 +9,8 @@ create table if not exists public.rate_limit_events (
 );
 create index if not exists rate_limit_events_lookup_idx
   on public.rate_limit_events (user_id, kind, created_at);
+create index if not exists rate_limit_events_created_idx
+  on public.rate_limit_events (created_at);
 alter table public.rate_limit_events enable row level security;
 revoke all on public.rate_limit_events from public, anon, authenticated;
 
@@ -54,8 +56,12 @@ begin
   end if;
 
   insert into public.rate_limit_events (user_id, kind) values (v_user, tg_table_name);
-  delete from public.rate_limit_events
-  where user_id = v_user and created_at < now() - interval '1 day';
+  -- Old events of anyone, a few at a time: some users never write again.
+  delete from public.rate_limit_events where id in (
+    select id from public.rate_limit_events
+    where created_at < now() - interval '1 day'
+    limit 100 for update skip locked
+  );
   return null;
 end;
 $$;
