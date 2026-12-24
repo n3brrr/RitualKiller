@@ -78,7 +78,7 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 - [ ] **Tests de componentes y páginas** con Testing Library para `HabitsPage`, `GoalsPage` y `SettingsPage`. _Afecta:_ `src/features/*/pages`, `src/test`. _Valor:_ hoy no hay ningún test de página.
 - [ ] **Tests E2E con Playwright** de los flujos críticos (registro, crear ritual, completar, comprar). _Afecta:_ nueva carpeta `e2e/`, `ci.yml`. _Valor:_ detecta regresiones de extremo a extremo.
-- [ ] **Tests de las Edge Functions** con `deno test`. _Afecta:_ `supabase/functions/*`, `ci.yml`. _Valor:_ hoy `delete-account` y `ai-suggest-rituals` no tienen tests.
+- [ ] **Tests de las Edge Functions** con `deno test`. _Afecta:_ `supabase/functions/*`, `ci.yml`. _Valor:_ hoy `delete-account` no tiene tests (`ai-assist` ya tiene los suyos con `pnpm test:functions`, sin Deno).
 - [ ] **Umbral de cobertura y chequeo de accesibilidad automático** (axe o Lighthouse CI) en `ci.yml`. _Afecta:_ `vitest.config.ts`, `ci.yml`. _Valor:_ respalda la promesa de WCAG 2.1 AA del README.
 
 ## 11. PWA, accesibilidad e i18n
@@ -91,12 +91,12 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 ## 12. Integraciones y funciones de IA
 
-**Situación actual:** la infraestructura existe (`AiProvider`, `edgeFunctionProvider`, `sanitizeSuggestions`, cuota en `consume_ai_quota` y la Edge Function `ai-suggest-rituals`), pero no está conectada a ninguna pantalla. `getAiProvider()` no se usa en ningún sitio, y `generateSuggestions` devuelve `null` en `supabase/functions/ai-suggest-rituals/index.ts`. El primer paso es cerrar ese circuito. El plan detallado (Gemini, límites por usuario y globales, consentimiento e interruptor de emergencia) está en [`docs/plan-ia-gemini.md`](docs/plan-ia-gemini.md); cubre las funciones de esta sección salvo moderación asistida y traducción.
+**Situación actual:** el apartado Oráculo (`/app/oracle`) ofrece las cuatro primeras funciones de esta lista a través de la Edge Function `ai-assist` con Gemini, con límites por usuario y globales, consentimiento e interruptor de emergencia. El diseño y las decisiones están en [`docs/plan-ia-gemini.md`](docs/plan-ia-gemini.md). De momento es solo una demo local.
 
-- [ ] **Sugerencias de rituales a partir de un objetivo.** Implementar `generateSuggestions` con un proveedor y salida JSON estructurada. En `HabitsPage` o `RitualLibrary`, mostrar vista previa con casillas antes de crear nada (UX-10 de la auditoría anterior). Pasar al modelo los títulos existentes para evitar duplicados y respetar el bloqueo de dificultad `master`. _Valor:_ es el uso para el que se preparó la base, con coste bajo.
-- [ ] **Alta rápida en lenguaje natural.** "Leer 20 min cada noche" se convierte en `{title, frequency, difficulty}` y rellena el formulario sin guardarlo. _Afecta:_ `HabitsPage`, `utils/validation.ts`, la Edge Function. _Valor:_ menos fricción al crear rituales, con un modelo pequeño.
-- [ ] **Plan para un objetivo.** Desde `GoalsPage`, el modelo propone rituales vinculados, un `target_value` y una fecha razonables. El usuario confirma antes de llamar a `save_goal`. _Valor:_ convierte una intención vaga en algo medible.
-- [ ] **Coach semanal personalizado.** La Edge Function recibe solo agregados (`my_stats`, cumplimiento por ritual y día de la semana), nunca nombres de usuario ni texto libre, y genera un resumen breve en el idioma del usuario. Se guarda una vez por semana para acotar el coste. _Valor:_ retención, con la privacidad controlada.
+- [x] **Sugerencias de rituales a partir de un objetivo.** Implementar `generateSuggestions` con un proveedor y salida JSON estructurada. En `HabitsPage` o `RitualLibrary`, mostrar vista previa con casillas antes de crear nada (UX-10 de la auditoría anterior). Pasar al modelo los títulos existentes para evitar duplicados y respetar el bloqueo de dificultad `master`. _Valor:_ es el uso para el que se preparó la base, con coste bajo.
+- [x] **Alta rápida en lenguaje natural.** "Leer 20 min cada noche" se convierte en `{title, frequency, difficulty}` y rellena el formulario sin guardarlo. _Afecta:_ `HabitsPage`, `utils/validation.ts`, la Edge Function. _Valor:_ menos fricción al crear rituales, con un modelo pequeño.
+- [x] **Plan para un objetivo.** Desde `GoalsPage`, el modelo propone rituales vinculados, un `target_value` y una fecha razonables. El usuario confirma antes de llamar a `save_goal`. _Valor:_ convierte una intención vaga en algo medible.
+- [x] **Coach semanal personalizado.** La Edge Function recibe solo agregados (`my_stats`, cumplimiento por ritual y día de la semana), nunca nombres de usuario ni texto libre, y genera un resumen breve en el idioma del usuario. Se guarda una vez por semana para acotar el coste. _Valor:_ retención, con la privacidad controlada.
 - [ ] **Detección de riesgo de abandono y ajuste de dificultad.** Sin modelo de lenguaje: heurísticas sobre los registros (cumplimiento decreciente, hora habitual de compleción). Sugiere dividir un ritual, bajar su dificultad o mover el recordatorio. Opcionalmente, un modelo redacta el mensaje. _Valor:_ IA barata, explicable y fácil de probar.
 - [ ] **Moderación asistida.** Clasificar en una Edge Function las publicaciones reportadas y priorizarlas en la cola de `report_details` de `AdminPage`. Nunca borrar automáticamente: siempre decide un moderador. _Valor:_ escala la moderación sin quitar el control humano.
 - [ ] **Resumen mensual del diario** (si se implementan las notas al completar). Opcional y con consentimiento explícito, porque son datos sensibles. _Valor:_ valor emocional para el usuario.
@@ -104,10 +104,10 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 **Requisitos comunes para cualquier función de IA:**
 
-- Cuota por función: añadir una columna `feature` a `ai_usage`, porque hoy hay un único límite global de 20 por hora.
-- Tope de gasto diario por usuario.
+- Cuota por función, por usuario y global (`ai_feature_limits`, `ai_config`), reservada antes de llamar al modelo.
+- Tope diario de tokens por usuario.
 - Consentimiento y activación desde Ajustes.
-- Volver a sanear la salida también en el servidor (hoy solo se hace en el cliente).
+- Sanear la salida en el servidor y otra vez en el cliente.
 - No enviar datos personales al proveedor.
 - Mantener `VITE_AI_ENABLED` como interruptor general.
 
@@ -121,7 +121,7 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 4. Ver y restaurar rituales archivados (sección 1).
 5. Notificaciones sociales (sección 5).
 6. Reescribir `compute_streak` y reducir las invalidaciones tras cada check (sección 9).
-7. Conectar las sugerencias de IA (sección 12, primeros dos puntos).
+7. Conectar las sugerencias de IA (sección 12, primeros dos puntos). _(Hecho.)_
 
 ---
 
@@ -131,7 +131,7 @@ No se han asumido interpretaciones. Estos puntos quedan a la espera de respuesta
 
 - **Excluidos por petición expresa (sin tests por ahora):** toda la sección 10 (tests de componentes, E2E, Edge Functions, cobertura/axe).
 - **Dependen de servicios o configuración externa que hay que elegir:** OAuth/magic link/MFA (proveedores y panel de Auth), Web Push o email y `pg_cron` (recordatorios, retención de notificaciones), Supabase Storage para avatares, PWA/service worker y cola sin conexión, Supabase Realtime, tipos generados (`supabase gen types` necesita CLI y proyecto enlazado).
-- **IA (sección 12):** hay que decidir proveedor y modelo, topes de gasto y la UX de consentimiento en Ajustes antes de conectar `generateSuggestions`.
+- **IA (sección 12):** antes de abrirla a usuarios del EEE hay que activar la facturación de Gemini con un tope bajo o cambiar de proveedor (ver `docs/plan-ia-gemini.md`).
 - **Cambios de modelo de datos con varias lecturas posibles:** frecuencias flexibles ("N veces por semana" frente a días concretos), rituales cuantitativos, notas al completar, orden manual/etiquetas/momento del día, modo vacaciones, tipos de objetivo nuevos, sugerencia de `target_value`, notificaciones de objetivo vencido (necesita tarea programada), retos temporales, compañero de rendición de cuentas, clasificación entre seguidos, bloqueo/silencio de usuarios.
 - **Contenido del juego a decidir:** más logros y cosméticos, si los buffs se acumulan y si la Poción de Olvido cubre rituales semanales.
 - **Rendimiento a valorar con datos reales:** feed escalable (vista de recuentos), evaluar logros solo por las métricas afectadas, métricas de administración con series temporales, catálogo de tienda/logros editable desde el panel, exportación completa, más idiomas.

@@ -7,6 +7,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { AiQuickAdd } from '@/components/oracle/AiQuickAdd'
 import { Input } from '@/components/ui/Input'
 import { INPUT_CLASS } from '@/components/ui/inputClass'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -290,6 +291,12 @@ export default function HabitsPage() {
             <div className="mb-4">
               <Alert tone="error">{message}</Alert>
             </div>
+          )}
+          {!editTarget && (
+            <AiQuickAdd
+              allowMaster={canUseMaster}
+              onResult={(result) => setForm(result)}
+            />
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <Field label={t('habits.titleLabel')}>

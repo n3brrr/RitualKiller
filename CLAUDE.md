@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-pnpm 12 is the only supported package manager (Node 22+). CI runs `format:check → typecheck → lint → test → test:db → build` (`pnpm verify` runs the same locally). It also builds and health-checks the Docker image and reviews new dependencies on pull requests; CodeQL runs in its own workflow. Actions are pinned to commit SHAs (Dependabot updates them).
+pnpm 12 is the only supported package manager (Node 22+). CI runs `format:check → typecheck → lint → test → test:db → test:functions → test:e2e → build` (`pnpm verify` runs the same locally). It also builds and health-checks the Docker image and reviews new dependencies on pull requests; CodeQL runs in its own workflow. Actions are pinned to commit SHAs (Dependabot updates them).
 
 ```bash
 pnpm dev                 # Vite dev server on localhost:3000
@@ -17,7 +17,9 @@ pnpm test                # vitest run (jsdom, globals, setup in src/test/setup.t
 pnpm test:db             # migrations + RLS + RPC tests on PGlite (supabase/tests, no Docker)
 pnpm vitest run src/utils/test/dates.test.ts        # single test file
 pnpm vitest run -t "name of test"                   # single test by name
-pnpm verify              # format:check + typecheck + lint + test + test:db + build
+pnpm test:functions      # Edge Function logic (supabase/functions/_shared/*.test.ts, no Deno needed)
+pnpm test:e2e            # Playwright (desktop + mobile) against the production build with a fake Supabase (e2e/)
+pnpm verify              # format:check + typecheck + lint + test + test:db + test:functions + test:e2e + build
 ```
 
 Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (optional `VITE_AI_ENABLED`, default `false`). Without them the app renders but authenticated features fail (`isSupabaseConfigured` in `src/lib/supabase.ts`).
@@ -37,9 +39,9 @@ Client-only React 19 + TypeScript SPA (Vite, Tailwind 4 with the theme in `src/s
 
 **i18n:** dictionaries in `src/i18n/es.ts` (source of `TranslationKey`) and `src/i18n/en.ts` (`Record<TranslationKey, string>`, so every key must exist in both). Use `t(key, params)` with `{placeholders}` and `tn(key, count)` for plurals (`<key>.one` / `<key>.other`); never concatenate translated fragments. Notifications from the server carry `type` + `data` and are translated by `utils/notificationText.ts`. The provider lives in `src/i18n/I18nProvider.tsx`.
 
-**AI:** disabled by default. `src/services/ai/` defines the `AiProvider` interface; real model calls must go through the authenticated `supabase/functions/ai-suggest-rituals` Edge Function (quota via `consume_ai_quota`). Never call a model or put provider keys in the browser.
+**AI:** disabled by default. `src/services/ai/` defines the `AiProvider` interface; real model calls must go through the authenticated `supabase/functions/ai-assist` Edge Function (Gemini free-tier models with a fallback chain; quota via `ai_reserve`/`ai_complete`, executable only by `service_role`; kill switch and limits in `ai_config`/`ai_feature_limits`). Never call a model or put provider keys in the browser.
 
-**Deployment:** Vercel (`vercel.json`) or Docker (`Dockerfile` + `docker/nginx.conf` + `docker/security-headers.conf`, unprivileged nginx on :8080 with CSP/HSTS and no-cache `index.html`). Edge Functions: `delete-account` (required) and `ai-suggest-rituals`. See `supabase/README.md` for Auth dashboard settings.
+**Deployment:** Vercel (`vercel.json`) or Docker (`Dockerfile` + `docker/nginx.conf` + `docker/security-headers.conf`, unprivileged nginx on :8080 with CSP/HSTS and no-cache `index.html`). Edge Functions: `delete-account` (required) and `ai-assist`. See `supabase/README.md` for Auth dashboard settings.
 
 ## Conventions
 

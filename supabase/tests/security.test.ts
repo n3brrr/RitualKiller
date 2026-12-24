@@ -126,6 +126,39 @@ describe('rituals', () => {
     expect(updated).toEqual({ essence_reward: 30, streak: 0 })
   })
 
+  it('ignores a best streak sent by the client', async () => {
+    const carol = await t.createUser({ username: 'carol' })
+    const ritual = await t.as(carol, () =>
+      t.one<{ id: string; best_streak: number }>(
+        `insert into public.rituals (user_id, title, difficulty, best_streak)
+         values ($1, 'Forged', 'novice', 100) returning id, best_streak`,
+        [carol],
+      ),
+    )
+    expect(ritual.best_streak).toBe(0)
+
+    // The real value still comes from completing, and later edits keep it.
+    await t.as(carol, () =>
+      t.query('select public.complete_ritual($1)', [ritual.id]),
+    )
+    const updated = await t.as(carol, () =>
+      t.one<{ title: string; best_streak: number }>(
+        `update public.rituals set title = 'Renamed', best_streak = 100
+         where id = $1 returning title, best_streak`,
+        [ritual.id],
+      ),
+    )
+    expect(updated).toEqual({ title: 'Renamed', best_streak: 1 })
+
+    expect(
+      await t.query(
+        `select achievement_id from public.user_achievements
+         where user_id = $1 and achievement_id like 'ach-streak-%'`,
+        [carol],
+      ),
+    ).toEqual([])
+  })
+
   it('requires the Binding Contract for new master rituals (COD-03)', async () => {
     await expectError(
       createRitual(alice, 'master'),
