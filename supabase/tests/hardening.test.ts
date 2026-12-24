@@ -167,6 +167,142 @@ describe('spam limits', () => {
     await expectError(comment(), /rate_limited/)
   })
 
+  const newPost = (user: string) =>
+    t.as(user, () =>
+      t.query("insert into public.posts (user_id, content) values ($1, 'x')", [
+        user,
+      ]),
+    )
+
+  it('still counts posts that were deleted', async () => {
+    const user = await t.createUser()
+    for (let i = 0; i < 10; i++) await newPost(user)
+    await t.as(user, () =>
+      t.query('delete from public.posts where user_id = $1', [user]),
+    )
+    await expectError(newPost(user), /rate_limited/)
+
+    // The window moves on, and other users are not affected.
+    await t.query(
+      `update public.rate_limit_events set created_at = ${OLD} where user_id = $1`,
+      [user],
+    )
+    await newPost(user)
+    expect(
+      await t.query(
+        'select kind from public.rate_limit_events where user_id = $1',
+        [user],
+      ),
+    ).toEqual([{ kind: 'posts' }])
+  })
+
+  it('counts every row of a bulk insert and rejects it whole', async () => {
+    const user = await t.createUser()
+    const bulk = (rows: number) =>
+      t.as(user, () =>
+        t.query(
+          `insert into public.posts (user_id, content)
+           select $1, 'x' from generate_series(1, $2::integer)`,
+          [user, rows],
+        ),
+      )
+    await expectError(bulk(11), /rate_limited/)
+    expect(
+      await t.query('select 1 from public.posts where user_id = $1', [user]),
+    ).toEqual([])
+    await bulk(10)
+    await expectError(newPost(user), /rate_limited/)
+  })
+
+  it('counts follow and unfollow cycles, but not a repeated follow', async () => {
+    const user = await t.createUser()
+    const other = await t.createUser()
+    const follow = () =>
+      t.as(user, () =>
+        t.query(
+          `insert into public.follows (follower_id, following_id) values ($1, $2)
+           on conflict (follower_id, following_id) do nothing`,
+          [user, other],
+        ),
+      )
+    for (let i = 0; i < 70; i++) await follow()
+    const unfollow = () =>
+      t.as(user, () =>
+        t.query('delete from public.follows where follower_id = $1', [user]),
+      )
+    for (let i = 0; i < 59; i++) {
+      await unfollow()
+      await follow()
+    }
+    await unfollow()
+    await expectError(follow(), /rate_limited/)
+  })
+
+  it('limits reports to different users', async () => {
+    const user = await t.createUser()
+    const report = async () => {
+      const target = await t.createUser()
+      await t.as(user, () =>
+        t.query(
+          `insert into public.reports (reporter_id, target_user_id, reason)
+           values ($1, $2, 'spam')`,
+          [user, target],
+        ),
+      )
+    }
+    for (let i = 0; i < 10; i++) await report()
+    await expectError(report(), /rate_limited/)
+  })
+
+  it('purges old events of users who stopped writing', async () => {
+    const gone = await t.createUser()
+    await newPost(gone)
+    await t.query(
+      `update public.rate_limit_events set created_at = ${OLD} where user_id = $1`,
+      [gone],
+    )
+    await newPost(await t.createUser())
+    expect(
+      await t.query(
+        'select 1 from public.rate_limit_events where user_id = $1',
+        [gone],
+      ),
+    ).toEqual([])
+  })
+
+  it('does not limit admins and does not count rejected rows', async () => {
+    const admin = await t.createUser({ admin: true })
+    for (let i = 0; i < 12; i++) await newPost(admin)
+
+    const user = await t.createUser()
+    const other = await t.createUser()
+    await expectError(
+      t.as(user, () =>
+        t.query(
+          "insert into public.posts (user_id, content) values ($1, 'x')",
+          [other],
+        ),
+      ),
+      /row-level security/,
+    )
+    expect(
+      await t.query(
+        'select 1 from public.rate_limit_events where user_id = any ($1)',
+        [[admin, user, other]],
+      ),
+    ).toEqual([])
+  })
+
+  it('keeps the events out of reach of the API roles', async () => {
+    const user = await t.createUser()
+    for (const id of [user, null]) {
+      await expectError(
+        t.as(id, () => t.query('delete from public.rate_limit_events')),
+        /permission denied/,
+      )
+    }
+  })
+
   it('does not let anyone move the date of a post, but allows editing it', async () => {
     const user = await t.createUser()
     await t.as(user, () =>
