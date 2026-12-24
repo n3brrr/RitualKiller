@@ -29,6 +29,8 @@ import { PasswordField, TextField } from '@/components/ui/FormField'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { AiConsentCard } from '@/components/oracle/AiConsentCard'
+import { isAiEnabled } from '@/services/ai'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { useToast } from '@/hooks/useToast'
 import type { Locale } from '@/types'
@@ -343,6 +345,8 @@ export default function SettingsPage() {
           }
         />
       </Card>
+
+      {isAiEnabled() && <AiConsentCard />}
 
       <form
         onSubmit={handlePassword}

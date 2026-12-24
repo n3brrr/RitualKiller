@@ -27,7 +27,11 @@ const DB_MESSAGES: Record<string, TranslationKey> = {
   invalid_ritual: 'errors.invalidRitual',
   invalid_backup: 'settings.invalidBackup',
   backup_too_large: 'settings.backupTooLarge',
-  quota_exceeded: 'errors.rateLimited',
+  quota_exceeded: 'ai.errorQuota',
+  ai_disabled: 'ai.errorDisabled',
+  ai_budget_exhausted: 'ai.errorBudget',
+  ai_not_eligible: 'ai.errorNotEligible',
+  ai_unavailable: 'ai.errorUnavailable',
 }
 
 // Supabase Auth error codes (AuthApiError.code).

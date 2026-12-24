@@ -48,3 +48,6 @@ supabase/.branches/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+dist-e2e
+playwright-report
+test-results
