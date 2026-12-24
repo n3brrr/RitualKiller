@@ -503,6 +503,8 @@ export const en: Record<TranslationKey, string> = {
     'AI has used up its allowance for today. Come back tomorrow.',
   'ai.errorNotEligible':
     'Turn on AI in Settings and confirm your email to use it. New accounts wait 24 hours.',
+  'ai.errorBlocked': 'The AI cannot answer that text. Try other words.',
+  'ai.errorNoData': 'Create a ritual to get the weekly report.',
   'ai.errorUnavailable': 'AI is not responding. Try again in a few minutes.',
   'errors.invalidTimezone': 'Invalid time zone.',
   'errors.invalidRitual': 'One of the selected rituals no longer exists.',

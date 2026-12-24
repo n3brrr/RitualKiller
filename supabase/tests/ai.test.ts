@@ -38,6 +38,7 @@ const reserve = (userId: string, feature = 'suggest_rituals') =>
 
 async function resetConfig() {
   await t.query('delete from public.ai_usage')
+  await t.query('delete from public.ai_daily_calls')
   await t.query('delete from public.ai_blocks')
   await t.query(
     `update public.ai_config set enabled = true, global_daily_calls = 300,
@@ -252,6 +253,125 @@ describe('ai_reserve limits', () => {
     expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(5)
     const rows = await t.query('select 1 from public.ai_usage')
     expect(rows).toHaveLength(5)
+  })
+})
+
+describe('global daily cap', () => {
+  const setCap = (cap: number) =>
+    t.query('update public.ai_config set global_daily_calls = $1', [cap])
+  const calls = () =>
+    t.one<{ calls: number }>('select calls from public.ai_daily_calls')
+  const complete = (id: string, status: string, attempts?: number | null) =>
+    t.as(
+      null,
+      () =>
+        attempts === undefined
+          ? t.query('select public.ai_complete($1, $2, $3, 0, 0, 10)', [
+              id,
+              status,
+              'm',
+            ])
+          : t.query('select public.ai_complete($1, $2, $3, 0, 0, 10, $4)', [
+              id,
+              status,
+              'm',
+              attempts,
+            ]),
+      'service_role',
+    )
+
+  it('counts failed calls', async () => {
+    await setCap(2)
+    const user = await eligibleUser()
+    for (let i = 0; i < 2; i += 1)
+      await complete((await reserve(user)).ai_reserve, 'failed')
+    await expectError(reserve(await eligibleUser()), /ai_budget_exhausted/)
+  })
+
+  it('counts every model tried, once and within bounds', async () => {
+    const user = await eligibleUser()
+    const { ai_reserve: a } = await reserve(user)
+    await complete(a, 'ok', 3)
+    await complete(a, 'ok', 3)
+    expect(await calls()).toEqual({ calls: 3 })
+    const { ai_reserve: b } = await reserve(user)
+    await complete(b, 'ok', 1000)
+    expect(await calls()).toEqual({ calls: 6 })
+    // The function deployed before this migration sends no attempts.
+    const { ai_reserve: c } = await reserve(user, 'quick_add')
+    await complete(c, 'ok')
+    const { ai_reserve: d } = await reserve(user, 'quick_add')
+    await complete(d, 'ok', null)
+    expect(await calls()).toEqual({ calls: 8 })
+  })
+
+  it('is not freed by deleting the account', async () => {
+    await setCap(1)
+    const user = await eligibleUser()
+    await reserve(user)
+    await t.query('delete from auth.users where id = $1', [user])
+    await expectError(reserve(await eligibleUser()), /ai_budget_exhausted/)
+  })
+
+  it('starts again every UTC day and purges old days', async () => {
+    await setCap(1)
+    await t.query(
+      `insert into public.ai_daily_calls (day, calls)
+       select (now() at time zone 'utc')::date - n, 500 from unnest(array[1, 40]) n`,
+    )
+    await reserve(await eligibleUser())
+    const days = await t.query('select calls from public.ai_daily_calls')
+    expect(days).toHaveLength(2)
+  })
+
+  it('stops a user who fails ten times in a day', async () => {
+    const user = await eligibleUser()
+    await t.query(
+      `insert into public.ai_usage (user_id, feature, status, created_at)
+       select $1, 'quick_add', 'failed',
+         greatest(date_trunc('day', now() at time zone 'utc') at time zone 'utc',
+                  now() - interval '2 hours')
+       from generate_series(1, 10)`,
+      [user],
+    )
+    await expectError(reserve(user), /quota_exceeded/)
+    const { ai_status: status } = await t.as(user, () =>
+      t.one<{ ai_status: { features: Record<string, { remaining: number }> } }>(
+        'select public.ai_status()',
+      ),
+    )
+    expect(status.features.quick_add!.remaining).toBe(0)
+  })
+
+  it('shows nothing left when the user has no tokens', async () => {
+    const user = await eligibleUser()
+    await t.query(
+      `insert into public.ai_usage (user_id, feature, status, tokens_in)
+       values ($1, 'quick_add', 'ok', 12000)`,
+      [user],
+    )
+    const { ai_status: status } = await t.as(user, () =>
+      t.one<{ ai_status: { daily_remaining: number } }>(
+        'select public.ai_status()',
+      ),
+    )
+    expect(status.daily_remaining).toBe(0)
+  })
+
+  it('keeps the counter out of reach of the API roles', async () => {
+    const user = await eligibleUser()
+    for (const id of [user, null]) {
+      await expectError(
+        t.as(id, () => t.query('select * from public.ai_daily_calls')),
+        /permission denied/,
+      )
+      await expectError(
+        t.as(id, () =>
+          t.query("select public.ai_complete(1, 'ok', 'm', 0, 0, 0, 1)"),
+        ),
+        /permission denied/,
+      )
+    }
   })
 })
 
@@ -638,5 +758,22 @@ describe('admin AI controls', () => {
       "select 1 from public.error_logs where message = 'ai_budget_80_percent'",
     )
     expect(alerts).toHaveLength(1)
+  })
+
+  it('logs the alert even if a user wrote the same message before', async () => {
+    const user = await eligibleUser()
+    await t.query('delete from public.error_logs')
+    await t.query('update public.ai_config set global_daily_calls = 1')
+    await t.as(user, () =>
+      t.query(
+        `insert into public.error_logs (user_id, message, created_at)
+         values ($1, 'ai_budget_80_percent', now() + interval '10 years')`,
+        [user],
+      ),
+    )
+    await reserve(user)
+    expect(
+      await t.query('select 1 from public.error_logs where user_id is null'),
+    ).toHaveLength(1)
   })
 })

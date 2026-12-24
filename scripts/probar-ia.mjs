@@ -6,25 +6,6 @@
 //   node scripts/probar-ia.mjs [modelo1,modelo2]
 //
 // La clave solo se lee del entorno: no se guarda ni se imprime.
-import { registerHooks, stripTypeScriptTypes } from 'node:module'
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-
-// gemini.ts usa una propiedad en el constructor que Node no sabe quitar solo.
-registerHooks({
-  load(url, context, nextLoad) {
-    if (!url.endsWith('/gemini.ts')) return nextLoad(url, context)
-    const source = readFileSync(fileURLToPath(url), 'utf8').replace(
-      /readonly status\?: number,\s*\) \{\s*super\(message\)/,
-      'status?: number) { super(message); Object.assign(this, { status })',
-    )
-    return {
-      format: 'module',
-      source: stripTypeScriptTypes(source),
-      shortCircuit: true,
-    }
-  },
-})
 
 const shared = '../supabase/functions/_shared'
 const { FEATURES } = await import(`${shared}/aiSchemas.ts`)
