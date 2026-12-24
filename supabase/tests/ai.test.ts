@@ -336,11 +336,15 @@ describe('global daily cap', () => {
     )
     await expectError(reserve(user), /quota_exceeded/)
     const { ai_status: status } = await t.as(user, () =>
-      t.one<{ ai_status: { features: Record<string, { remaining: number }> } }>(
-        'select public.ai_status()',
-      ),
+      t.one<{
+        ai_status: {
+          daily_remaining: number
+          features: Record<string, { remaining: number }>
+        }
+      }>('select public.ai_status()'),
     )
     expect(status.features.quick_add!.remaining).toBe(0)
+    expect(status.daily_remaining).toBe(0)
   })
 
   it('shows nothing left when the user has no tokens', async () => {

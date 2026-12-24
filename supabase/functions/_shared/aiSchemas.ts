@@ -495,10 +495,12 @@ export interface NamedCoachReport {
 
 const MARK = String.raw`(?:(?:number|número|n\.?º|#)\s*)?`
 const NUMBERED = new RegExp(String.raw`${MARK}(\d{1,2})`, 'gi')
+// In a list, a number that counts something ("2 veces", "4 de 5") is not a ritual.
+const LISTED = String.raw`${MARK}\d{1,2}\b(?!\s*(?:veces|times|días|days|(?:de|of)\s+\d))`
 // One ritual, or a list after the plural. "ritual 1, 3 times a week" is not a
 // list. A single expression, so titles already inserted are not read again.
 const RITUAL_NUMBERS = new RegExp(
-  String.raw`\b(ritual)\s+(${MARK}\d{1,2})\b|\b(rituales|rituals)\s+(${MARK}\d{1,2}(?:(?:\s*,\s*|\s*,?\s+(?:y|e|and)\s+)${MARK}\d{1,2})*)\b`,
+  String.raw`\b(ritual)\s+(${MARK}\d{1,2})\b|\b(rituales|rituals)\s+(${LISTED}(?:(?:\s*,\s*|\s*,?\s+(?:y|e|and)\s+)${LISTED})*)`,
   'gi',
 )
 

@@ -248,11 +248,15 @@ begin
     v_day_left := 0;
     v_user_left := 0;
   elsif (
-    select count(*) filter (where created_at > v_hour) >= 5
-        or count(*) filter (where created_at >= v_day) >= 10
-    from public.ai_usage
-    where user_id = auth.uid() and status = 'failed'
-  ) then
+    select count(*) from public.ai_usage
+    where user_id = auth.uid() and status = 'failed' and created_at >= v_day
+  ) >= 10 then
+    v_day_left := 0;
+    v_user_left := 0;
+  elsif (
+    select count(*) from public.ai_usage
+    where user_id = auth.uid() and status = 'failed' and created_at > v_hour
+  ) >= 5 then
     v_user_left := 0;
   end if;
 

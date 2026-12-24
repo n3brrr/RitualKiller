@@ -574,6 +574,9 @@ describe('weekly_coach', () => {
     ['ritual nº 3', 'ritual «Correr»'],
     ['ritual 1, 3 veces por semana', 'ritual «Leer», 3 veces por semana'],
     ['rituales 1 y 9', 'rituales 1 y 9'],
+    ['rituales 1, 2 veces por semana', 'rituales «Leer», 2 veces por semana'],
+    ['Rituales 1 de 3 cumplidos', 'Rituales 1 de 3 cumplidos'],
+    ['rituales 1 y 3 de la semana', 'rituales «Leer» y «Correr» de la semana'],
     ['Has hecho 3 rituales', 'Has hecho 3 rituales'],
   ])('names the rituals of "%s"', (text, expected) => {
     const report = { summary: text, win: '', focus: '', tip: '' }
