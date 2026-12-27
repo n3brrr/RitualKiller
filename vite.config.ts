@@ -29,13 +29,21 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-ui': ['lucide-react'],
-          'vendor-utils': ['@tanstack/react-query'],
-          'vendor-supabase': ['@supabase/supabase-js'],
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+            },
+            { name: 'vendor-ui', test: /node_modules[\\/]lucide-react[\\/]/ },
+            { name: 'vendor-utils', test: /node_modules[\\/]@tanstack[\\/]/ },
+            {
+              name: 'vendor-supabase',
+              test: /node_modules[\\/]@supabase[\\/]/,
+            },
+          ],
         },
       },
     },
