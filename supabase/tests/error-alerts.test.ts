@@ -99,6 +99,15 @@ describe('error alerts', () => {
     expect(await alertsOf(admin)).toHaveLength(11)
   })
 
+  it('do not lose a server error that is only written once a day', async () => {
+    await serverError('ai_budget_80_percent')
+    await serverError('ai_budget_80_percent')
+    expect(await alertsOf(admin)).toHaveLength(1)
+    await age('19 hours')
+    await serverError('ai_budget_80_percent')
+    expect(await alertsOf(admin)).toHaveLength(2)
+  })
+
   it('retry an alert that the cap dropped', async () => {
     const user = await t.createUser()
     for (const word of ['a', 'b', 'c']) await clientError(user, word)

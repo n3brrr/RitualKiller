@@ -47,6 +47,9 @@ describe('captureUnexpected', () => {
     captureUnexpected(new AppError('settings.invalidBackup'), 'mutation')
     captureUnexpected({ message: 'rate_limited', code: 'P0001' }, 'mutation')
     captureUnexpected(new TypeError('Failed to fetch'), 'query')
+    // What supabase-js returns without a connection (Chrome and Safari).
+    for (const message of ['Failed to fetch', 'Load failed'])
+      captureUnexpected({ message: `TypeError: ${message}`, code: '' }, 'query')
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(insert).not.toHaveBeenCalled()
   })

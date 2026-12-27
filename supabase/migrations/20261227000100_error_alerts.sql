@@ -60,7 +60,10 @@ begin
     set occurrences = a.occurrences + 1, last_seen = now()
   returning * into v_alert;
 
-  if v_alert.last_alert_at > now() - interval '24 hours' then
+  -- Shorter for the server: it writes some errors once a day at most, so a
+  -- dropped one would not come back.
+  if v_alert.last_alert_at
+     > now() - (case when v_server then interval '1 hour' else interval '24 hours' end) then
     return null;
   end if;
 
