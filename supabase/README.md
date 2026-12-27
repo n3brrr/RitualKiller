@@ -25,7 +25,6 @@ Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 | `20261224000300_ai_call_limits.sql`                   | El tope global de IA cuenta todas las llamadas a Google (`ai_daily_calls`), también las fallidas; máximo de fallos diarios por usuario.                                           |
 | `20261224000400_rate_limit_events.sql`                | Los límites contra el spam cuentan eventos que el usuario no puede borrar; la poción ignora el historial importado.                                                               |
 | `20261224000500_ai_consent_withdrawal.sql`            | Retirar el permiso de IA borra los informes semanales; no se guardan informes sin permiso.                                                                                        |
-| `20261227000200_demo_account.sql`                     | Cuenta de prueba compartida (`profiles.is_demo`): credenciales bloqueadas, sin acceso a otras personas, tope de filas y reinicio (`reset_demo_account`).                          |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo
@@ -39,6 +38,8 @@ sin Docker) con un _stub_ mínimo de Supabase (`tests/support/supabase-stub.sql`
 ejecuta los tests de `supabase/tests/` como los roles `anon` y `authenticated`.
 
 ## Cuenta de prueba (opcional)
+
+`20261227000200_demo_account.sql` añade `profiles.is_demo`: bloquea las credenciales de esa cuenta, la aísla de las demás personas, limita sus filas y permite reiniciarla.
 
 **El orden importa:** si las variables llegan a la web antes de marcar la cuenta, publicas una cuenta normal que cualquiera puede quedarse.
 

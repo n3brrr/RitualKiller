@@ -98,12 +98,11 @@ cp .env.example .env
 
 Rellena `.env`:
 
-| Variable                                 | Obligatoria | Descripción                                                                                              |
-| ---------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`                      | Sí          | URL del proyecto de Supabase.                                                                            |
-| `VITE_SUPABASE_ANON_KEY`                 | Sí          | Clave pública (`anon`). La autorización real la aplican RLS y el servidor.                               |
-| `VITE_AI_ENABLED`                        | No          | `true` solo cuando `ai-assist` esté desplegada con sus secretos.                                         |
-| `VITE_DEMO_EMAIL` y `VITE_DEMO_PASSWORD` | No          | Cuenta de prueba que se enseña en `/login`. Prepárala antes: [`supabase/README.md`](supabase/README.md). |
+| Variable                 | Obligatoria | Descripción                                                                |
+| ------------------------ | ----------- | -------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`      | Sí          | URL del proyecto de Supabase.                                              |
+| `VITE_SUPABASE_ANON_KEY` | Sí          | Clave pública (`anon`). La autorización real la aplican RLS y el servidor. |
+| `VITE_AI_ENABLED`        | No          | `true` solo cuando `ai-assist` esté desplegada con sus secretos.           |
 
 Prepara la base de datos (ver la sección siguiente) y arranca el entorno de desarrollo:
 
