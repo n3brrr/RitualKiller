@@ -47,19 +47,19 @@ The interface is available in **Spanish and English**, adapts to mobile and desk
 
 ## Features
 
-| Area                    | What it offers                                                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Rituals**             | Daily or weekly rituals, created by hand or from a template library, with editing and archiving that keep the history.                                 |
-| **Streaks and essence** | Streaks computed from the history in the user's time zone (today or yesterday), consistency bonuses, accumulated essence and ranks.                    |
-| **Goals**               | Targets linked to rituals, with progress counted automatically between their creation and the target date.                                             |
-| **Achievements**        | Evaluated and granted by the server, with in-app notifications.                                                                                        |
-| **Market**              | Consumables (an essence elixir, a potion that protects the streak) and permanent items (a cosmetic amulet, a contract that unlocks master rituals).    |
-| **Community**           | Paginated feed (everyone / following), likes, comments, follows, public profiles and reports.                                                          |
-| **Oracle (AI)**         | Optional and consent-based: ritual suggestions, quick add in natural language, a plan for a goal and a weekly coach. It proposes; the person confirms. |
-| **Analytics**           | Yearly heatmap, monthly calendar, productivity metrics and 7/30/90-day charts with an accessible text alternative.                                     |
-| **Data**                | JSON/CSV export of the full history, and transactional, idempotent import of backups.                                                                  |
-| **Administration**      | Global metrics, report moderation with context, audited content removal, temporary suspensions and an error log.                                       |
-| **Account**             | Sign-up, password recovery, password change with re-authentication and complete account deletion.                                                      |
+| Area                    | What it offers                                                                                                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rituals**             | Daily or weekly rituals, created by hand or from a template library, with editing and archiving that keep the history.                                                  |
+| **Streaks and essence** | Streaks computed from the history in the user's time zone (today or yesterday), consistency bonuses, accumulated essence and ranks.                                     |
+| **Goals**               | Targets linked to rituals, with progress counted automatically between their creation and the target date.                                                              |
+| **Achievements**        | Evaluated and granted by the server, with in-app notifications.                                                                                                         |
+| **Market**              | Consumables (an essence elixir, a potion that protects the streak) and permanent items (a cosmetic amulet, a contract that unlocks master rituals).                     |
+| **Community**           | Paginated feed (everyone / following), likes, comments, follows, public profiles and reports.                                                                           |
+| **Oracle (AI)**         | Optional and consent-based: ritual suggestions, quick add in natural language, a plan for a goal and a weekly coach. It proposes; the person confirms.                  |
+| **Analytics**           | Yearly heatmap, monthly calendar, productivity metrics and 7/30/90-day charts with an accessible text alternative.                                                      |
+| **Data**                | JSON/CSV export of the full history, and transactional, idempotent import of backups.                                                                                   |
+| **Administration**      | Global metrics, report moderation with context, audited content removal, temporary suspensions, an error log and alerts about new errors.                               |
+| **Account**             | Sign-up, password recovery, password change with re-authentication and complete account deletion. Optionally, a shared demo account to try the app without registering. |
 
 ## Architecture
 
@@ -101,11 +101,12 @@ cp .env.example .env
 
 Fill in `.env`:
 
-| Variable                 | Required | Description                                                               |
-| ------------------------ | -------- | ------------------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`      | Yes      | URL of the Supabase project.                                              |
-| `VITE_SUPABASE_ANON_KEY` | Yes      | Public (`anon`) key. RLS and the server enforce the actual authorization. |
-| `VITE_AI_ENABLED`        | No       | `true` only once `ai-assist` is deployed with its secrets.                |
+| Variable                                | Required | Description                                                                                                                            |
+| --------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`                     | Yes      | URL of the Supabase project.                                                                                                           |
+| `VITE_SUPABASE_ANON_KEY`                | Yes      | Public (`anon`) key. RLS and the server enforce the actual authorization.                                                              |
+| `VITE_AI_ENABLED`                       | No       | `true` only once `ai-assist` is deployed with its secrets.                                                                             |
+| `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` | No       | Shared demo account shown on `/login`. Everyone can see the password: prepare the account first, as described in `supabase/README.md`. |
 
 Without the first two the app renders, but signing in does not work. Prepare the database (next section) and start the development server:
 
@@ -186,7 +187,7 @@ RitualKiller/
 │   ├── services/          # Supabase access and the AI client
 │   ├── lib/               # Supabase client, errors, observability, loading helpers
 │   ├── i18n/              # ES/EN dictionaries, provider and helpers
-│   ├── data/              # Static content (achievements, library, icons, quotes)
+│   ├── data/              # Static content (achievements, library, icons, difficulty)
 │   ├── utils/             # Dates, analytics, validation, export/import
 │   └── types/             # Shared types
 ├── supabase/
@@ -206,6 +207,9 @@ All of it is in Spanish.
 - [`docs/PRODUCT.md`](docs/PRODUCT.md): what the product does, its rules and its vocabulary.
 - [`docs/DESIGN.md`](docs/DESIGN.md): how screens look and behave.
 - [`docs/SECURITY.md`](docs/SECURITY.md): threats, defenses and accepted risks.
+- [`docs/guia-seguridad-web.md`](docs/guia-seguridad-web.md): web security concepts explained with this project's code.
+- [`docs/incidentes/`](docs/incidentes/): reports of failure drills.
+- [`supabase/README.md`](supabase/README.md): migrations, Edge Functions, Auth settings and the demo account.
 - [`features.md`](features.md): proposed improvements and their status.
 
 ## Contributing

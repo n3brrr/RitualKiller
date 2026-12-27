@@ -11,7 +11,8 @@ RitualKiller convierte los hábitos en rituales con racha, esencia y rango, para
 - **Coven:** publicaciones, comentarios, seguidores, perfiles públicos y reportes.
 - **Oráculo:** la IA propone rituales, planes y un informe semanal. Es opcional y pide permiso.
 - **Analíticas, logros y datos:** gráficos, premios automáticos, y exportar o importar el historial.
-- **Administración:** métricas, moderación, suspensiones, errores y límites de la IA.
+- **Administración:** métricas, moderación, suspensiones, errores (con aviso en la campana cuando aparece uno nuevo) y límites de la IA.
+- **Cuenta de prueba:** permite entrar sin registrarse. Es opcional, la comparten todos los visitantes y vuelve a unos datos de ejemplo.
 
 ## Reglas que siempre se cumplen
 
@@ -25,6 +26,7 @@ Las impone la base de datos (`supabase/migrations/`), no la pantalla. Cada archi
 - Importar una copia no da esencia, y repetirla no duplica nada (`supabase/tests/progress.test.ts`). Los rituales archivados de la copia vuelven como activos.
 - Importar una copia conserva los logros que ya tiene la cuenta, pero el historial importado no cuenta para la racha ni da logros de racha (`supabase/tests/hardening.test.ts`).
 - Borrar la cuenta elimina su perfil, rituales, historial, objetivos y publicaciones (`supabase/tests/migrations.test.ts`). Quedan, sin vincular a la cuenta, los errores registrados y las acciones de moderación, y su nombre en las notificaciones que ya recibieron otras personas.
+- La cuenta de prueba no puede cambiar sus credenciales, borrarse, usar la IA ni interactuar con otras personas (`supabase/tests/demo.test.ts`).
 
 ## Qué no hace
 
