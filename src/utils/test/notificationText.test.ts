@@ -26,6 +26,17 @@ describe('notificationText', () => {
     ).toBe('Rituales pendientes')
   })
 
+  it('translates error alerts and says where the error comes from', () => {
+    const text = (fromServer: boolean) =>
+      notificationText(
+        { type: 'error_alert', title: 'x', message: 'y', data: { fromServer } },
+        t,
+      )
+    expect(text(true).title).toBe('Error nuevo en la app')
+    expect(text(true).message).toContain('servidor')
+    expect(text(false).message).toContain('persona')
+  })
+
   it('keeps the stored text for other types', () => {
     expect(
       notificationText(

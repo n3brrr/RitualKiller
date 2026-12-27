@@ -390,6 +390,11 @@ export const es = {
   'notifications.commentMessage': '{name} ha comentado tu publicación.',
   'notifications.followTitle': 'Nuevo seguidor',
   'notifications.followMessage': '{name} ha empezado a seguirte.',
+  'notifications.errorAlertTitle': 'Error nuevo en la app',
+  'notifications.errorAlertClient':
+    'Le ha fallado a una persona. Mira los últimos errores en Admin.',
+  'notifications.errorAlertServer':
+    'Lo ha avisado el servidor. Mira los últimos errores en Admin.',
   'notifications.reminderMessage': 'Aún te quedan rituales por completar hoy.',
   'settings.backupTooLarge':
     'El archivo es demasiado grande (máximo 2 MB, 200 rituales y 20.000 registros).',

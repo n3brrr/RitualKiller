@@ -387,6 +387,11 @@ export const en: Record<TranslationKey, string> = {
   'notifications.commentMessage': '{name} commented on your post.',
   'notifications.followTitle': 'New follower',
   'notifications.followMessage': '{name} started following you.',
+  'notifications.errorAlertTitle': 'New error in the app',
+  'notifications.errorAlertClient':
+    'It happened to someone. Check the latest errors in Admin.',
+  'notifications.errorAlertServer':
+    'The server reported it. Check the latest errors in Admin.',
   'notifications.reminderMessage': 'You still have rituals to complete today.',
   'settings.backupTooLarge':
     'The file is too large (max 2 MB, 200 rituals and 20,000 logs).',

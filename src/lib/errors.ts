@@ -72,7 +72,11 @@ export function errorKey(error: unknown): TranslationKey {
     return 'errors.forbidden'
   }
   if (status === 429) return 'errors.rateLimited'
-  if (name === 'TypeError' && /fetch|network/i.test(text))
+  // supabase-js returns failed requests as { message: 'TypeError: ...' }.
+  if (
+    (name === 'TypeError' || text.startsWith('TypeError:')) &&
+    /fetch|network|load failed/i.test(text)
+  )
     return 'errors.network'
   if (/Invalid login credentials/i.test(text))
     return 'errors.invalidCredentials'
