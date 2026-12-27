@@ -1,5 +1,7 @@
+import { demoAccount } from '@/lib/demo'
 import { supabase } from '@/lib/supabase'
 import { browserTimeZone } from '@/services/settingsService'
+import type { Locale } from '@/types'
 
 export async function signUpWithEmail(
   email: string,
@@ -18,6 +20,25 @@ export async function signUpWithEmail(
 
 export async function signInWithEmail(email: string, password: string) {
   return supabase.auth.signInWithPassword({ email, password })
+}
+
+/**
+ * Signs in to the shared demo account and asks for clean sample data. The
+ * server skips the reset when another visitor has just had one; if it fails,
+ * the account still works with the data it has.
+ */
+export async function signInToDemo(locale: Locale): Promise<void> {
+  if (!demoAccount) return
+  const { error } = await signInWithEmail(
+    demoAccount.email,
+    demoAccount.password,
+  )
+  if (error) throw error
+  const { error: resetError } = await supabase.rpc('reset_demo_account', {
+    p_timezone: browserTimeZone(),
+    p_locale: locale,
+  })
+  if (resetError) console.error('Demo reset failed:', resetError.message)
 }
 
 export async function requestPasswordReset(email: string) {

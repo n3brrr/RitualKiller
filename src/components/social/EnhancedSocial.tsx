@@ -9,6 +9,7 @@ import { adminService } from '@/services/adminService'
 import type { FeedScope } from '@/services/socialService'
 import Loading from '@/components/animations/Loading'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
+import { Alert } from '@/components/ui/Alert'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { ReportDialog } from '@/components/ui/ReportDialog'
 import { Button } from '@/components/ui/Button'
@@ -78,6 +79,7 @@ export function EnhancedSocial() {
   const suspended = Boolean(
     user.suspendedUntil && new Date(user.suspendedUntil).getTime() > Date.now(),
   )
+  const readOnly = suspended || Boolean(user.isDemo)
 
   const fail = (actionError: unknown) =>
     toast.error(errorMessage(actionError, t))
@@ -167,7 +169,9 @@ export function EnhancedSocial() {
         </p>
       )}
 
-      {!suspended && (
+      {user.isDemo && <Alert tone="info">{t('demo.social')}</Alert>}
+
+      {!readOnly && (
         <PostComposer
           content={content}
           error={postError}
@@ -202,10 +206,12 @@ export function EnhancedSocial() {
                 key={post.id}
                 post={post}
                 userId={user.id}
-                suspended={suspended}
+                suspended={readOnly}
                 isFollowing={isFollowing}
                 followBusy={pendingAction === `follow-${post.authorId}`}
-                likeBusy={pendingAction === `like-${post.id}`}
+                likeBusy={
+                  pendingAction === `like-${post.id}` || Boolean(user.isDemo)
+                }
                 commentsOpen={commentsOpen}
                 onFollow={() =>
                   void quick(`follow-${post.authorId}`, () =>
@@ -231,7 +237,7 @@ export function EnhancedSocial() {
                   <PostComments
                     post={post}
                     user={user}
-                    suspended={suspended}
+                    suspended={readOnly}
                     draft={drafts[post.id] ?? ''}
                     onDraft={(draft) =>
                       setDrafts((current) => ({ ...current, [post.id]: draft }))

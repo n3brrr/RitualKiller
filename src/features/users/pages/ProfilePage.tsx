@@ -144,7 +144,7 @@ export default function ProfilePage() {
             <Link to="/app/settings" className={buttonClass('secondary')}>
               <Settings size={16} aria-hidden="true" /> {t('settings.title')}
             </Link>
-          ) : (
+          ) : currentUser?.isDemo ? null : (
             <Button
               variant={isFollowing ? 'secondary' : 'primary'}
               onClick={() => void handleFollow()}

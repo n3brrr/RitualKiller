@@ -133,6 +133,7 @@ export default function OraclePage() {
     <div className="space-y-6">
       <PageHeader title={t('oracle.title')} subtitle={t('oracle.subtitle')} />
 
+      {user?.isDemo && <Alert tone="info">{t('demo.oracle')}</Alert>}
       {isLoading && (
         <p className="text-sm text-zinc-400">{t('common.loading')}</p>
       )}

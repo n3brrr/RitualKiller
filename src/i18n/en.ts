@@ -387,6 +387,19 @@ export const en: Record<TranslationKey, string> = {
   'notifications.commentMessage': '{name} commented on your post.',
   'notifications.followTitle': 'New follower',
   'notifications.followMessage': '{name} started following you.',
+  'demo.title': 'Demo account',
+  'demo.loginHint':
+    'Sign in without registering. Everybody shares it and its data is wiped often: do not write anything personal.',
+  'demo.enter': 'Sign in with the demo account',
+  'demo.settings':
+    'This is the demo account, shared with other people. Its name and password cannot be changed, and it cannot be deleted.',
+  'demo.social':
+    'With the demo account you can read the Coven, but not post, comment, like or follow anyone.',
+  'demo.blocked': 'That is not possible with the demo account.',
+  'demo.limit':
+    'The demo account already holds too much data. Delete something before adding more.',
+  'demo.oracle':
+    'The Oracle is not available in the demo account. Create an account to use it.',
   'notifications.reminderMessage': 'You still have rituals to complete today.',
   'settings.backupTooLarge':
     'The file is too large (max 2 MB, 200 rituals and 20,000 logs).',

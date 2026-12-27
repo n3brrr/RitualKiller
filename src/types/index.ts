@@ -20,6 +20,8 @@ export interface User {
   active_buffs: ActiveBuff[]
   /** While in the future the user cannot post, comment, report or follow. */
   suspendedUntil: string | null
+  /** Shared account with a public password: it cannot reach other people. */
+  isDemo?: boolean
 }
 
 /** What other users can see (public_profiles view). */

@@ -19,7 +19,10 @@ export interface AiStatusState {
 }
 
 export interface MockState {
+  /** False opens the app without a session. */
+  signedIn: boolean
   isAdmin: boolean
+  isDemo: boolean
   aiStatus: AiStatusState
   rituals: Record<string, unknown>[]
   coachReport: unknown
@@ -54,7 +57,9 @@ export function readyStatus(): AiStatusState {
 
 export function newState(overrides: Partial<MockState> = {}): MockState {
   return {
+    signedIn: true,
     isAdmin: false,
+    isDemo: false,
     aiStatus: readyStatus(),
     rituals: [],
     coachReport: null,
@@ -96,10 +101,14 @@ function session() {
 }
 
 export async function installMockSupabase(page: Page, state: MockState) {
-  await page.addInitScript((value) => {
-    window.localStorage.setItem('sb-e2e-auth-token', JSON.stringify(value))
-    window.localStorage.setItem('rk_locale', 'es')
-  }, session())
+  await page.addInitScript(
+    (value) => {
+      if (value)
+        window.localStorage.setItem('sb-e2e-auth-token', JSON.stringify(value))
+      window.localStorage.setItem('rk_locale', 'es')
+    },
+    state.signedIn ? session() : null,
+  )
 
   const profile = () => ({
     id: USER_ID,
@@ -108,6 +117,7 @@ export async function installMockSupabase(page: Page, state: MockState) {
     essence: 120,
     lifetime_essence: 300,
     is_admin: state.isAdmin,
+    is_demo: state.isDemo,
     locale: 'es',
     suspended_until: null,
     created_at: '2026-01-01T00:00:00Z',

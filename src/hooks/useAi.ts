@@ -16,7 +16,8 @@ export function useAiStatus() {
   return useQuery({
     queryKey: ['ai-status', userId],
     queryFn: () => aiService.getStatus(),
-    enabled: Boolean(userId) && isAiEnabled(),
+    // The demo account cannot use the AI, so its controls stay hidden.
+    enabled: Boolean(userId) && isAiEnabled() && !user?.isDemo,
     staleTime: 60_000,
   })
 }

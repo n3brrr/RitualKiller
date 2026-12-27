@@ -60,12 +60,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     })
   }, [queryClient, session?.user.id])
 
+  const isDemo = profileQuery.data?.isDemo ?? false
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut()
+    // The default closes every session, also those of the other demo visitors.
+    await supabase.auth.signOut({ scope: isDemo ? 'local' : 'global' })
     queryClient.clear()
     setSession(null)
     setPasswordRecovery(false)
-  }, [queryClient])
+  }, [queryClient, isDemo])
 
   const value = useMemo<AuthContextValue>(
     () => ({
