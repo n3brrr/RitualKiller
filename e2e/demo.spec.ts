@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { installMockSupabase, newState } from './fixtures/mockSupabase'
 
+test.use({ timezoneId: 'Pacific/Auckland' })
+
 test.describe('demo account', () => {
   test('is visible on the login page and signs in with clean data', async ({
     page,
@@ -22,7 +24,9 @@ test.describe('demo account', () => {
     await expect(page).toHaveURL(/\/app\/dashboard/)
     await expect
       .poll(() => state.rpcCalls.find((c) => c.name === 'reset_demo_account'))
-      .toMatchObject({ body: { p_timezone: 'Europe/Madrid', p_locale: 'es' } })
+      .toMatchObject({
+        body: { p_timezone: 'Pacific/Auckland', p_locale: 'es' },
+      })
   })
 
   test('hides what it cannot do and only closes its own session', async ({
