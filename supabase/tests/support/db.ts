@@ -6,7 +6,8 @@ import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
 const root = resolve(__dirname, '..', '..')
 const migrationsDir = join(root, 'migrations')
 
-export type Role = 'anon' | 'authenticated' | 'service_role'
+export type Role =
+  'anon' | 'authenticated' | 'service_role' | 'supabase_auth_admin'
 
 export interface TestDb {
   db: PGlite
