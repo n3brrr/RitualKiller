@@ -1,3 +1,4 @@
+import { errorKey } from './errors'
 import { supabase } from './supabase'
 
 // Mirrors the error_logs check constraints.
@@ -17,6 +18,14 @@ function normalizeError(error: unknown): { message: string; stack?: string } {
       : { message: error.message }
   }
   if (typeof error === 'string') return { message: error }
+  // Only the message: `details` of a database error can hold personal data.
+  if (
+    error &&
+    typeof error === 'object' &&
+    'message' in error &&
+    typeof error.message === 'string'
+  )
+    return { message: error.message }
   try {
     return { message: JSON.stringify(error) }
   } catch {
@@ -84,6 +93,14 @@ export function captureError(
       })
     })
     .catch(() => undefined)
+}
+
+/**
+ * Reports a failed query or mutation only when it is unexpected. The rest (no
+ * connection, wrong password, limits...) already have a message for the user.
+ */
+export function captureUnexpected(error: unknown, source: string): void {
+  if (errorKey(error) === 'common.error') captureError(error, { source })
 }
 
 export function initObservability(): void {

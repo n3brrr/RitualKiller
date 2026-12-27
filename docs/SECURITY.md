@@ -47,7 +47,7 @@ Además:
 - **Cuenta:** contraseña de 8 caracteres como mínimo, y hay que repetirla para cambiarla.
 - **IA:** el permiso se puede retirar siempre, y al hacerlo se borran los informes semanales. No se guarda el texto enviado ni las respuestas, salvo ese informe. Un administrador puede apagarla para todos (`ai_config.enabled`); `VITE_AI_ENABLED` solo oculta la interfaz.
 - **Moderación:** borrar contenido, suspender y cambiar la IA desde el panel queda en `moderation_actions`.
-- **Errores del cliente:** `error_logs` tiene límites de tamaño, y la app limita cuántos envía.
+- **Errores:** `error_logs` tiene límites de tamaño y de 60 por persona y hora. Un error nuevo avisa a los administradores en la campana (`error_alerts`). Nadie puede silenciar un aviso del servidor escribiendo antes el mismo texto, y cada persona puede provocar dos avisos por hora como mucho (`supabase/tests/error-alerts.test.ts`). No se registran los errores sin sesión iniciada.
 
 ## Riesgos aceptados
 

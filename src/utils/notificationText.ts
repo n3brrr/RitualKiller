@@ -48,6 +48,16 @@ export function notificationText(
       message: t('notifications.reminderMessage'),
     }
   }
+  if (notification.type === 'error_alert') {
+    return {
+      title: t('notifications.errorAlertTitle'),
+      message: t(
+        notification.data.fromServer === true
+          ? 'notifications.errorAlertServer'
+          : 'notifications.errorAlertClient',
+      ),
+    }
+  }
   const social = SOCIAL_KEYS[notification.type]
   if (social) {
     const name =

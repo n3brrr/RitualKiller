@@ -25,6 +25,7 @@ Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 | `20261224000300_ai_call_limits.sql`                   | El tope global de IA cuenta todas las llamadas a Google (`ai_daily_calls`), también las fallidas; máximo de fallos diarios por usuario.                                           |
 | `20261224000400_rate_limit_events.sql`                | Los límites contra el spam cuentan eventos que el usuario no puede borrar; la poción ignora el historial importado.                                                               |
 | `20261224000500_ai_consent_withdrawal.sql`            | Retirar el permiso de IA borra los informes semanales; no se guardan informes sin permiso.                                                                                        |
+| `20261227000100_error_alerts.sql`                     | Avisa a los administradores de los errores nuevos (`error_alerts`) y limita cuántos puede registrar cada persona.                                                                 |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo

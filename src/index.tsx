@@ -1,16 +1,27 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  MutationCache,
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
 import App from './App'
 import { I18nProvider } from './i18n/I18nProvider'
 import { ToastProvider } from './components/ui/ToastProvider'
-import { initObservability } from './lib/observability'
+import { captureUnexpected, initObservability } from './lib/observability'
 import '@fontsource/cinzel/600.css'
 import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 
 const queryClient = new QueryClient({
+  queryCache: new QueryCache({
+    onError: (error) => captureUnexpected(error, 'query'),
+  }),
+  mutationCache: new MutationCache({
+    onError: (error) => captureUnexpected(error, 'mutation'),
+  }),
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60,
