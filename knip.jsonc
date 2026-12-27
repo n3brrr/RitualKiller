@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Scripts run by hand. The app, tests and Edge Functions are found by plugins.
+  "entry": ["scripts/*.mjs"],
+  // Claude Code skills are not part of the app.
+  "project": ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts,css}", "!.claude/**"],
+  // Edge Functions run on Deno: knip reads "npm:@supabase/..." as a package "npm".
+  "ignoreDependencies": ["npm"],
+  // A symbol used in its own file is not dead code, only its "export" is spare.
+  "ignoreExportsUsedInFile": true,
+}
