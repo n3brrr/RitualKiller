@@ -36,7 +36,7 @@ A mobile-first web app that turns habits into measurable rituals: streaks, essen
 - [Project structure](#project-structure)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
-- [Authors](#authors)
+- [Author](#author)
 - [License](#license)
 
 ## Description
@@ -220,12 +220,11 @@ All of it is in Spanish.
 4. Use [Conventional Commits](https://www.conventionalcommits.org/) with a scope, for example `fix(social): ...`.
 5. Run `pnpm verify` before opening the pull request.
 
-## Authors
+## Author
 
 Final degree project (TFG) by:
 
 - **Rubén Torres**: [@n3brrr](https://github.com/n3brrr)
-- **Jesús Domínguez**: [@JesusDI04](https://github.com/JesusDI04)
 
 ## License
 

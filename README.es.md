@@ -35,7 +35,7 @@ Aplicación web _mobile-first_ para convertir hábitos en rituales medibles: rac
 - [Seguridad](#seguridad)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Contribuir](#contribuir)
-- [Autores](#autores)
+- [Autor](#autor)
 - [Licencia](#licencia)
 
 ## Descripción
@@ -208,12 +208,11 @@ RitualKiller/
 4. Usa [Conventional Commits](https://www.conventionalcommits.org/) con ámbito, por ejemplo `fix(social): ...`.
 5. Ejecuta `pnpm verify` antes de abrir la pull request.
 
-## Autores
+## Autor
 
 Proyecto de Trabajo de Fin de Grado desarrollado por:
 
 - **Rubén Torres** — [@n3brrr](https://github.com/n3brrr)
-- **Jesús Domínguez** — [@JesusDI04](https://github.com/JesusDI04)
 
 ## Licencia
 
