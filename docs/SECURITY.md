@@ -2,7 +2,7 @@
 
 Lo peor que puede pasar: que alguien lea o cambie datos de otra persona, o que se convierta en administrador.
 
-Para avisar de una vulnerabilidad, sigue [`SECURITY.md`](../SECURITY.md). Este documento explica qué se protege y cómo.
+Para avisar de una vulnerabilidad, sigue [`SECURITY.md`](../SECURITY.md). Este documento explica qué se protege y cómo; [`guia-seguridad-web.md`](guia-seguridad-web.md) explica los conceptos con ejemplos.
 
 ## Qué protegemos
 
@@ -39,7 +39,7 @@ Las migraciones están en `supabase/migrations/` y los tests en `supabase/tests/
 | Falsear rachas con una copia                    | El historial importado no cuenta (`compute_streak`)                                                                         | `hardening.test.ts`                          |
 | Agotar la IA                                    | `ai_reserve`, solo para `service_role`, con topes fijos; el global cuenta todas las llamadas a Google, también las fallidas | `ai.test.ts`                                 |
 | Órdenes ocultas en el texto para la IA          | Texto delimitado y salida validada (`supabase/functions/_shared/`)                                                          | `supabase/functions/_shared/aiGuard.test.ts` |
-| Scripts o marcos ajenos                         | CSP en `vercel.json` y `docker/security-headers.conf`: se cambian los dos a la vez                                          | Ninguno                                      |
+| Scripts o marcos ajenos                         | CSP en `vercel.json` y `docker/security-headers.conf`: se cambian los dos a la vez                                          | `src/test/securityHeaders.test.ts`           |
 | Borrar la cuenta de otro                        | `delete-account` usa el usuario del token, no el cuerpo                                                                     | Ninguno                                      |
 
 Además:
