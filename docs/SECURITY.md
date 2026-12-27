@@ -61,6 +61,8 @@ Su contraseña es pública (`VITE_DEMO_*` y `/login`), así que cualquiera puede
 ## Riesgos aceptados
 
 - **Cuenta de prueba compartida:** hasta el siguiente reinicio, una persona puede leer o borrar lo que escribió otra. También puede cerrar la sesión de todas con una llamada directa a la API.
+- **Lectura del Coven con la cuenta de prueba:** cualquiera lee las publicaciones y los perfiles públicos sin registrarse.
+- **Correo de la cuenta de prueba a la vista:** cualquiera puede pedir recuperaciones de contraseña para él y gastar el cupo de envíos.
 - **Marcar rituales sin cumplirlos:** la app confía en la persona. No añadas comprobaciones.
 - **Avatares en servidores ajenos:** ese servidor ve la IP de quien carga la imagen. Solo se exige `https` y no se envía la página de origen.
 - **IA en la capa gratuita de Google:** puede usar los textos para mejorar sus productos. Se avisa y se pide permiso. Solo vale para la demo local: antes de abrirla a usuarios hay que revisar la decisión D2 de [`plan-ia-gemini.md`](plan-ia-gemini.md).

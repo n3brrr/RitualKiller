@@ -93,7 +93,7 @@ describe('demo credentials', () => {
     )
   })
 
-  it.each(['identities', 'mfa_factors'])(
+  it.each(['identities', 'mfa_factors', 'webauthn_credentials'])(
     'do not accept another way in: %s',
     async (table) => {
       const sql = `insert into auth.${table} (user_id) values ($1)`
@@ -115,16 +115,16 @@ describe('demo credentials', () => {
     ).toEqual([])
   })
 
-  it('are free again when the operator removes the flag', async () => {
+  it('can be retired by the operator as supabase/README.md says', async () => {
     const old = await createDemo()
-    await t.query('update public.profiles set is_demo = false where id = $1', [
-      old,
-    ])
-    await asAuth(
-      "update auth.users set encrypted_password = 'new' where id = $1",
-      [old],
-    )
-    await asAuth('delete from auth.users where id = $1', [old])
+    await t.db.exec(`
+      begin;
+      update public.profiles set is_demo = false where id = '${old}';
+      delete from auth.users where id = '${old}';
+      commit;`)
+    expect(
+      await t.query('select 1 from public.profiles where id = $1', [old]),
+    ).toEqual([])
   })
 })
 
@@ -201,6 +201,15 @@ describe('what a demo visitor can do', () => {
       )
     await insert(50)
     await expectError(insert(1), /demo_limit/)
+    const goals = (count: number) =>
+      t.as(id, () =>
+        t.query(
+          "select public.save_goal(null, 'Meta', '', current_date + 5, 5, '{}') from generate_series(1, $1::int)",
+          [count],
+        ),
+      )
+    await goals(50)
+    await expectError(goals(1), /demo_limit/)
 
     const { id: ritual } = await t.one<{ id: string }>(
       'select id from public.rituals where user_id = $1 limit 1',

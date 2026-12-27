@@ -3,7 +3,8 @@
 --
 -- There is no demo account until the operator marks one from the SQL editor:
 --   update public.profiles set is_demo = true where id = '<user id>';
--- To change its password or delete it, set is_demo = false first.
+-- Its password is already public, so never leave it unmarked: to retire it, unmark
+-- and delete it in one transaction (supabase/README.md).
 
 alter table public.profiles add column if not exists is_demo boolean not null default false;
 alter table public.profiles drop constraint if exists profiles_demo_is_not_admin;
@@ -20,7 +21,8 @@ as $$
   select coalesce((select is_demo from public.profiles where id = p_user_id), false);
 $$;
 revoke execute on function public.is_demo(uuid) from public, anon, authenticated;
--- Used inside RLS policies. The flag is already readable in profiles.
+-- Used inside RLS policies. It tells which account is the demo, which /login
+-- already shows.
 grant execute on function public.is_demo(uuid) to authenticated;
 
 -- ---------------------------------------------------------------------------
@@ -101,6 +103,8 @@ begin
   if not public.is_demo(new.user_id) then
     return new;
   end if;
+  -- Parallel requests would not see each other's rows and could pass the cap.
+  perform pg_advisory_xact_lock(hashtext('ritualkiller:demo_limit:' || new.user_id));
   execute format('select count(*) from public.%I where user_id = $1', tg_table_name)
     into v_count using new.user_id;
   if v_count >= tg_argv[0]::integer then
@@ -190,6 +194,17 @@ drop trigger if exists protect_demo_factors on auth.mfa_factors;
 create trigger protect_demo_factors
   before insert on auth.mfa_factors
   for each row execute function public.protect_demo_factors();
+-- Passkeys: only recent versions of Supabase Auth have this table.
+do $$
+begin
+  if to_regclass('auth.webauthn_credentials') is not null then
+    drop trigger if exists protect_demo_factors on auth.webauthn_credentials;
+    create trigger protect_demo_factors
+      before insert on auth.webauthn_credentials
+      for each row execute function public.protect_demo_factors();
+  end if;
+end;
+$$;
 
 -- ---------------------------------------------------------------------------
 -- Reset: removes what other visitors left and puts the sample data back.

@@ -55,7 +55,17 @@ ejecuta los tests de `supabase/tests/` como los roles `anon` y `authenticated`.
 4. Comprueba que está protegida: entra con ella y, en la consola del navegador o con `curl`, intenta cambiar la contraseña (`PUT /auth/v1/user`). Tiene que fallar con `demo_account`.
 5. Define `VITE_DEMO_EMAIL` y `VITE_DEMO_PASSWORD` y vuelve a desplegar la web.
 
-Para cambiar su contraseña o borrarla, pon antes `is_demo = false` y quita las variables.
+Si activas las _passkeys_ de Supabase Auth después de aplicar la migración, comprueba antes que la cuenta de prueba no puede registrar una.
+
+**Para retirarla o cambiar su contraseña**, bórrala y crea otra. Nunca la dejes con `is_demo = false`: su contraseña ya la conoce cualquiera. Las dos sentencias van en la misma transacción:
+
+```sql
+begin;
+update public.profiles set is_demo = false
+where id = (select id from auth.users where email = 'el-correo@example.com');
+delete from auth.users where email = 'el-correo@example.com';
+commit;
+```
 
 ## Edge Functions
 
