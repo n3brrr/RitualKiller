@@ -69,6 +69,19 @@ export const en: Record<TranslationKey, string> = {
   'auth.forgot': 'Forgot my password',
   'auth.noAccount': 'No account? Sign up',
   'auth.hasAccount': 'Already have an account? Log in',
+  'demo.title': 'Demo account',
+  'demo.loginHint':
+    'Sign in without registering. Everybody shares it and its data is wiped often: do not write anything personal.',
+  'demo.enter': 'Sign in with the demo account',
+  'demo.settings':
+    'This is the demo account, shared with other people. Its name and password cannot be changed, and it cannot be deleted.',
+  'demo.social':
+    'With the demo account you can read the Coven, but not post, comment, like or follow anyone.',
+  'demo.blocked': 'That is not possible with the demo account.',
+  'demo.limit':
+    'The demo account already holds too much data. Delete something before adding more.',
+  'demo.oracle':
+    'The Oracle is not available in the demo account. Create an account to use it.',
   'auth.logout': 'Log out',
   'auth.welcomeBack': 'Welcome back',
   'auth.createAccount': 'Begin your path',

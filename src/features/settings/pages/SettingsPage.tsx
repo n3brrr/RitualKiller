@@ -4,6 +4,7 @@ import { useSettings } from '@/hooks/useSettings'
 import { useI18n } from '@/i18n'
 import { errorMessage } from '@/lib/errors'
 import Loading from '@/components/animations/Loading'
+import { Alert } from '@/components/ui/Alert'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { AiConsentCard } from '@/components/oracle/AiConsentCard'
 import { isAiEnabled } from '@/services/ai'
@@ -42,14 +43,18 @@ export default function SettingsPage() {
         />
       )}
 
-      <ProfileForm user={user} busy={busy} setBusy={setBusy} />
+      {user.isDemo ? (
+        <Alert tone="info">{t('demo.settings')}</Alert>
+      ) : (
+        <ProfileForm user={user} busy={busy} setBusy={setBusy} />
+      )}
       <PreferencesSection
         user={user}
         settings={settings}
         updateSettings={updateSettings}
       />
-      {isAiEnabled() && <AiConsentCard />}
-      <PasswordForm busy={busy} setBusy={setBusy} />
+      {isAiEnabled() && !user.isDemo && <AiConsentCard />}
+      {!user.isDemo && <PasswordForm busy={busy} setBusy={setBusy} />}
       <DataSection user={user} busy={busy} setBusy={setBusy} />
       <AccountSection busy={busy} setBusy={setBusy} />
     </div>

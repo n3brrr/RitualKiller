@@ -18,7 +18,7 @@ export function AccountSection({
   busy: boolean
   setBusy: (busy: boolean) => void
 }) {
-  const { signOut } = useAuth()
+  const { user, signOut } = useAuth()
   const { t } = useI18n()
   const navigate = useNavigate()
   const toast = useToast()
@@ -43,6 +43,13 @@ export function AccountSection({
     navigate('/login', { replace: true })
   }
 
+  const logoutButton = (
+    <Button variant="secondary" onClick={() => void handleLogout()}>
+      <LogOut size={16} aria-hidden="true" /> {t('auth.logout')}
+    </Button>
+  )
+  if (user?.isDemo) return logoutButton
+
   return (
     <>
       <section className="rounded-xl border border-red-500/30 bg-red-500/5 p-4">
@@ -60,9 +67,7 @@ export function AccountSection({
           >
             <Trash2 size={16} aria-hidden="true" /> {t('settings.deleteData')}
           </Button>
-          <Button variant="secondary" onClick={() => void handleLogout()}>
-            <LogOut size={16} aria-hidden="true" /> {t('auth.logout')}
-          </Button>
+          {logoutButton}
         </div>
       </section>
 

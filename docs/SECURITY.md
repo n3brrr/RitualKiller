@@ -49,8 +49,20 @@ Además:
 - **Moderación:** borrar contenido, suspender y cambiar la IA desde el panel queda en `moderation_actions`.
 - **Errores:** `error_logs` tiene límites de tamaño y de 60 por persona y hora. Un error nuevo avisa a los administradores en la campana (`error_alerts`). Nadie puede silenciar un aviso del servidor escribiendo antes el mismo texto, y cada persona puede provocar dos avisos por hora como mucho, con un tope común de diez para los errores del navegador (`supabase/tests/error-alerts.test.ts`). No se registran los errores sin sesión iniciada.
 
+## Cuenta de prueba
+
+Su contraseña es pública (`VITE_DEMO_*` y `/login`), así que cualquiera puede llamar a la API como ella. Los límites están en `20261227000200_demo_account.sql` y se comprueban en `supabase/tests/demo.test.ts`.
+
+- **No puede** cambiar su contraseña, correo, nombre ni foto, vincular otra cuenta, añadir un segundo factor ni borrarse.
+- **No llega a otras personas:** no publica, comenta, da me gusta, sigue ni reporta. Tampoco usa la IA ni escribe en `error_logs`.
+- **Se reinicia** al entrar desde el botón, como mucho cada 30 minutos (`reset_demo_account`), y tiene un tope de filas.
+- Solo se activa por SQL (`profiles.is_demo`) y no puede ser administradora.
+
 ## Riesgos aceptados
 
+- **Cuenta de prueba compartida:** hasta el siguiente reinicio, una persona puede leer o borrar lo que escribió otra. También puede cerrar la sesión de todas con una llamada directa a la API.
+- **Lectura del Coven con la cuenta de prueba:** cualquiera lee las publicaciones y los perfiles públicos sin registrarse.
+- **Correo de la cuenta de prueba a la vista:** cualquiera puede pedir recuperaciones de contraseña para él y gastar el cupo de envíos.
 - **Marcar rituales sin cumplirlos:** la app confía en la persona. No añadas comprobaciones.
 - **Avatares en servidores ajenos:** ese servidor ve la IP de quien carga la imagen. Solo se exige `https` y no se envía la página de origen.
 - **IA en la capa gratuita de Google:** puede usar los textos para mejorar sus productos. Se avisa y se pide permiso. Solo vale para la demo local: antes de abrirla a usuarios hay que revisar la decisión D2 de [`plan-ia-gemini.md`](plan-ia-gemini.md).
