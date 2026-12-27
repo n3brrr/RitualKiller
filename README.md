@@ -4,90 +4,93 @@
 
 # RitualKiller
 
-**La disciplina no se promete. Se ritualiza.**
+**Discipline is not promised. It is ritualized.**
 
-Aplicación web _mobile-first_ para convertir hábitos en rituales medibles: rachas, esencia, rangos, objetivos, logros y una comunidad que sostiene la constancia.
+A mobile-first web app that turns habits into measurable rituals: streaks, essence, ranks, goals, achievements and a community that keeps you consistent.
 
 [![CI](https://github.com/n3brrr/RitualKiller/actions/workflows/ci.yml/badge.svg)](https://github.com/n3brrr/RitualKiller/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)](LICENSE)
 ![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 
-[Demo](https://ritualkiller.vercel.app/) · [Informar de un problema](https://github.com/n3brrr/RitualKiller/issues) · [Mejoras pendientes](features.md)
+[Demo](https://ritualkiller.vercel.app/) · [Report a problem](https://github.com/n3brrr/RitualKiller/issues) · [Backlog](features.md) · [Versión en español](README.es.md)
 
 </div>
 
 ---
 
-## Índice
+## Table of contents
 
-- [Descripción](#descripción)
-- [Funcionalidades](#funcionalidades)
-- [Arquitectura](#arquitectura)
-- [Puesta en marcha](#puesta-en-marcha)
-- [Configuración de Supabase](#configuración-de-supabase)
+- [Description](#description)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
+- [Supabase setup](#supabase-setup)
 - [Scripts](#scripts)
-- [Calidad y tests](#calidad-y-tests)
-- [Despliegue](#despliegue)
-- [Seguridad](#seguridad)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Contribuir](#contribuir)
-- [Autores](#autores)
+- [Quality and tests](#quality-and-tests)
+- [Deployment](#deployment)
+- [Security](#security)
+- [Project structure](#project-structure)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [Authors](#authors)
+- [License](#license)
 
-## Descripción
+## Description
 
-RitualKiller es una SPA en React y TypeScript que usa Supabase como backend (autenticación, Postgres, autorización con RLS y Edge Functions). No hay servidor propio: toda la lógica sensible —recompensas, rachas, logros, efectos de objetos, moderación— vive en funciones SQL del servidor, de modo que el cliente nunca decide valores que afecten a la economía del juego.
+RitualKiller is a React and TypeScript single-page app backed by Supabase (authentication, Postgres, row-level authorization and Edge Functions). It has no custom server: every sensitive rule (rewards, streaks, achievements, item effects, moderation) lives in SQL functions on the server, so the client never decides a value that affects the game economy.
 
-La interfaz está disponible en **español e inglés**, se adapta a móvil y escritorio y sigue pautas de accesibilidad WCAG 2.1 AA.
+The interface is available in **Spanish and English**, adapts to mobile and desktop, and aims for WCAG 2.1 AA accessibility. The project documents linked below are in Spanish.
 
-## Funcionalidades
+## Features
 
-| Área                 | Qué ofrece                                                                                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rituales**         | Rituales diarios o semanales, creación manual o desde una biblioteca de plantillas, edición y archivado sin perder el historial.                                       |
-| **Rachas y esencia** | Rachas calculadas desde el historial en la zona horaria del usuario (hoy o ayer), bonus por continuidad, esencia acumulada y rangos.                                   |
-| **Objetivos**        | Metas vinculadas a rituales con progreso calculado automáticamente entre su creación y la fecha objetivo.                                                              |
-| **Logros**           | Trece logros evaluados y concedidos por el servidor, con notificaciones in-app.                                                                                        |
-| **Mercado**          | Objetos consumibles (elixir de esencia, poción que protege la racha) y permanentes (amuleto cosmético, contrato que desbloquea rituales maestro).                      |
-| **Comunidad**        | Feed paginado (todos / siguiendo), likes, comentarios, seguimiento, perfiles públicos y reportes.                                                                      |
-| **Oráculo (IA)**     | Opcional y con consentimiento: sugerencias de rituales, alta rápida en lenguaje natural, plan para un objetivo y coach semanal. Siempre propone y la persona confirma. |
-| **Analíticas**       | Heatmap anual, calendario mensual, métricas de productividad y gráficos de 7/30/90 días con alternativa textual accesible.                                             |
-| **Datos**            | Exportación JSON/CSV del historial completo e importación transaccional e idempotente de copias de seguridad.                                                          |
-| **Administración**   | Métricas globales, moderación de reportes con contexto, borrado auditado de contenido, suspensiones temporales y registro de errores.                                  |
-| **Cuenta**           | Registro, recuperación de contraseña, cambio de contraseña con reautenticación y eliminación completa de la cuenta.                                                    |
+| Area                    | What it offers                                                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Rituals**             | Daily or weekly rituals, created by hand or from a template library, with editing and archiving that keep the history.                                 |
+| **Streaks and essence** | Streaks computed from the history in the user's time zone (today or yesterday), consistency bonuses, accumulated essence and ranks.                    |
+| **Goals**               | Targets linked to rituals, with progress counted automatically between their creation and the target date.                                             |
+| **Achievements**        | Evaluated and granted by the server, with in-app notifications.                                                                                        |
+| **Market**              | Consumables (an essence elixir, a potion that protects the streak) and permanent items (a cosmetic amulet, a contract that unlocks master rituals).    |
+| **Community**           | Paginated feed (everyone / following), likes, comments, follows, public profiles and reports.                                                          |
+| **Oracle (AI)**         | Optional and consent-based: ritual suggestions, quick add in natural language, a plan for a goal and a weekly coach. It proposes; the person confirms. |
+| **Analytics**           | Yearly heatmap, monthly calendar, productivity metrics and 7/30/90-day charts with an accessible text alternative.                                     |
+| **Data**                | JSON/CSV export of the full history, and transactional, idempotent import of backups.                                                                  |
+| **Administration**      | Global metrics, report moderation with context, audited content removal, temporary suspensions and an error log.                                       |
+| **Account**             | Sign-up, password recovery, password change with re-authentication and complete account deletion.                                                      |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph Cliente["Navegador · React 19 SPA"]
-    P[Páginas<br/>features/*] --> H[Hooks<br/>TanStack Query]
-    H --> S[Servicios<br/>services/*]
+  subgraph Client["Browser · React 19 SPA"]
+    P[Pages<br/>features/*] --> H[Hooks<br/>TanStack Query]
+    H --> S[Services<br/>services/*]
   end
   S -->|anon key + JWT| API[(Supabase API<br/>PostgREST)]
   S -->|JWT| EF[Edge Functions<br/>delete-account · ai-assist]
-  API --> DB[(Postgres<br/>RLS + funciones SQL)]
+  API --> DB[(Postgres<br/>RLS + SQL functions)]
   EF --> DB
   EF --> AUTH[Supabase Auth]
 ```
 
-- **Capas del cliente:** `features/<dominio>/pages` → `hooks/use*` (caché, invalidaciones y actualizaciones optimistas) → `services/*Service` (único punto que habla con Supabase y transforma filas en tipos de `src/types`).
-- **Lógica en el servidor:** las tablas que afectan a la economía (`inventory`, `active_buffs`, `ritual_logs`, `user_achievements`, `notifications`) solo se escriben mediante funciones `SECURITY DEFINER` como `complete_ritual`, `purchase_item`, `consume_item`, `save_goal` o `import_backup`.
-- **Vistas de lectura:** `rituals_with_streak`, `goals_with_progress`, `public_profiles` y `report_details` exponen datos calculados sin duplicar lógica en el cliente.
-- **i18n:** diccionarios tipados (`src/i18n/es.ts` es la fuente de las claves) con interpolación y plurales.
+- **Client layers:** `features/<domain>/pages` → `hooks/use*` (caching, invalidation and optimistic updates) → `services/*Service` (turns database rows into the types in `src/types`).
+- **Server-side rules:** the tables behind the economy (`inventory`, `active_buffs`, `ritual_logs`, `user_achievements`, `notifications`) are only written by `SECURITY DEFINER` functions such as `complete_ritual`, `purchase_item`, `consume_item`, `save_goal` or `import_backup`.
+- **Read views:** `rituals_with_streak`, `goals_with_progress`, `public_profiles` and `report_details` expose computed data without repeating the logic in the client.
+- **i18n:** typed dictionaries (`src/i18n/es.ts` is the source of the keys) with interpolation and plurals.
 
-## Puesta en marcha
+## Getting started
 
-### Requisitos
+### Requirements
 
-- Node.js 22 o superior
-- [pnpm](https://pnpm.io/) 12 (único gestor soportado)
-- Un proyecto de [Supabase](https://supabase.com/) y, para las funciones, la [Supabase CLI](https://supabase.com/docs/guides/cli)
-- Docker (opcional, solo para el despliegue en contenedor)
+- Node.js 22 or later
+- [pnpm](https://pnpm.io/) 12 (the only supported package manager)
+- A [Supabase](https://supabase.com/) project and, for the functions, the [Supabase CLI](https://supabase.com/docs/guides/cli)
+- Docker (optional, only for the container deployment)
 
-### Instalación
+### Installation
 
 ```bash
 git clone https://github.com/n3brrr/RitualKiller.git
@@ -96,65 +99,65 @@ pnpm install
 cp .env.example .env
 ```
 
-Rellena `.env`:
+Fill in `.env`:
 
-| Variable                 | Obligatoria | Descripción                                                                |
-| ------------------------ | ----------- | -------------------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`      | Sí          | URL del proyecto de Supabase.                                              |
-| `VITE_SUPABASE_ANON_KEY` | Sí          | Clave pública (`anon`). La autorización real la aplican RLS y el servidor. |
-| `VITE_AI_ENABLED`        | No          | `true` solo cuando `ai-assist` esté desplegada con sus secretos.           |
+| Variable                 | Required | Description                                                               |
+| ------------------------ | -------- | ------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`      | Yes      | URL of the Supabase project.                                              |
+| `VITE_SUPABASE_ANON_KEY` | Yes      | Public (`anon`) key. RLS and the server enforce the actual authorization. |
+| `VITE_AI_ENABLED`        | No       | `true` only once `ai-assist` is deployed with its secrets.                |
 
-Prepara la base de datos (ver la sección siguiente) y arranca el entorno de desarrollo:
+Without the first two the app renders, but signing in does not work. Prepare the database (next section) and start the development server:
 
 ```bash
 pnpm dev   # http://localhost:3000
 ```
 
-## Configuración de Supabase
+## Supabase setup
 
-1. **Migraciones:** aplica todos los archivos de `supabase/migrations/` en orden (`supabase db push` o el SQL Editor).
+1. **Migrations:** apply every file in `supabase/migrations/` in order (`supabase db push` or the SQL Editor).
 2. **Edge Functions:**
    ```bash
-   supabase functions deploy delete-account        # necesaria para eliminar cuentas
-   supabase functions deploy ai-assist             # opcional (IA con Gemini, ver supabase/README.md)
+   supabase functions deploy delete-account        # required to delete accounts
+   supabase functions deploy ai-assist             # optional (AI with Gemini, see supabase/README.md)
    ```
-3. **Auth (panel de Supabase):** longitud mínima de contraseña 8, _Leaked password protection_ y _Secure password change_ activados, y las URLs `https://<dominio>/auth/callback` y `https://<dominio>/reset-password` en las redirecciones permitidas.
-4. **Primer administrador:**
+3. **Auth (Supabase dashboard):** minimum password length 8, _Leaked password protection_ and _Secure password change_ enabled, and `https://<domain>/auth/callback` and `https://<domain>/reset-password` in the allowed redirect URLs.
+4. **First administrator:**
    ```sql
-   update public.profiles set is_admin = true where username = 'tu_usuario';
+   update public.profiles set is_admin = true where username = 'your_username';
    ```
 
-El detalle de cada migración y de las funciones está en [`supabase/README.md`](supabase/README.md).
+[`supabase/README.md`](supabase/README.md) describes each migration and function.
 
 ## Scripts
 
-| Comando               | Descripción                                                                                  |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| `pnpm dev`            | Servidor de desarrollo de Vite en `localhost:3000`.                                          |
-| `pnpm build`          | Build de producción en `dist/`.                                                              |
-| `pnpm preview`        | Sirve el build localmente.                                                                   |
-| `pnpm typecheck`      | Comprobación de tipos con `tsc --noEmit`.                                                    |
-| `pnpm lint`           | ESLint (incluye reglas de accesibilidad `jsx-a11y` y de React).                              |
-| `pnpm format`         | Formatea el repositorio con Prettier (`format:check` solo lo comprueba).                     |
-| `pnpm test`           | Tests del cliente con Vitest y Testing Library.                                              |
-| `pnpm test:db`        | Tests de migraciones, RLS y funciones SQL sobre Postgres en memoria (PGlite).                |
-| `pnpm test:functions` | Lógica de las Edge Functions (Vitest, sin Deno).                                             |
-| `pnpm test:e2e`       | Tests end-to-end con Playwright (escritorio y móvil) contra el build y un Supabase simulado. |
-| `pnpm analyze`        | Genera el informe del bundle en `reports/` (no se publica).                                  |
-| `pnpm verify`         | Ejecuta todo lo anterior, como la integración continua.                                      |
+| Command               | Description                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Vite development server on `localhost:3000`.                                            |
+| `pnpm build`          | Production build in `dist/`.                                                            |
+| `pnpm preview`        | Serves the build locally.                                                               |
+| `pnpm typecheck`      | Type checking with `tsc --noEmit`.                                                      |
+| `pnpm lint`           | ESLint, including the `jsx-a11y` accessibility rules and the React rules.               |
+| `pnpm format`         | Formats the repository with Prettier (`format:check` only checks it).                   |
+| `pnpm test`           | Client tests with Vitest and Testing Library.                                           |
+| `pnpm test:db`        | Migration, RLS and SQL function tests on in-memory Postgres (PGlite).                   |
+| `pnpm test:functions` | Edge Function logic (Vitest, no Deno needed).                                           |
+| `pnpm test:e2e`       | Playwright end-to-end tests (desktop and mobile) against the build and a fake Supabase. |
+| `pnpm analyze`        | Writes the bundle report to `reports/` (never published).                               |
+| `pnpm verify`         | Runs every check and the build, like continuous integration.                            |
 
-## Calidad y tests
+## Quality and tests
 
-- **Integración continua** (GitHub Actions): formato, tipos, lint, tests del cliente, de base de datos, de Edge Functions y end-to-end, y build en cada push y pull request.
-- **Tests de base de datos sin Docker:** `pnpm test:db` aplica todas las migraciones sobre [PGlite](https://pglite.dev/) con un _stub_ mínimo de Supabase y ejecuta las pruebas como los roles `anon` y `authenticated`. Reproducen los ataques conocidos (inventario o ventajas forjadas, logros autoconcedidos, fechas arbitrarias, publicaciones de sistema falsas…) y verifican que se rechazan.
-- **Tests del cliente:** utilidades de fechas y analítica, validación, exportación/importación, mapeo de errores, coherencia de los diccionarios de i18n y servicios.
-- **Accesibilidad:** etiquetas en todos los formularios, contraste AA, regiones _live_ para avisos, tablas alternativas a los gráficos y objetivos táctiles de 44 px.
+- **Continuous integration** (GitHub Actions): formatting, types, lint, client, database, Edge Function and end-to-end tests, and the build, on every pull request and on every push to `dev` and `master`.
+- **Database tests without Docker:** `pnpm test:db` applies every migration to [PGlite](https://pglite.dev/) with a minimal Supabase stub and runs the tests as the `anon` and `authenticated` roles. They reproduce known attacks (forged inventory or buffs, self-granted achievements, arbitrary dates, fake system posts) and check that they are rejected.
+- **Client tests:** date and analytics utilities, validation, export/import, error mapping, dictionary consistency and services.
+- **Accessibility:** labels on every form, AA contrast, live regions for notices, tables as an alternative to the charts and 44 px touch targets.
 
-## Despliegue
+## Deployment
 
 ### Vercel
 
-`vercel.json` configura el _fallback_ de la SPA, cabeceras de seguridad (CSP, HSTS, Permissions-Policy) y caché: `index.html` sin caché y `/assets/*` inmutable durante un año. Define `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el proyecto.
+`vercel.json` sets the SPA fallback, the security headers (CSP, HSTS, Permissions-Policy) and caching: `index.html` is always revalidated and `/assets/*` is immutable for a year. Define `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the project.
 
 ### Docker
 
@@ -162,57 +165,64 @@ El detalle de cada migración y de las funciones está en [`supabase/README.md`]
 docker compose up --build   # http://localhost:8080
 ```
 
-La imagen compila la app con Node 22 y la sirve con **nginx sin privilegios de root** (puerto 8080), sistema de ficheros de solo lectura, `HEALTHCHECK` en `/healthz` y las mismas cabeceras de seguridad que Vercel.
+The image builds the app with Node 22 and serves it with **unprivileged nginx** (port 8080), a read-only file system, a `HEALTHCHECK` on `/healthz` and the same security headers as Vercel.
 
-> Si usas un dominio propio para Supabase, añádelo a `connect-src` en `docker/security-headers.conf` y en `vercel.json`.
+> If Supabase uses a custom domain, add it to `connect-src` in both `docker/security-headers.conf` and `vercel.json`.
 
-## Seguridad
+## Security
 
-La autorización la imponen RLS y las funciones del servidor, no la pantalla: recompensas, fechas, rachas y logros se calculan en Postgres, y no hay claves privadas en el navegador. Qué se protege, cómo y qué riesgos se aceptan está en [`docs/SECURITY.md`](docs/SECURITY.md).
+RLS and server functions enforce authorization, not the screens: rewards, dates, streaks and achievements are computed in Postgres, and the browser holds no private keys. [`docs/SECURITY.md`](docs/SECURITY.md) explains what is protected, how, and which risks are accepted.
 
-¿Has encontrado una vulnerabilidad? Sigue [`SECURITY.md`](SECURITY.md) en lugar de abrir una incidencia pública.
+Found a vulnerability? Follow [`SECURITY.md`](SECURITY.md) instead of opening a public issue.
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 RitualKiller/
 ├── src/
-│   ├── components/        # UI compartida (ui/, layout/, rituales, social, analíticas…)
-│   ├── features/          # Páginas por dominio (auth, rituals, goals, social, admin…)
-│   ├── hooks/             # Hooks de datos (TanStack Query) y de UI
-│   ├── services/          # Acceso a Supabase y cliente de IA
-│   ├── lib/               # Cliente Supabase, errores, observabilidad, utilidades de carga
-│   ├── i18n/              # Diccionarios ES/EN, proveedor y helpers
-│   ├── data/              # Contenido estático (logros, biblioteca, iconos, citas)
-│   ├── utils/             # Fechas, analítica, validación, exportación/importación
-│   └── types/             # Tipos compartidos
+│   ├── components/        # Shared UI (ui/, layout/, rituals, social, analytics…)
+│   ├── features/          # Pages by domain (auth, rituals, goals, social, admin…)
+│   ├── hooks/             # Data hooks (TanStack Query) and UI hooks
+│   ├── services/          # Supabase access and the AI client
+│   ├── lib/               # Supabase client, errors, observability, loading helpers
+│   ├── i18n/              # ES/EN dictionaries, provider and helpers
+│   ├── data/              # Static content (achievements, library, icons, quotes)
+│   ├── utils/             # Dates, analytics, validation, export/import
+│   └── types/             # Shared types
 ├── supabase/
-│   ├── migrations/        # Esquema, RLS y funciones SQL (orden por fecha)
+│   ├── migrations/        # Schema, RLS and SQL functions (in date order)
 │   ├── functions/         # Edge Functions (Deno)
-│   └── tests/             # Tests de base de datos con PGlite
-├── docker/                # nginx y cabeceras de seguridad
-├── public/                # Recursos estáticos
-├── features.md            # Mejoras y funciones propuestas, con su estado
-└── .github/workflows/     # Integración continua
+│   └── tests/             # Database tests with PGlite
+├── e2e/                   # Playwright tests and the fake Supabase
+├── docker/                # nginx and security headers
+├── docs/                  # Product, design and security documents
+└── .github/workflows/     # Continuous integration
 ```
 
-## Contribuir
+## Documentation
 
-1. Crea una rama desde `master` (`feat/...`, `fix/...`).
-2. Sigue la arquitectura por capas: la lógica que afecte a datos o seguridad va en una **nueva migración** con su test en `supabase/tests/`.
-3. Todo texto visible pasa por i18n (`t` / `tn`) en ambos idiomas.
-4. Usa [Conventional Commits](https://www.conventionalcommits.org/) con ámbito, por ejemplo `fix(social): ...`.
-5. Ejecuta `pnpm verify` antes de abrir la pull request.
+All of it is in Spanish.
 
-## Autores
+- [`docs/PRODUCT.md`](docs/PRODUCT.md): what the product does, its rules and its vocabulary.
+- [`docs/DESIGN.md`](docs/DESIGN.md): how screens look and behave.
+- [`docs/SECURITY.md`](docs/SECURITY.md): threats, defenses and accepted risks.
+- [`features.md`](features.md): proposed improvements and their status.
 
-Proyecto de Trabajo de Fin de Grado desarrollado por:
+## Contributing
 
-- **Rubén Torres** — [@n3brrr](https://github.com/n3brrr)
-- **Jesús Domínguez** — [@JesusDI04](https://github.com/JesusDI04)
+1. Branch from `dev` (`feat/...`, `fix/...`) and open the pull request against `dev`.
+2. Follow the layers: logic that affects data or security goes in a **new migration** with its test in `supabase/tests/`.
+3. Every visible text goes through i18n (`t` / `tn`) in both languages.
+4. Use [Conventional Commits](https://www.conventionalcommits.org/) with a scope, for example `fix(social): ...`.
+5. Run `pnpm verify` before opening the pull request.
 
-<div align="center">
+## Authors
 
-Si el proyecto te resulta útil, deja una ⭐ en el repositorio.
+Final degree project (TFG) by:
 
-</div>
+- **Rubén Torres**: [@n3brrr](https://github.com/n3brrr)
+- **Jesús Domínguez**: [@JesusDI04](https://github.com/JesusDI04)
+
+## License
+
+[MIT](LICENSE).

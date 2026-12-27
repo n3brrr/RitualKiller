@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import { Skull } from 'lucide-react'
+import { DemoAccess } from '@/features/auth/components/DemoAccess'
 import { useAuth } from '@/features/auth/useAuth'
 import {
   requestPasswordReset,
+  signInToDemo,
   signInWithEmail,
   signUpWithEmail,
 } from '@/services/authService'
@@ -31,7 +34,8 @@ interface LoginLocationState {
 
 export default function LoginPage() {
   const { session, loading } = useAuth()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const queryClient = useQueryClient()
   const navigate = useNavigate()
   const location = useLocation()
   const initialError = (location.state as LoginLocationState | null)?.authError
@@ -105,6 +109,21 @@ export default function LoginPage() {
       }
     } catch (authError) {
       setError(errorMessage(authError, t))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleDemo = async () => {
+    setError(null)
+    setMessage(null)
+    setBusy(true)
+    try {
+      await signInToDemo(locale)
+      // The app opens as soon as there is a session, before the data is ready.
+      await queryClient.invalidateQueries()
+    } catch (demoError) {
+      setError(errorMessage(demoError, t))
     } finally {
       setBusy(false)
     }
@@ -218,6 +237,10 @@ export default function LoginPage() {
             )}
           </div>
         </Card>
+
+        {mode === 'login' && (
+          <DemoAccess busy={busy} onEnter={() => void handleDemo()} />
+        )}
 
         <Link
           to="/"

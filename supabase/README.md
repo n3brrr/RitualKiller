@@ -25,6 +25,7 @@ Supabase (`supabase db push`) o pegando los archivos en el SQL Editor:
 | `20261224000300_ai_call_limits.sql`                   | El tope global de IA cuenta todas las llamadas a Google (`ai_daily_calls`), también las fallidas; máximo de fallos diarios por usuario.                                           |
 | `20261224000400_rate_limit_events.sql`                | Los límites contra el spam cuentan eventos que el usuario no puede borrar; la poción ignora el historial importado.                                                               |
 | `20261224000500_ai_consent_withdrawal.sql`            | Retirar el permiso de IA borra los informes semanales; no se guardan informes sin permiso.                                                                                        |
+| `20261227000100_error_alerts.sql`                     | Avisa a los administradores de los errores nuevos (`error_alerts`) y limita cuántos puede registrar cada persona.                                                                 |
 
 Las migraciones nuevas adaptan los datos existentes: rellenan los perfiles o
 ajustes que falten, evalúan los logros ya conseguidos, migran los objetivos al nuevo
@@ -36,6 +37,36 @@ duplicados, avatares no `https`). Cada archivo debe aplicarse una sola vez.
 `pnpm test:db` aplica todas las migraciones sobre un Postgres en memoria (PGlite,
 sin Docker) con un _stub_ mínimo de Supabase (`tests/support/supabase-stub.sql`) y
 ejecuta los tests de `supabase/tests/` como los roles `anon` y `authenticated`.
+
+## Cuenta de prueba (opcional)
+
+`20261227000200_demo_account.sql` añade `profiles.is_demo`: bloquea las credenciales de esa cuenta, la aísla de las demás personas, limita sus filas y permite reiniciarla.
+
+**El orden importa:** si las variables llegan a la web antes de marcar la cuenta, publicas una cuenta normal que cualquiera puede quedarse.
+
+1. Aplica `20261227000200_demo_account.sql`.
+2. En Authentication → Users → Add user, crea el usuario con el correo confirmado. Usa un buzón tuyo (ahí llegan los correos de recuperación) y una contraseña que no uses en otro sitio.
+3. En el SQL Editor, ponle nombre y márcala:
+
+   ```sql
+   update public.profiles set username = 'cuenta_de_prueba', is_demo = true
+   where id = (select id from auth.users where email = 'el-correo@example.com');
+   ```
+
+4. Comprueba que está protegida: entra con ella y, en la consola del navegador o con `curl`, intenta cambiar la contraseña (`PUT /auth/v1/user`). Tiene que fallar con `demo_account`.
+5. Define `VITE_DEMO_EMAIL` y `VITE_DEMO_PASSWORD` y vuelve a desplegar la web.
+
+Si activas las _passkeys_ de Supabase Auth después de aplicar la migración, comprueba antes que la cuenta de prueba no puede registrar una.
+
+**Para retirarla o cambiar su contraseña**, bórrala y crea otra. Nunca la dejes con `is_demo = false`: su contraseña ya la conoce cualquiera. Las dos sentencias van en la misma transacción:
+
+```sql
+begin;
+update public.profiles set is_demo = false
+where id = (select id from auth.users where email = 'el-correo@example.com');
+delete from auth.users where email = 'el-correo@example.com';
+commit;
+```
 
 ## Edge Functions
 

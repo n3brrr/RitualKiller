@@ -22,6 +22,8 @@ interface ErrorLike {
 const DB_MESSAGES: Record<string, TranslationKey> = {
   binding_contract_required: 'errors.bindingContract',
   rate_limited: 'errors.rateLimited',
+  demo_account: 'demo.blocked',
+  demo_limit: 'demo.limit',
   invalid_timezone: 'errors.invalidTimezone',
   invalid_goal: 'goals.titleRequired',
   invalid_ritual: 'errors.invalidRitual',
@@ -72,7 +74,11 @@ export function errorKey(error: unknown): TranslationKey {
     return 'errors.forbidden'
   }
   if (status === 429) return 'errors.rateLimited'
-  if (name === 'TypeError' && /fetch|network/i.test(text))
+  // supabase-js returns failed requests as { message: 'TypeError: ...' }.
+  if (
+    (name === 'TypeError' || text.startsWith('TypeError:')) &&
+    /fetch|network|load failed/i.test(text)
+  )
     return 'errors.network'
   if (/Invalid login credentials/i.test(text))
     return 'errors.invalidCredentials'

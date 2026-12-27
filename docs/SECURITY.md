@@ -2,7 +2,7 @@
 
 Lo peor que puede pasar: que alguien lea o cambie datos de otra persona, o que se convierta en administrador.
 
-Para avisar de una vulnerabilidad, sigue [`SECURITY.md`](../SECURITY.md). Este documento explica qué se protege y cómo.
+Para avisar de una vulnerabilidad, sigue [`SECURITY.md`](../SECURITY.md). Este documento explica qué se protege y cómo; [`guia-seguridad-web.md`](guia-seguridad-web.md) explica los conceptos con ejemplos.
 
 ## Qué protegemos
 
@@ -39,7 +39,7 @@ Las migraciones están en `supabase/migrations/` y los tests en `supabase/tests/
 | Falsear rachas con una copia                    | El historial importado no cuenta (`compute_streak`)                                                                         | `hardening.test.ts`                          |
 | Agotar la IA                                    | `ai_reserve`, solo para `service_role`, con topes fijos; el global cuenta todas las llamadas a Google, también las fallidas | `ai.test.ts`                                 |
 | Órdenes ocultas en el texto para la IA          | Texto delimitado y salida validada (`supabase/functions/_shared/`)                                                          | `supabase/functions/_shared/aiGuard.test.ts` |
-| Scripts o marcos ajenos                         | CSP en `vercel.json` y `docker/security-headers.conf`: se cambian los dos a la vez                                          | Ninguno                                      |
+| Scripts o marcos ajenos                         | CSP en `vercel.json` y `docker/security-headers.conf`: se cambian los dos a la vez                                          | `src/test/securityHeaders.test.ts`           |
 | Borrar la cuenta de otro                        | `delete-account` usa el usuario del token, no el cuerpo                                                                     | Ninguno                                      |
 
 Además:
@@ -47,13 +47,26 @@ Además:
 - **Cuenta:** contraseña de 8 caracteres como mínimo, y hay que repetirla para cambiarla.
 - **IA:** el permiso se puede retirar siempre, y al hacerlo se borran los informes semanales. No se guarda el texto enviado ni las respuestas, salvo ese informe. Un administrador puede apagarla para todos (`ai_config.enabled`); `VITE_AI_ENABLED` solo oculta la interfaz.
 - **Moderación:** borrar contenido, suspender y cambiar la IA desde el panel queda en `moderation_actions`.
-- **Errores del cliente:** `error_logs` tiene límites de tamaño, y la app limita cuántos envía.
+- **Errores:** `error_logs` tiene límites de tamaño y de 60 por persona y hora. Un error nuevo avisa a los administradores en la campana (`error_alerts`). Nadie puede silenciar un aviso del servidor escribiendo antes el mismo texto, y cada persona puede provocar dos avisos por hora como mucho, con un tope común de diez para los errores del navegador (`supabase/tests/error-alerts.test.ts`). No se registran los errores sin sesión iniciada.
+
+## Cuenta de prueba
+
+Su contraseña es pública (`VITE_DEMO_*` y `/login`), así que cualquiera puede llamar a la API como ella. Los límites están en `20261227000200_demo_account.sql` y se comprueban en `supabase/tests/demo.test.ts`.
+
+- **No puede** cambiar su contraseña, correo, nombre ni foto, vincular otra cuenta, añadir un segundo factor ni borrarse.
+- **No llega a otras personas:** no publica, comenta, da me gusta, sigue ni reporta. Tampoco usa la IA ni escribe en `error_logs`.
+- **Se reinicia** al entrar desde el botón, como mucho cada 30 minutos (`reset_demo_account`), y tiene un tope de filas.
+- Solo se activa por SQL (`profiles.is_demo`) y no puede ser administradora.
 
 ## Riesgos aceptados
 
+- **Cuenta de prueba compartida:** hasta el siguiente reinicio, una persona puede leer o borrar lo que escribió otra. También puede cerrar la sesión de todas con una llamada directa a la API.
+- **Lectura del Coven con la cuenta de prueba:** cualquiera lee las publicaciones y los perfiles públicos sin registrarse.
+- **Correo de la cuenta de prueba a la vista:** cualquiera puede pedir recuperaciones de contraseña para él y gastar el cupo de envíos.
 - **Marcar rituales sin cumplirlos:** la app confía en la persona. No añadas comprobaciones.
 - **Avatares en servidores ajenos:** ese servidor ve la IP de quien carga la imagen. Solo se exige `https` y no se envía la página de origen.
 - **IA en la capa gratuita de Google:** puede usar los textos para mejorar sus productos. Se avisa y se pide permiso. Solo vale para la demo local: antes de abrirla a usuarios hay que revisar la decisión D2 de [`plan-ia-gemini.md`](plan-ia-gemini.md).
+- **Avisos de errores del navegador:** varias cuentas a la vez pueden gastar el tope común y retrasar los avisos reales. Los del servidor no dependen de ese tope.
 
 ## Decidido y sin construir
 

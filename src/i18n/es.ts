@@ -67,6 +67,19 @@ export const es = {
   'auth.forgot': 'He olvidado mi contraseña',
   'auth.noAccount': '¿No tienes cuenta? Regístrate',
   'auth.hasAccount': '¿Ya tienes cuenta? Entra',
+  'demo.title': 'Cuenta de prueba',
+  'demo.loginHint':
+    'Entra sin registrarte. Es la misma para todo el mundo y sus datos se borran a menudo: no escribas nada personal.',
+  'demo.enter': 'Entrar con la cuenta de prueba',
+  'demo.settings':
+    'Estás en la cuenta de prueba, que comparte más gente. No se puede cambiar su nombre ni su contraseña, ni borrarla.',
+  'demo.social':
+    'Con la cuenta de prueba puedes leer el Coven, pero no publicar, comentar, dar me gusta ni seguir a nadie.',
+  'demo.blocked': 'Eso no se puede hacer con la cuenta de prueba.',
+  'demo.limit':
+    'La cuenta de prueba ya tiene demasiados datos. Borra algo antes de añadir más.',
+  'demo.oracle':
+    'El Oráculo no está disponible en la cuenta de prueba. Crea una cuenta para usarlo.',
   'auth.logout': 'Cerrar sesión',
   'auth.welcomeBack': 'Bienvenido de nuevo',
   'auth.createAccount': 'Inicia tu camino',
@@ -390,6 +403,11 @@ export const es = {
   'notifications.commentMessage': '{name} ha comentado tu publicación.',
   'notifications.followTitle': 'Nuevo seguidor',
   'notifications.followMessage': '{name} ha empezado a seguirte.',
+  'notifications.errorAlertTitle': 'Error nuevo en la app',
+  'notifications.errorAlertClient':
+    'Le ha fallado a una persona. Mira los últimos errores en Admin.',
+  'notifications.errorAlertServer':
+    'Lo ha avisado el servidor. Mira los últimos errores en Admin.',
   'notifications.reminderMessage': 'Aún te quedan rituales por completar hoy.',
   'settings.backupTooLarge':
     'El archivo es demasiado grande (máximo 2 MB, 200 rituales y 20.000 registros).',

@@ -1,18 +1,22 @@
 # syntax=docker/dockerfile:1
-FROM node:22.22-alpine AS build
+FROM node:22.24-alpine AS build
 WORKDIR /app
 # Corepack cannot unpack pnpm 12 (no bin/pnpm.cjs), so install it with npm.
 # Keep the version in sync with "packageManager" in package.json.
-RUN npm install -g pnpm@12.6.0
+RUN npm install -g pnpm@12.19.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
 ARG VITE_AI_ENABLED=false
+ARG VITE_DEMO_EMAIL
+ARG VITE_DEMO_PASSWORD
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
 ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
 ENV VITE_AI_ENABLED=$VITE_AI_ENABLED
+ENV VITE_DEMO_EMAIL=$VITE_DEMO_EMAIL
+ENV VITE_DEMO_PASSWORD=$VITE_DEMO_PASSWORD
 RUN pnpm build
 
 # Runs as an unprivileged user (no root inside the container).

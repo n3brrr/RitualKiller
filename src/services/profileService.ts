@@ -15,6 +15,7 @@ interface ProfileRow {
   locale: string
   created_at: string
   suspended_until: string | null
+  is_demo?: boolean
 }
 
 interface PublicProfileRow {
@@ -105,6 +106,7 @@ export const profileService = {
       isAdmin: profile.is_admin,
       active_buffs: activeBuffs,
       suspendedUntil: profile.suspended_until ?? null,
+      isDemo: profile.is_demo ?? false,
     }
   },
 
