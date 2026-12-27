@@ -46,19 +46,19 @@ La interfaz está disponible en **español e inglés**, se adapta a móvil y esc
 
 ## Funcionalidades
 
-| Área                 | Qué ofrece                                                                                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rituales**         | Rituales diarios o semanales, creación manual o desde una biblioteca de plantillas, edición y archivado sin perder el historial.                                       |
-| **Rachas y esencia** | Rachas calculadas desde el historial en la zona horaria del usuario (hoy o ayer), bonus por continuidad, esencia acumulada y rangos.                                   |
-| **Objetivos**        | Metas vinculadas a rituales con progreso calculado automáticamente entre su creación y la fecha objetivo.                                                              |
-| **Logros**           | Trece logros evaluados y concedidos por el servidor, con notificaciones in-app.                                                                                        |
-| **Mercado**          | Objetos consumibles (elixir de esencia, poción que protege la racha) y permanentes (amuleto cosmético, contrato que desbloquea rituales maestro).                      |
-| **Comunidad**        | Feed paginado (todos / siguiendo), likes, comentarios, seguimiento, perfiles públicos y reportes.                                                                      |
-| **Oráculo (IA)**     | Opcional y con consentimiento: sugerencias de rituales, alta rápida en lenguaje natural, plan para un objetivo y coach semanal. Siempre propone y la persona confirma. |
-| **Analíticas**       | Heatmap anual, calendario mensual, métricas de productividad y gráficos de 7/30/90 días con alternativa textual accesible.                                             |
-| **Datos**            | Exportación JSON/CSV del historial completo e importación transaccional e idempotente de copias de seguridad.                                                          |
-| **Administración**   | Métricas globales, moderación de reportes con contexto, borrado auditado de contenido, suspensiones temporales y registro de errores.                                  |
-| **Cuenta**           | Registro, recuperación de contraseña, cambio de contraseña con reautenticación y eliminación completa de la cuenta.                                                    |
+| Área                 | Qué ofrece                                                                                                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Rituales**         | Rituales diarios o semanales, creación manual o desde una biblioteca de plantillas, edición y archivado sin perder el historial.                                                                       |
+| **Rachas y esencia** | Rachas calculadas desde el historial en la zona horaria del usuario (hoy o ayer), bonus por continuidad, esencia acumulada y rangos.                                                                   |
+| **Objetivos**        | Metas vinculadas a rituales con progreso calculado automáticamente entre su creación y la fecha objetivo.                                                                                              |
+| **Logros**           | Trece logros evaluados y concedidos por el servidor, con notificaciones in-app.                                                                                                                        |
+| **Mercado**          | Objetos consumibles (elixir de esencia, poción que protege la racha) y permanentes (amuleto cosmético, contrato que desbloquea rituales maestro).                                                      |
+| **Comunidad**        | Feed paginado (todos / siguiendo), likes, comentarios, seguimiento, perfiles públicos y reportes.                                                                                                      |
+| **Oráculo (IA)**     | Opcional y con consentimiento: sugerencias de rituales, alta rápida en lenguaje natural, plan para un objetivo y coach semanal. Siempre propone y la persona confirma.                                 |
+| **Analíticas**       | Heatmap anual, calendario mensual, métricas de productividad y gráficos de 7/30/90 días con alternativa textual accesible.                                                                             |
+| **Datos**            | Exportación JSON/CSV del historial completo e importación transaccional e idempotente de copias de seguridad.                                                                                          |
+| **Administración**   | Métricas globales, moderación de reportes con contexto, borrado auditado de contenido, suspensiones temporales, registro de errores y avisos de los errores nuevos.                                    |
+| **Cuenta**           | Registro, recuperación de contraseña, cambio de contraseña con reautenticación y eliminación completa de la cuenta. Opcionalmente, una cuenta de prueba compartida para probar la app sin registrarse. |
 
 ## Arquitectura
 
@@ -100,11 +100,12 @@ cp .env.example .env
 
 Rellena `.env`:
 
-| Variable                 | Obligatoria | Descripción                                                                |
-| ------------------------ | ----------- | -------------------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`      | Sí          | URL del proyecto de Supabase.                                              |
-| `VITE_SUPABASE_ANON_KEY` | Sí          | Clave pública (`anon`). La autorización real la aplican RLS y el servidor. |
-| `VITE_AI_ENABLED`        | No          | `true` solo cuando `ai-assist` esté desplegada con sus secretos.           |
+| Variable                                | Obligatoria | Descripción                                                                                                                                 |
+| --------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`                     | Sí          | URL del proyecto de Supabase.                                                                                                               |
+| `VITE_SUPABASE_ANON_KEY`                | Sí          | Clave pública (`anon`). La autorización real la aplican RLS y el servidor.                                                                  |
+| `VITE_AI_ENABLED`                       | No          | `true` solo cuando `ai-assist` esté desplegada con sus secretos.                                                                            |
+| `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` | No          | Cuenta de prueba compartida que se enseña en `/login`. Cualquiera ve la contraseña: prepara antes la cuenta como dice `supabase/README.md`. |
 
 Prepara la base de datos (ver la sección siguiente) y arranca el entorno de desarrollo:
 
@@ -185,13 +186,14 @@ RitualKiller/
 │   ├── services/          # Acceso a Supabase y cliente de IA
 │   ├── lib/               # Cliente Supabase, errores, observabilidad, utilidades de carga
 │   ├── i18n/              # Diccionarios ES/EN, proveedor y helpers
-│   ├── data/              # Contenido estático (logros, biblioteca, iconos, citas)
+│   ├── data/              # Contenido estático (logros, biblioteca, iconos, dificultad)
 │   ├── utils/             # Fechas, analítica, validación, exportación/importación
 │   └── types/             # Tipos compartidos
 ├── supabase/
 │   ├── migrations/        # Esquema, RLS y funciones SQL (orden por fecha)
 │   ├── functions/         # Edge Functions (Deno)
 │   └── tests/             # Tests de base de datos con PGlite
+├── e2e/                   # Tests de Playwright y el Supabase simulado
 ├── docker/                # nginx y cabeceras de seguridad
 ├── public/                # Recursos estáticos
 ├── features.md            # Mejoras y funciones propuestas, con su estado

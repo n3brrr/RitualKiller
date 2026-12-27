@@ -1,6 +1,6 @@
 # Propuestas de mejora y nuevas funcionalidades
 
-Revisión del código de RitualKiller (2026-11-17). Cada punto indica qué es, qué parte del código afecta y por qué sería valioso.
+Revisión del código de RitualKiller (2026-11-17), con los estados al día a 2026-12-27. Cada punto indica qué es, qué parte del código afecta y por qué sería valioso.
 
 Estado: `[ ]` pendiente · `[x]` hecho.
 
@@ -30,7 +30,7 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 - [ ] **Tipos de objetivo distintos de "N compleciones"**: racha de X días, porcentaje de cumplimiento en un periodo o hitos intermedios. _Afecta:_ `goals_with_progress`, `save_goal`, `GoalsPage.tsx`. _Valor:_ contar compleciones no refleja objetivos como "no fallar en 30 días".
 - [ ] **Sugerir `target_value`** a partir de los rituales vinculados, su frecuencia y los días restantes. _Afecta:_ `GoalsPage.tsx`, `utils/validation.ts`. _Valor:_ evita metas imposibles que el usuario calcula mal a mano.
-- [ ] **Notificaciones de objetivo cumplido o vencido**, y archivado de objetivos terminados. _Afecta:_ `save_goal`/triggers, `utils/notificationText.ts`, `GoalsPage.tsx`. _Valor:_ cierra el ciclo del objetivo. Hoy solo existen los tipos `achievement` y `reminder`.
+- [ ] **Notificaciones de objetivo cumplido o vencido**, y archivado de objetivos terminados. _Afecta:_ `save_goal`/triggers, `utils/notificationText.ts`, `GoalsPage.tsx`. _Valor:_ cierra el ciclo del objetivo. Hoy hay avisos de logros, recordatorios, interacciones sociales y errores (para administradores), pero ninguno de objetivos.
 
 ## 4. Gamificación: rangos, logros, tienda e inventario
 
@@ -51,7 +51,7 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 ## 6. Notificaciones y recordatorios
 
-- [ ] **Recordatorios reales** con Web Push o email, programados con `pg_cron`. _Afecta:_ `ensure_ritual_reminder` (hoy solo se ejecuta al montar `AppLayout`), `notificationService.ts`, Edge Function nueva. _Valor:_ el recordatorio hace falta justo cuando el usuario no ha entrado en la app.
+- [ ] **Recordatorios reales** con Web Push o email, programados con `pg_cron`. _Afecta:_ `ensure_ritual_reminder` (hoy solo se ejecuta al abrir la app, en `hooks/useAccountSync.ts`), `notificationService.ts`, Edge Function nueva. _Valor:_ el recordatorio hace falta justo cuando el usuario no ha entrado en la app.
 - [ ] **Hora de recordatorio por ritual**, además de la global de `user_settings.reminder_time`. _Afecta:_ `rituals`, `ensure_ritual_reminder`, `SettingsPage.tsx`. _Valor:_ no todos los hábitos ocurren a la misma hora.
 - [ ] **Retención y paginación de notificaciones.** _(Hecha solo la paginación con "Cargar más"; falta la limpieza con `pg_cron`, ver pendientes.)_ Hoy `list` usa `limit(50)` y nunca se limpian. _Afecta:_ `notificationService.ts`, nueva limpieza con `pg_cron`, `NotificationsPage.tsx`. _Valor:_ la tabla crece sin control y el listado se corta sin paginar.
 
@@ -76,10 +76,10 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 ## 10. Calidad, tests y DevOps
 
-- [ ] **Tests de componentes y páginas** con Testing Library para `HabitsPage`, `GoalsPage` y `SettingsPage`. _Afecta:_ `src/features/*/pages`, `src/test`. _Valor:_ hoy no hay ningún test de página.
-- [ ] **Tests E2E con Playwright** de los flujos críticos (registro, crear ritual, completar, comprar). _Afecta:_ nueva carpeta `e2e/`, `ci.yml`. _Valor:_ detecta regresiones de extremo a extremo.
+- [ ] **Tests de componentes y páginas** con Testing Library para `HabitsPage`, `GoalsPage` y `SettingsPage`. _Afecta:_ `src/features/*/pages`, `src/test`. _Valor:_ hoy solo tienen test de página la portada, el Altar y el Oráculo.
+- [ ] **Tests E2E con Playwright** de los flujos críticos (registro, crear ritual, completar, comprar). _(Playwright ya corre en CI y cubre la IA, las analíticas, la cuenta de prueba y la accesibilidad de tres pantallas; faltan estos flujos.)_ _Afecta:_ `e2e/`. _Valor:_ detecta regresiones de extremo a extremo.
 - [ ] **Tests de las Edge Functions** con `deno test`. _Afecta:_ `supabase/functions/*`, `ci.yml`. _Valor:_ hoy `delete-account` no tiene tests (`ai-assist` ya tiene los suyos con `pnpm test:functions`, sin Deno).
-- [ ] **Umbral de cobertura y chequeo de accesibilidad automático** (axe o Lighthouse CI) en `ci.yml`. _Afecta:_ `vitest.config.ts`, `ci.yml`. _Valor:_ respalda la promesa de WCAG 2.1 AA del README.
+- [ ] **Umbral de cobertura y chequeo de accesibilidad automático** en todas las pantallas. _(axe ya revisa Oráculo, Ajustes y Admin en `e2e/accessibility.spec.ts`.)_ _Afecta:_ `vitest.config.ts`, `e2e/accessibility.spec.ts`. _Valor:_ respalda la promesa de WCAG 2.1 AA del README.
 
 ## 11. PWA, accesibilidad e i18n
 
@@ -113,23 +113,11 @@ Los hallazgos de la auditoría anterior (SEC-, COD-, UX-) se han retirado de est
 
 ---
 
-## Prioridad recomendada
-
-1. Calcular el rango con `lifetime_essence` (sección 4).
-2. Permitir marcar "ayer" desde la interfaz (sección 1).
-3. Corregir la etiqueta "Mejor racha" (sección 2).
-4. Ver y restaurar rituales archivados (sección 1).
-5. Notificaciones sociales (sección 5).
-6. Reescribir `compute_streak` y reducir las invalidaciones tras cada check (sección 9).
-7. Conectar las sugerencias de IA (sección 12, primeros dos puntos). _(Hecho.)_
-
----
-
 ## Pendiente de decisión (no implementado en esta iteración)
 
 No se han asumido interpretaciones. Estos puntos quedan a la espera de respuesta:
 
-- **Excluidos por petición expresa (sin tests por ahora):** toda la sección 10 (tests de componentes, E2E, Edge Functions, cobertura/axe).
+- **Tests que faltan (sección 10):** quedaron fuera de aquella iteración por petición expresa. Desde entonces se ha añadido una parte de los E2E y de axe.
 - **Dependen de servicios o configuración externa que hay que elegir:** OAuth/magic link/MFA (proveedores y panel de Auth), Web Push o email y `pg_cron` (recordatorios, retención de notificaciones), Supabase Storage para avatares, PWA/service worker y cola sin conexión, Supabase Realtime, tipos generados (`supabase gen types` necesita CLI y proyecto enlazado).
 - **IA (sección 12):** antes de abrirla a usuarios del EEE hay que activar la facturación de Gemini con un tope bajo o cambiar de proveedor (ver `docs/plan-ia-gemini.md`).
 - **Cambios de modelo de datos con varias lecturas posibles:** frecuencias flexibles ("N veces por semana" frente a días concretos), rituales cuantitativos, notas al completar, orden manual/etiquetas/momento del día, modo vacaciones, tipos de objetivo nuevos, sugerencia de `target_value`, notificaciones de objetivo vencido (necesita tarea programada), retos temporales, compañero de rendición de cuentas, clasificación entre seguidos, bloqueo/silencio de usuarios.

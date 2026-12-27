@@ -22,7 +22,7 @@ pnpm test:e2e            # Playwright (desktop + mobile) against the production 
 pnpm verify              # format:check + typecheck + lint + test + test:db + test:functions + test:e2e + build
 ```
 
-Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (optional `VITE_AI_ENABLED`, default `false`). Without them the app renders but authenticated features fail (`isSupabaseConfigured` in `src/lib/supabase.ts`).
+Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (optional: `VITE_AI_ENABLED`, default `false`, and `VITE_DEMO_EMAIL` / `VITE_DEMO_PASSWORD`; follow "Cuenta de prueba" in `supabase/README.md` before setting them). Without them the app renders but authenticated features fail (`isSupabaseConfigured` in `src/lib/supabase.ts`).
 
 ## Architecture
 
@@ -35,7 +35,7 @@ Client-only React 19 + TypeScript SPA (Vite, Tailwind 4 with the theme in `src/s
 
 **Database logic lives in SQL** (`supabase/migrations/`, applied in timestamp order; add a new migration file, never edit applied ones). The client cannot write `inventory`, `active_buffs`, `ritual_logs`, `user_achievements` or `notifications`: those are written by `SECURITY DEFINER` functions (`complete_ritual`, `undo_ritual`, `purchase_item`, `consume_item`, `save_goal`, `import_backup`, `admin_*`, `ensure_ritual_reminder`). Rewards, the today/yesterday completion window (user time zone in `user_settings.timezone`), streaks (`rituals_with_streak`), achievements (`evaluate_achievements` triggers), stats (`my_stats`) and goal progress (`goals_with_progress`) are computed server-side. Triggers that distinguish API writes use `is_api_role()` and must be `SECURITY INVOKER`. Other users are read through `public_profiles` / `get_public_profile`. Functions are not executable by `anon` by default: grant new RPCs to `authenticated` explicitly. Every security/gameplay change needs a test in `supabase/tests/`.
 
-**Errors:** show errors with `errorMessage(error, t)` from `src/lib/errors.ts` (maps SQL exceptions, Postgres and Auth codes to translation keys; throw `AppError(key)` from our code). Quick actions report through `useToast()`. Client errors go to `error_logs` via `src/lib/observability.ts` (throttled).
+**Errors:** show errors with `errorMessage(error, t)` from `src/lib/errors.ts` (maps SQL exceptions, Postgres and Auth codes to translation keys; throw `AppError(key)` from our code). Quick actions report through `useToast()`. Client errors go to `error_logs` via `src/lib/observability.ts` (throttled); the server caps them per user and notifies admins about new ones (`error_alerts`).
 
 **i18n:** dictionaries in `src/i18n/es.ts` (source of `TranslationKey`) and `src/i18n/en.ts` (`Record<TranslationKey, string>`, so every key must exist in both). Use `t(key, params)` with `{placeholders}` and `tn(key, count)` for plurals (`<key>.one` / `<key>.other`); never concatenate translated fragments. Notifications from the server carry `type` + `data` and are translated by `utils/notificationText.ts`. The provider lives in `src/i18n/I18nProvider.tsx`.
 
