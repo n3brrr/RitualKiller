@@ -1,6 +1,6 @@
 # Diagnóstico de la web
 
-Se revisa página a página. Aquí solo hay diagnóstico: ningún cambio de código está hecho ni aprobado.
+Se revisa página a página. Aquí solo hay diagnóstico. Qué se ha aprobado y quién lo hace está en [`rediseno-landing.md`](rediseno-landing.md).
 
 | Página                 | Estado                                |
 | ---------------------- | ------------------------------------- |
