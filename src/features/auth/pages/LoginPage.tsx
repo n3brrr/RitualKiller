@@ -95,7 +95,10 @@ export default function LoginPage() {
     if (mode === 'signup') {
       const result = validateUsername(username)
       if (!result.valid)
-        errors.username = result.messageKey ?? 'auth.invalidUsername'
+        errors.username =
+          result.messageKey === 'validation.usernameLength'
+            ? 'auth.usernameLength'
+            : (result.messageKey ?? 'auth.invalidUsername')
     }
     if (!validateEmail(email)) errors.email = 'auth.invalidEmail'
     if (mode !== 'reset') {
@@ -278,26 +281,29 @@ export default function LoginPage() {
               {mode === 'login' && (
                 <button
                   type="button"
+                  disabled={busy}
                   onClick={() => switchMode('reset')}
-                  className="min-h-11 hover:text-white"
+                  className="min-h-11 hover:text-white disabled:opacity-50"
                 >
                   {t('auth.forgot')}
                 </button>
               )}
               <button
                 type="button"
+                disabled={busy}
                 onClick={() =>
                   switchMode(mode === 'signup' ? 'login' : 'signup')
                 }
-                className="min-h-11 hover:text-white"
+                className="min-h-11 hover:text-white disabled:opacity-50"
               >
                 {mode === 'signup' ? t('auth.hasAccount') : t('auth.noAccount')}
               </button>
               {mode === 'reset' && (
                 <button
                   type="button"
+                  disabled={busy}
                   onClick={() => switchMode('login')}
-                  className="min-h-11 hover:text-white"
+                  className="min-h-11 hover:text-white disabled:opacity-50"
                 >
                   {t('common.back')}
                 </button>

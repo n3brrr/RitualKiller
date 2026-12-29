@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import LoginPage from '@/features/auth/pages/LoginPage'
 import { I18nProvider } from '@/i18n/I18nProvider'
 import {
@@ -145,32 +145,80 @@ describe('LoginPage', () => {
     expect(password()).toHaveValue('')
   })
 
-  it('resends once and then waits', async () => {
-    show('/login?mode=signup')
-    await signUp()
-    const resend = await screen.findByRole('button', {
-      name: 'Reenviar el correo',
-    })
-    await userEvent.click(resend)
-    expect(await screen.findByRole('status')).toHaveTextContent(/otro enlace/)
-    expect(resend).toBeDisabled()
-    expect(resendConfirmation).toHaveBeenCalledExactlyOnceWith(
-      'ana@example.com',
+  it('cannot change forms while the account is being created', async () => {
+    let finish: (value: never) => void = () => undefined
+    vi.mocked(signUpWithEmail).mockReturnValue(
+      new Promise<never>((resolve) => {
+        finish = resolve
+      }),
     )
+    const router = show('/login?mode=signup')
+    await signUp()
+    await userEvent.click(screen.getByRole('button', { name: /Ya tienes/ }))
+    expect(router.state.location.search).toBe('?mode=signup')
+    finish(ok({ session: null }))
+    expect(
+      await screen.findByRole('heading', { name: 'Revisa tu correo' }),
+    ).toBeInTheDocument()
   })
 
-  it('says why it could not resend and lets the person retry', async () => {
-    vi.mocked(resendConfirmation).mockResolvedValue(
-      failed('over_email_send_rate_limit'),
-    )
+  it('announces an error that comes back in the focused field', async () => {
     show('/login?mode=signup')
-    await signUp()
-    const resend = await screen.findByRole('button', {
-      name: 'Reenviar el correo',
+    await userEvent.type(username(), 'é{Enter}')
+    await userEvent.type(username(), 'é{Enter}')
+    expect(username()).toHaveFocus()
+    expect(
+      screen.getAllByRole('alert').map((alert) => alert.textContent),
+    ).toContain('Usa solo letras sin tilde ni ñ, números y guiones bajos')
+  })
+
+  it('gives the same username length in the error and the hint', async () => {
+    show('/login?mode=signup')
+    await userEvent.type(username(), 'a{Enter}')
+    expect(username()).toHaveAccessibleDescription(/entre 2 y 24/)
+  })
+
+  describe('resending', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
     })
-    await userEvent.click(resend)
-    expect(await screen.findByRole('alert')).toHaveTextContent(/Espera/)
-    expect(resend).toBeEnabled()
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    const resend = () =>
+      screen.findByRole('button', { name: 'Reenviar el correo' })
+    const waitAMinute = () => act(() => vi.advanceTimersByTime(60_000))
+
+    it('waits a minute before each email', async () => {
+      show('/login?mode=signup')
+      await signUp()
+      await userEvent.click(await resend())
+      expect(resendConfirmation).not.toHaveBeenCalled()
+
+      waitAMinute()
+      await userEvent.click(await resend())
+      expect(await screen.findByText(/te llegará otro enlace/)).toBeVisible()
+      expect(await resend()).toHaveFocus()
+      await userEvent.click(await resend())
+      expect(resendConfirmation).toHaveBeenCalledExactlyOnceWith(
+        'ana@example.com',
+      )
+    })
+
+    it('says why it failed and lets the person retry', async () => {
+      vi.mocked(resendConfirmation).mockResolvedValue(
+        failed('over_email_send_rate_limit'),
+      )
+      show('/login?mode=signup')
+      await signUp()
+      await resend()
+      waitAMinute()
+      await userEvent.click(await resend())
+      expect(await screen.findByRole('alert')).toHaveTextContent(/Espera/)
+      await userEvent.click(await resend())
+      expect(resendConfirmation).toHaveBeenCalledTimes(2)
+    })
   })
 
   it('keeps the form and shows the error when the server refuses', async () => {

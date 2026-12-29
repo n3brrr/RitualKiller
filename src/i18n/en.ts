@@ -92,6 +92,7 @@ export const en: Record<TranslationKey, string> = {
   'auth.invalidEmail': 'Enter a valid email',
   'auth.invalidUsername': 'Invalid username',
   'auth.invalidPassword': 'Invalid password',
+  'auth.usernameLength': 'Username must be between 2 and 24 characters',
   'auth.usernameHint':
     '2 to 24 unaccented letters, numbers or underscores. Example: ana_lopez. Other people will see it. If it is taken, we will add a number.',
   'auth.confirmTitle': 'Check your email',
@@ -100,7 +101,8 @@ export const en: Record<TranslationKey, string> = {
     'Nothing yet? Check your spam folder. If you already had an account with this address, log in with it.',
   'auth.confirmResend': 'Resend the email',
   'auth.confirmResent':
-    'If the account is waiting to be confirmed, you will get another link. You can ask for one more in a minute.',
+    'If the account is waiting to be confirmed, you will get another link.',
+  'auth.confirmWait': 'You can resend it one minute after the last email.',
   'auth.confirmChangeEmail': 'Use another email',
   'auth.error': 'Authentication error',
   'auth.sendLink': 'Send link',

@@ -22,7 +22,7 @@ export async function signUpWithEmail(
   })
 }
 
-/** Succeeds even if the account does not exist, so it reveals nothing. */
+/** Also succeeds when the address has no account waiting to be confirmed. */
 export async function resendConfirmation(email: string) {
   return supabase.auth.resend({
     type: 'signup',

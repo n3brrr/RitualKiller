@@ -27,6 +27,7 @@ test('a new visitor goes from the landing to a created account', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const state = newState({ signedIn: false })
   await installMockSupabase(page, state)
+  await page.clock.install()
   await page.goto('/')
   await shot('0-landing')
   await page.getByRole('link', { name: 'Crear mi cuenta' }).first().click()
@@ -54,6 +55,7 @@ test('a new visitor goes from the landing to a created account', async ({
     page.getByRole('heading', { name: 'Revisa tu correo' }),
   ).toBeFocused()
 
+  await page.clock.fastForward(60_000)
   const resend = page.waitForRequest(/\/auth\/v1\/resend/)
   await page.getByRole('button', { name: 'Reenviar el correo' }).click()
   expect((await resend).postDataJSON()).toMatchObject({

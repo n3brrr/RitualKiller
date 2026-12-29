@@ -91,6 +91,7 @@ export const es = {
   'auth.invalidEmail': 'Introduce un email válido',
   'auth.invalidUsername': 'Usuario inválido',
   'auth.invalidPassword': 'Contraseña inválida',
+  'auth.usernameLength': 'El usuario debe tener entre 2 y 24 caracteres',
   'auth.usernameHint':
     'De 2 a 24 letras sin tilde ni ñ, números o guiones bajos. Ejemplo: ana_lopez. Lo verán otras personas. Si ya está en uso, le añadiremos un número.',
   'auth.confirmTitle': 'Revisa tu correo',
@@ -100,7 +101,8 @@ export const es = {
     '¿No llega? Mira en el correo no deseado. Si ya tenías una cuenta con esta dirección, entra con ella.',
   'auth.confirmResend': 'Reenviar el correo',
   'auth.confirmResent':
-    'Si la cuenta está pendiente de confirmar, te llegará otro enlace. Podrás pedir otro dentro de un minuto.',
+    'Si la cuenta está pendiente de confirmar, te llegará otro enlace.',
+  'auth.confirmWait': 'Podrás reenviarlo un minuto después del último envío.',
   'auth.confirmChangeEmail': 'Usar otro correo',
   'auth.error': 'Error de autenticación',
   'auth.sendLink': 'Enviar enlace',

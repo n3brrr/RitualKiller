@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -24,7 +24,12 @@ export function SignupConfirmation({
 }) {
   const { t } = useI18n()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const waitId = useId()
+  // Signing up has just sent the first email, so it starts by waiting.
+  const [status, setStatus] = useState<'waiting' | 'idle' | 'sending'>(
+    'waiting',
+  )
+  const [resent, setResent] = useState(false)
   const [error, setError] = useState<TranslationKey | null>(null)
 
   useEffect(() => {
@@ -32,18 +37,21 @@ export function SignupConfirmation({
   }, [])
 
   useEffect(() => {
-    if (status !== 'sent') return
+    if (status !== 'waiting') return
     const timer = setTimeout(() => setStatus('idle'), RESEND_WAIT_MS)
     return () => clearTimeout(timer)
   }, [status])
 
   const handleResend = async () => {
+    if (status !== 'idle') return
+    setResent(false)
     setError(null)
     setStatus('sending')
     try {
       const { error: resendError } = await resendConfirmation(email)
       if (resendError) throw resendError
-      setStatus('sent')
+      setResent(true)
+      setStatus('waiting')
     } catch (resendError) {
       setError(errorKey(resendError))
       setStatus('idle')
@@ -64,17 +72,22 @@ export function SignupConfirmation({
       </p>
       <p className="text-sm text-zinc-400">{t('auth.confirmHelp')}</p>
       {error && <Alert tone="error">{t(error)}</Alert>}
-      {status === 'sent' && (
-        <Alert tone="success">{t('auth.confirmResent')}</Alert>
-      )}
+      {resent && <Alert tone="success">{t('auth.confirmResent')}</Alert>}
       <Button
         variant="secondary"
-        className="w-full"
-        disabled={status !== 'idle'}
+        // Not `disabled`, which would drop the keyboard focus after pressing it.
+        className="w-full aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+        aria-disabled={status !== 'idle'}
+        aria-describedby={status === 'waiting' ? waitId : undefined}
         onClick={() => void handleResend()}
       >
         {status === 'sending' ? t('common.loading') : t('auth.confirmResend')}
       </Button>
+      {status === 'waiting' && (
+        <p id={waitId} className="text-xs text-zinc-400">
+          {t('auth.confirmWait')}
+        </p>
+      )}
       <div className="flex flex-col items-center gap-1 text-sm text-zinc-400">
         <button
           type="button"
