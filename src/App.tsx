@@ -87,14 +87,17 @@ const PAGE_TITLES: Record<string, TranslationKey> = {
 }
 
 function RootLayout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, search } = useLocation()
   const { t } = useI18n()
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0)
     const key = pathname.startsWith('/app/profile/')
       ? 'profile.title'
-      : PAGE_TITLES[pathname]
+      : pathname === '/login' &&
+          new URLSearchParams(search).get('mode') === 'signup'
+        ? 'auth.signup'
+        : PAGE_TITLES[pathname]
     document.title =
       pathname === '/'
         ? t('landing.title')
@@ -106,7 +109,7 @@ function RootLayout() {
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', t('meta.description'))
-  }, [pathname, hash, t])
+  }, [pathname, hash, search, t])
 
   useEffect(() => {
     markChunksHealthy()

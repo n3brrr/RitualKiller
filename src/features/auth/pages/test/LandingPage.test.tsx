@@ -43,6 +43,19 @@ describe('LandingPage', () => {
     ).toHaveLength(1)
   })
 
+  it('sends new visitors to sign up and the rest to log in', () => {
+    show()
+    const targets = (name: string) =>
+      screen
+        .getAllByRole('link', { name })
+        .map((link) => link.getAttribute('href'))
+    expect(targets('Crear mi cuenta')).toEqual([
+      '/login?mode=signup',
+      '/login?mode=signup',
+    ])
+    expect(targets('Entrar')).toEqual(['/login', '/login'])
+  })
+
   it('labels the mock data as examples and draws no fake buttons', () => {
     const { container } = show()
     expect(screen.getAllByText('Ejemplo')).toHaveLength(5)

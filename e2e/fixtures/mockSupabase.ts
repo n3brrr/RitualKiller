@@ -144,6 +144,10 @@ export async function installMockSupabase(page: Page, state: MockState) {
     if (path.startsWith('/auth/v1/user')) return json(route, session().user)
     if (path.startsWith('/auth/v1/token')) return json(route, session())
     if (path.startsWith('/auth/v1/logout')) return json(route, {}, 204)
+    // Email confirmation is on: signing up returns a user and no session.
+    if (path.startsWith('/auth/v1/signup'))
+      return json(route, { ...session().user, email_confirmed_at: null })
+    if (path.startsWith('/auth/v1/resend')) return json(route, {})
 
     if (path === '/functions/v1/ai-assist') {
       const body = request.postDataJSON() as Record<string, unknown>

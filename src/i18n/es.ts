@@ -37,7 +37,8 @@ export const es = {
   'common.retry': 'Reintentar',
   'validation.passwordMin': 'La contraseña debe tener al menos 8 caracteres',
   'validation.usernameLength': 'El usuario debe tener entre 2 y 30 caracteres',
-  'validation.usernameChars': 'Solo letras, números y guiones bajos',
+  'validation.usernameChars':
+    'Usa solo letras sin tilde ni ñ, números y guiones bajos',
   'validation.ritualTitleRequired': 'El título del ritual es requerido',
   'validation.ritualTitleMax': 'El título no puede exceder 100 caracteres',
   'validation.ritualDescriptionMax':
@@ -82,7 +83,7 @@ export const es = {
     'El Oráculo no está disponible en la cuenta de prueba. Crea una cuenta para usarlo.',
   'auth.logout': 'Cerrar sesión',
   'auth.welcomeBack': 'Bienvenido de nuevo',
-  'auth.createAccount': 'Inicia tu camino',
+  'auth.createAccount': 'Crea tu cuenta',
   'auth.resetSent':
     'Te hemos enviado un correo para restablecer la contraseña.',
   'auth.updatePassword': 'Actualizar contraseña',
@@ -90,7 +91,17 @@ export const es = {
   'auth.invalidEmail': 'Introduce un email válido',
   'auth.invalidUsername': 'Usuario inválido',
   'auth.invalidPassword': 'Contraseña inválida',
-  'auth.signupConfirm': 'Cuenta creada. Revisa tu email para confirmarla.',
+  'auth.usernameHint':
+    'De 2 a 24 letras sin tilde ni ñ, números o guiones bajos. Ejemplo: ana_lopez. Lo verán otras personas. Si ya está en uso, le añadiremos un número.',
+  'auth.confirmTitle': 'Revisa tu correo',
+  'auth.confirmSent':
+    'Para terminar, abre el enlace que hemos enviado a {email}.',
+  'auth.confirmHelp':
+    '¿No llega? Mira en el correo no deseado. Si ya tenías una cuenta con esta dirección, entra con ella.',
+  'auth.confirmResend': 'Reenviar el correo',
+  'auth.confirmResent':
+    'Si la cuenta está pendiente de confirmar, te llegará otro enlace. Podrás pedir otro dentro de un minuto.',
+  'auth.confirmChangeEmail': 'Usar otro correo',
   'auth.error': 'Error de autenticación',
   'auth.sendLink': 'Enviar enlace',
   'auth.resetTitle': 'Nueva contraseña',
@@ -689,7 +700,7 @@ export const es = {
   'library.lib-spiritual-1.description':
     'Reflexiona sobre el día durante 15 minutos antes de dormir.',
   'library.alreadyAdded': 'Ya en tus rituales',
-  'landing.cta': 'Empezar el ritual',
+  'landing.cta': 'Crear mi cuenta',
   'landing.enter': 'Entrar',
   'landing.headline': 'La disciplina no se promete.',
   'landing.headlineAccent': 'Se ritualiza.',
@@ -726,7 +737,6 @@ export const es = {
   'landing.analytics.locked': 'Mes completo',
   'landing.analytics.lockedDetail': '30 días de racha',
   'landing.final': 'Entra al altar y deja que la racha hable por ti',
-  'landing.footerEnter': 'Entrar al altar',
   'meta.description':
     'RitualKiller convierte tus hábitos en un ritual diario: completa rituales, gana esencia, sube de rango y sostén tu racha.',
   'habits.editTitle': 'Editar ritual',

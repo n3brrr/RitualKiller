@@ -10,6 +10,9 @@ export function validateEmail(email: string): boolean {
 /** NIST SP 800-63B minimum; Supabase Auth must use the same value. */
 export const PASSWORD_MIN_LENGTH = 8
 
+/** The server keeps 24 characters at signup, to leave room for a number. */
+export const SIGNUP_USERNAME_MAX_LENGTH = 24
+
 export function validatePassword(password: string): {
   valid: boolean
   message?: string
@@ -40,7 +43,7 @@ export function validateUsername(username: string): {
   if (!/^[a-zA-Z0-9_]+$/.test(username.trim())) {
     return {
       valid: false,
-      message: 'Solo letras, números y guiones bajos',
+      message: 'Usa solo letras sin tilde ni ñ, números y guiones bajos',
       messageKey: 'validation.usernameChars',
     }
   }
