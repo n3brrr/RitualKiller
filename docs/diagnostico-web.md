@@ -29,23 +29,23 @@ Gravedad: 0 = no es un problema, 1 = cosmético, 2 = menor, 3 = importante, 4 = 
 
 ### Resumen
 
-| N.º | Problema                                          | Dónde      | Gravedad |
-| --- | ------------------------------------------------- | ---------- | -------- |
-| 1   | El botón principal no lleva a crear una cuenta    | Ambos      | 4        |
-| 2   | La portada no dice claramente qué es la app       | Ambos      | 3        |
-| 3   | Hay promesas y ejemplos que la app no cumple      | Ambos      | 3        |
-| 4   | Largo tramo sin botón para registrarse            | Más móvil  | 3        |
-| 5   | No se resuelven las dudas previas al registro     | Ambos      | 3        |
-| 6   | No hay información de privacidad                  | Ambos      | 3        |
-| 7   | No se explica cómo se empieza                     | Ambos      | 2        |
-| 8   | El tono habla más de fallar que de avanzar        | Ambos      | 2        |
-| 9   | El botón está lejos del texto que lo justifica    | Escritorio | 2        |
-| 10  | No se puede probar la app sin cuenta              | Ambos      | 2        |
-| 11  | No hay forma de medir si la landing funciona      | Ambos      | 2        |
-| 12  | Los nombres de los botones no dicen qué ocurrirá  | Ambos      | 2        |
-| 13  | El selector de idioma pesa mucho en la cabecera   | Móvil      | 1        |
-| 14  | El nombre accesible del idioma no coincide        | Ambos      | 1        |
-| 15  | Sin JavaScript la página queda en blanco          | Ambos      | 1        |
+| N.º | Problema                                         | Dónde      | Gravedad |
+| --- | ------------------------------------------------ | ---------- | -------- |
+| 1   | El botón principal no lleva a crear una cuenta   | Ambos      | 4        |
+| 2   | La portada no dice claramente qué es la app      | Ambos      | 3        |
+| 3   | Hay promesas y ejemplos que la app no cumple     | Ambos      | 3        |
+| 4   | Largo tramo sin botón para registrarse           | Más móvil  | 3        |
+| 5   | No se resuelven las dudas previas al registro    | Ambos      | 3        |
+| 6   | No hay información de privacidad                 | Ambos      | 3        |
+| 7   | No se explica cómo se empieza                    | Ambos      | 2        |
+| 8   | El tono habla más de fallar que de avanzar       | Ambos      | 2        |
+| 9   | El botón está lejos del texto que lo justifica   | Escritorio | 2        |
+| 10  | No se puede probar la app sin cuenta             | Ambos      | 2        |
+| 11  | No hay forma de medir si la landing funciona     | Ambos      | 2        |
+| 12  | Los nombres de los botones no dicen qué ocurrirá | Ambos      | 2        |
+| 13  | El selector de idioma pesa mucho en la cabecera  | Móvil      | 1        |
+| 14  | El nombre accesible del idioma no coincide       | Ambos      | 1        |
+| 15  | Sin JavaScript la página queda en blanco         | Ambos      | 1        |
 
 ### Problemas
 
@@ -63,13 +63,13 @@ Gravedad: 0 = no es un problema, 1 = cosmético, 2 = menor, 3 = importante, 4 = 
 
 #### 3. Hay promesas y ejemplos que la app no cumple (3)
 
-| La landing dice                                        | La app hace                                                                                           |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| «Un feed de actos cumplidos» y «Vex completó…»         | El Coven muestra textos que cada persona escribe; no se ha encontrado publicación automática          |
-| «Leer 12 libros», 7 de 12, calculado solo              | El objetivo cuenta rituales completados, no libros                                                    |
-| «Nada de marcar casillas a mano»                       | El objetivo se calcula solo, pero los rituales se marcan a mano                                       |
-| Recompensas de +15 y +20                               | La base es 10, 25 o 50 (el triple en los semanales). La captura también muestra un +20                |
-| Logro «Mes completo»                                   | Se llama «Señor del mes»                                                                              |
+| La landing dice                                | La app hace                                                                                  |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| «Un feed de actos cumplidos» y «Vex completó…» | El Coven muestra textos que cada persona escribe; no se ha encontrado publicación automática |
+| «Leer 12 libros», 7 de 12, calculado solo      | El objetivo cuenta rituales completados, no libros                                           |
+| «Nada de marcar casillas a mano»               | El objetivo se calcula solo, pero los rituales se marcan a mano                              |
+| Recompensas de +15 y +20                       | La base es 10, 25 o 50 (el triple en los semanales). La captura también muestra un +20       |
+| Logro «Mes completo»                           | Se llama «Señor del mes»                                                                     |
 
 - **Por qué importa:** quien se registre por una de estas promesas no encontrará lo que esperaba. Marcar los datos como «Ejemplo» no corrige una función que no existe.
 - **Cómo arreglarlo:** corregir los textos y los ejemplos, y rehacer las capturas con valores posibles. Para el Coven: «Comparte tus avances y sigue a otras personas».
