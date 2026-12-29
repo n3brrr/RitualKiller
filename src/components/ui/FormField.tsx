@@ -45,7 +45,7 @@ export function TextField({
         </p>
       )}
       {error && (
-        <p id={errorId} className="text-xs text-red-400">
+        <p id={errorId} role="alert" className="text-xs text-red-400">
           {error}
         </p>
       )}
@@ -101,7 +101,7 @@ export function PasswordField({
         </p>
       )}
       {error && (
-        <p id={errorId} className="text-xs text-red-400">
+        <p id={errorId} role="alert" className="text-xs text-red-400">
           {error}
         </p>
       )}

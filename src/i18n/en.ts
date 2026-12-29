@@ -39,7 +39,8 @@ export const en: Record<TranslationKey, string> = {
   'common.retry': 'Retry',
   'validation.passwordMin': 'Password must be at least 8 characters',
   'validation.usernameLength': 'Username must be between 2 and 30 characters',
-  'validation.usernameChars': 'Only letters, numbers and underscores',
+  'validation.usernameChars':
+    'Use only unaccented letters, numbers and underscores',
   'validation.ritualTitleRequired': 'Ritual title is required',
   'validation.ritualTitleMax': 'Title cannot exceed 100 characters',
   'validation.ritualDescriptionMax': 'Description cannot exceed 500 characters',
@@ -84,14 +85,25 @@ export const en: Record<TranslationKey, string> = {
     'The Oracle is not available in the demo account. Create an account to use it.',
   'auth.logout': 'Log out',
   'auth.welcomeBack': 'Welcome back',
-  'auth.createAccount': 'Begin your path',
+  'auth.createAccount': 'Create your account',
   'auth.resetSent': 'We sent you an email to reset your password.',
   'auth.updatePassword': 'Update password',
   'auth.newPassword': 'New password',
   'auth.invalidEmail': 'Enter a valid email',
   'auth.invalidUsername': 'Invalid username',
   'auth.invalidPassword': 'Invalid password',
-  'auth.signupConfirm': 'Account created. Check your email to confirm it.',
+  'auth.usernameLength': 'Username must be between 2 and 24 characters',
+  'auth.usernameHint':
+    '2 to 24 unaccented letters, numbers or underscores. Example: ana_lopez. Other people will see it. If it is taken, we will add a number.',
+  'auth.confirmTitle': 'Check your email',
+  'auth.confirmSent': 'To finish, open the link we sent to {email}.',
+  'auth.confirmHelp':
+    'Nothing yet? Check your spam folder. If you already had an account with this address, log in with it.',
+  'auth.confirmResend': 'Resend the email',
+  'auth.confirmResent':
+    'If the account is waiting to be confirmed, you will get another link.',
+  'auth.confirmWait': 'You can resend it one minute after the last email.',
+  'auth.confirmChangeEmail': 'Use another email',
   'auth.error': 'Authentication error',
   'auth.sendLink': 'Send link',
   'auth.resetTitle': 'New password',
@@ -679,8 +691,8 @@ export const en: Record<TranslationKey, string> = {
   'library.lib-spiritual-1.description':
     'Reflect on the day for 15 minutes before sleeping.',
   'library.alreadyAdded': 'Already in your rituals',
-  'landing.cta': 'Start the ritual',
-  'landing.enter': 'Sign in',
+  'landing.cta': 'Create my account',
+  'landing.enter': 'Log in',
   'landing.headline': 'Discipline is not promised.',
   'landing.headlineAccent': 'It is ritualised.',
   'landing.intro':
@@ -716,7 +728,6 @@ export const en: Record<TranslationKey, string> = {
   'landing.analytics.locked': 'Full month',
   'landing.analytics.lockedDetail': '30-day streak',
   'landing.final': 'Enter the altar and let the streak speak for you',
-  'landing.footerEnter': 'Enter the altar',
   'meta.description':
     'RitualKiller turns your habits into a daily ritual: complete rituals, earn essence, rank up and keep your streak.',
   'habits.editTitle': 'Edit ritual',

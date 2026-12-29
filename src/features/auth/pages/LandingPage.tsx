@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -15,7 +15,10 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 function CTA() {
   const { t } = useI18n()
   return (
-    <Link to="/login" className={buttonClass('primary', 'min-h-12 px-6')}>
+    <Link
+      to="/login?mode=signup"
+      className={buttonClass('primary', 'min-h-12 px-6')}
+    >
       {t('landing.cta')}
       <ArrowRight size={16} aria-hidden="true" />
     </Link>
@@ -101,6 +104,12 @@ const HEATMAP_STYLES = [
 ]
 
 export default function LandingPage() {
+  // Load the next screen early, so the button answers at once on slow networks.
+  // If it fails, the route loads it again on the way in.
+  useEffect(() => {
+    import('./LoginPage').catch(() => undefined)
+  }, [])
+
   const { t, locale } = useI18n()
 
   return (
@@ -333,7 +342,7 @@ export default function LandingPage() {
             to="/login"
             className="inline-flex min-h-11 items-center hover:text-white"
           >
-            {t('landing.footerEnter')}
+            {t('landing.enter')}
           </Link>
         </div>
       </footer>

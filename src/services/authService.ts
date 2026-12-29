@@ -3,6 +3,10 @@ import { supabase } from '@/lib/supabase'
 import { browserTimeZone } from '@/services/settingsService'
 import type { Locale } from '@/types'
 
+function confirmationUrl(): string {
+  return `${window.location.origin}/auth/callback`
+}
+
 export async function signUpWithEmail(
   email: string,
   password: string,
@@ -12,9 +16,18 @@ export async function signUpWithEmail(
     email,
     password,
     options: {
-      emailRedirectTo: `${window.location.origin}/auth/callback`,
+      emailRedirectTo: confirmationUrl(),
       data: { username, timezone: browserTimeZone() },
     },
+  })
+}
+
+/** Also succeeds when the address has no account waiting to be confirmed. */
+export async function resendConfirmation(email: string) {
+  return supabase.auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: confirmationUrl() },
   })
 }
 
