@@ -748,10 +748,10 @@ export const en: Record<TranslationKey, string> = {
     'No. It works in the browser on your phone and your computer.',
   'landing.faq.miss': 'What if I miss a day?',
   'landing.faq.missAnswer':
-    "You can mark yesterday until today ends. After that, that ritual's streak starts again, but you keep your history and your essence. Later on you can get a potion that saves a single missed day of your daily rituals.",
+    "You can mark yesterday until today ends. If you did not do it, a daily ritual's streak starts again (a weekly one, only after a whole week without it), but you keep your history and your essence. Later on you can get a potion that, used the day after the miss, saves the streak of your daily rituals.",
   'landing.faq.privacy': 'Who can see what I do?',
   'landing.faq.privacyAnswer':
-    'Anyone with an account can see your profile (username, photo, sign-up date, essence and rank, best streak, how many active rituals and achievements you have, followers and following) and whatever you post, comment on or like. The names of your rituals, your history and your goals are not shown to other people. Whoever runs the app can access them.',
+    'Anyone with an account can see your profile (username, photo, sign-up date, essence and rank, best streak, how many active rituals and achievements you have, and whether you wear the Shadow Amulet), who you follow, who follows you and whatever you post, comment on or like. The names of your rituals, your history and your goals are not shown to other people. Whoever runs the app can access them.',
   'landing.faq.export': 'Can I take my history with me?',
   'landing.faq.exportAnswer':
     'Yes. In Settings you can download your rituals and the days you completed them.',

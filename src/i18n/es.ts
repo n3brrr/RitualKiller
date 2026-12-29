@@ -758,10 +758,10 @@ export const es = {
     'No. Funciona en el navegador del móvil y del ordenador.',
   'landing.faq.miss': '¿Y si fallo un día?',
   'landing.faq.missAnswer':
-    'Puedes marcar lo de ayer hasta que termine hoy. Si se te pasa el plazo, la racha de ese ritual vuelve a empezar, pero conservas tu historial y tu esencia. Más adelante puedes conseguir una poción que salva un día suelto de los rituales diarios.',
+    'Puedes marcar lo de ayer hasta que termine hoy. Si no lo hiciste, la racha de un ritual diario vuelve a empezar (la de uno semanal, solo si pasa una semana entera sin marcarlo), pero conservas tu historial y tu esencia. Más adelante puedes conseguir una poción que, usada al día siguiente del fallo, salva la racha de tus rituales diarios.',
   'landing.faq.privacy': '¿Quién ve lo que hago?',
   'landing.faq.privacyAnswer':
-    'Quien tenga una cuenta puede ver tu perfil (usuario, foto, fecha de alta, esencia y rango, mejor racha, cuántos rituales activos y logros tienes, seguidores y seguidos) y lo que publiques, comentes o marques con me gusta. Los nombres de tus rituales, tu historial y tus objetivos no se muestran a otras personas. Quien administra la app puede acceder a ellos.',
+    'Quien tenga una cuenta puede ver tu perfil (usuario, foto, fecha de alta, esencia y rango, mejor racha, cuántos rituales activos y logros tienes, y si llevas el Amuleto de sombra), a quién sigues, quién te sigue y lo que publiques, comentes o marques con me gusta. Los nombres de tus rituales, tu historial y tus objetivos no se muestran a otras personas. Quien administra la app puede acceder a ellos.',
   'landing.faq.export': '¿Puedo llevarme mi historial?',
   'landing.faq.exportAnswer':
     'Sí. En Ajustes puedes descargar tus rituales y los días que los completaste.',

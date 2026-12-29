@@ -71,7 +71,7 @@ describe('LandingPage', () => {
     ).toBeInTheDocument()
   })
 
-  it('only shows rewards that the app can give, and they add up', () => {
+  it('shows example rewards that add up, streak bonus included', () => {
     const { container } = show()
     const text = container.textContent ?? ''
     const rewards = [...container.querySelectorAll('li .tabular-nums')]
@@ -86,8 +86,21 @@ describe('LandingPage', () => {
   it('answers who can see what, administrators included', () => {
     show()
     expect(screen.getByText('¿Quién ve lo que hago?')).toBeInTheDocument()
+    const answer = screen.getByText(/Quien administra la app puede acceder/)
+    for (const visible of ['usuario', 'esencia', 'mejor racha', 'publiques'])
+      expect(answer).toHaveTextContent(visible)
+    expect(answer).toHaveTextContent(
+      'Los nombres de tus rituales, tu historial y tus objetivos no se muestran',
+    )
+  })
+
+  it('states the real limits of a missed day and of the potion', () => {
+    show()
+    const answer = screen.getByText(/^Puedes marcar lo de ayer hasta/)
+    expect(answer).toHaveTextContent('uno semanal, solo si pasa una semana')
+    expect(answer).toHaveTextContent('usada al día siguiente del fallo')
     expect(
-      screen.getByText(/Quien administra la app puede acceder/),
+      screen.getByText(/un ritual diario que hiciste anteayer, úsala hoy/),
     ).toBeInTheDocument()
   })
 
