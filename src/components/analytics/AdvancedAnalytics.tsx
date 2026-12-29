@@ -35,7 +35,7 @@ import { Card } from '@/components/ui/Card'
 
 const RANGES = [7, 30, 90] as const
 
-export function AdvancedAnalytics() {
+export default function AdvancedAnalytics() {
   const { rituals, archivedRituals, logs, isLoading, error, refetch } =
     useRituals()
   const { t, tn, locale } = useI18n()
@@ -263,8 +263,6 @@ export function AdvancedAnalytics() {
     </div>
   )
 }
-
-export default AdvancedAnalytics
 
 /** Screen-reader alternative to a chart: the same numbers as a table. */
 function ChartTable({

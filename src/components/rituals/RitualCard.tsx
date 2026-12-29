@@ -16,7 +16,7 @@ interface RitualCardProps {
   onMarkYesterday?: (ritual: Ritual) => void
 }
 
-export function RitualCard({
+export default function RitualCard({
   ritual,
   isDone,
   busy = false,
@@ -114,5 +114,3 @@ export function RitualCard({
     </article>
   )
 }
-
-export default RitualCard

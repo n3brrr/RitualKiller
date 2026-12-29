@@ -21,7 +21,7 @@ import { PostCard } from './PostCard'
 import { PostComments } from './PostComments'
 import { PostComposer } from './PostComposer'
 
-export function EnhancedSocial() {
+export default function EnhancedSocial() {
   const { user } = useAuth()
   const { t } = useI18n()
   const location = useLocation()
@@ -293,5 +293,3 @@ export function EnhancedSocial() {
     </div>
   )
 }
-
-export default EnhancedSocial

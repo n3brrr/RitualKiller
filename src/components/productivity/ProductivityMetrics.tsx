@@ -13,7 +13,7 @@ interface ProductivityMetricsProps {
 }
 
 /** The four figures of the dashboard; the detail lives in Analytics. */
-export function ProductivityMetrics({
+export default function ProductivityMetrics({
   rituals,
   logs,
   essence,
@@ -57,5 +57,3 @@ export function ProductivityMetrics({
     </section>
   )
 }
-
-export default ProductivityMetrics
