@@ -11,6 +11,10 @@ import {
 import { useI18n, type TranslationKey } from '@/i18n'
 import { buttonClass } from '@/components/ui/buttonClass'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Faq } from '@/features/auth/components/landing/Faq'
+import { Steps } from '@/features/auth/components/landing/Steps'
+
+const SOURCE_URL = 'https://github.com/n3brrr/RitualKiller'
 
 function CTA() {
   const { t } = useI18n()
@@ -78,15 +82,23 @@ function Extra({
   )
 }
 
+/**
+ * Rewards a daily ritual can really have: 10, 25 or 50 by difficulty, plus 10
+ * for continuing a streak. The rule lives in SQL (`ritual_base_reward` and
+ * `complete_ritual`), so change these numbers with it.
+ */
 const RITUALS: Array<{
   titleKey: TranslationKey
-  reward: string
+  reward: number
   done: boolean
 }> = [
-  { titleKey: 'landing.ritual.meditate', reward: '+15', done: true },
-  { titleKey: 'landing.ritual.read', reward: '+10', done: true },
-  { titleKey: 'landing.ritual.train', reward: '+20', done: false },
+  { titleKey: 'landing.ritual.meditate', reward: 10, done: true },
+  { titleKey: 'landing.ritual.read', reward: 10, done: true },
+  { titleKey: 'landing.ritual.train', reward: 25, done: false },
 ]
+const DONE = RITUALS.filter((ritual) => ritual.done)
+const BASE = DONE.reduce((sum, ritual) => sum + ritual.reward, 0)
+const BONUS = DONE.length * 10
 
 /** Five rows of a made-up history, steadier towards the end. */
 const HEATMAP = Array.from({ length: 70 }, (_, index) => {
@@ -148,7 +160,12 @@ export default function LandingPage() {
             <p className="max-w-xl text-lg leading-relaxed text-zinc-400">
               {t('landing.intro')}
             </p>
-            <CTA />
+            <div className="max-w-xs">
+              <CTA />
+              <p className="mt-3 text-sm text-zinc-400">
+                {t('landing.ctaNote')}
+              </p>
+            </div>
           </div>
 
           <picture>
@@ -167,6 +184,8 @@ export default function LandingPage() {
             />
           </picture>
         </section>
+
+        <Steps />
 
         <div className="border-t border-zinc-900">
           <div className="mx-auto grid max-w-6xl gap-16 px-5 py-16 md:grid-cols-2 md:gap-10 md:py-24">
@@ -199,18 +218,22 @@ export default function LandingPage() {
                       {t(ritual.titleKey)}
                     </span>
                     <span className="text-xs tabular-nums text-zinc-400">
-                      {ritual.reward}
+                      +{ritual.reward}
                     </span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-3 flex items-center justify-between gap-3 text-sm">
-                <span className="inline-flex items-center gap-2 text-orange-400">
-                  <Flame size={16} /> {t('landing.streakDays')}
-                </span>
-                <span className="text-xs tabular-nums text-zinc-400">
-                  {t('landing.rituals.essenceToday')}
-                </span>
+              <div className="mt-3 space-y-2 text-sm">
+                <p className="flex items-center gap-2 text-orange-400">
+                  <Flame size={16} /> {t('landing.bestStreak')}
+                </p>
+                <p className="text-xs tabular-nums text-zinc-400">
+                  {t('landing.rituals.essenceToday', {
+                    total: BASE + BONUS,
+                    base: BASE,
+                    bonus: BONUS,
+                  })}
+                </p>
               </div>
             </Feature>
 
@@ -242,7 +265,7 @@ export default function LandingPage() {
                   <Lock size={18} className="shrink-0 text-zinc-500" />
                   <div>
                     <p className="text-xs font-semibold text-zinc-400">
-                      {t('landing.analytics.locked')}
+                      {t('achievement.ach-streak-30.name')}
                     </p>
                     <p className="text-xs text-zinc-400">
                       {t('landing.analytics.lockedDetail')}
@@ -285,8 +308,8 @@ export default function LandingPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm text-zinc-300">
-                    <span className="font-semibold text-white">Vex</span>{' '}
-                    {t('landing.coven.activity')}
+                    <span className="block font-semibold text-white">Vex</span>
+                    {t('landing.coven.post')}
                   </p>
                   <p className="text-xs text-zinc-400">
                     {t('landing.coven.when')}
@@ -303,10 +326,10 @@ export default function LandingPage() {
                 <FlaskConical size={18} className="shrink-0 text-zinc-300" />
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
-                    {t('item.potion_discipline.name')}
+                    {t('item.potion_oblivion.name')}
                   </p>
                   <p className="text-xs text-zinc-400">
-                    {t('landing.market.elixirDescription')}
+                    {t('landing.market.potion')}
                   </p>
                   <p className="mt-2 text-xs tabular-nums text-zinc-200">
                     {t('landing.market.price')}
@@ -316,6 +339,8 @@ export default function LandingPage() {
             </Extra>
           </div>
         </div>
+
+        <Faq />
 
         <section className="border-t border-zinc-900">
           <div className="mx-auto max-w-3xl px-5 py-20 text-center md:py-28">
@@ -337,7 +362,13 @@ export default function LandingPage() {
 
       <footer className="border-t border-zinc-900 py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 text-xs text-zinc-400 sm:flex-row">
-          <span>RitualKiller · 2026</span>
+          <span>{t('landing.author')}</span>
+          <a
+            href={SOURCE_URL}
+            className="inline-flex min-h-11 items-center hover:text-white"
+          >
+            {t('landing.source')}
+          </a>
           <Link
             to="/login"
             className="inline-flex min-h-11 items-center hover:text-white"
