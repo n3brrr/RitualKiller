@@ -62,6 +62,43 @@ describe('LandingPage', () => {
     expect(container.textContent).not.toMatch(/Comprar|Usar/)
   })
 
+  it('says what the app is and what it takes to start', () => {
+    show()
+    expect(screen.getByText(/Una app para crear hábitos/)).toBeInTheDocument()
+    expect(screen.getByText(/^Gratis\./)).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Elige un hábito pequeño' }),
+    ).toBeInTheDocument()
+  })
+
+  it('only shows rewards that the app can give, and they add up', () => {
+    const { container } = show()
+    const text = container.textContent ?? ''
+    const rewards = [...container.querySelectorAll('li .tabular-nums')]
+      .map((node) => node.textContent ?? '')
+      .filter((value) => value.startsWith('+'))
+    expect(rewards).toEqual(['+10', '+10', '+25'])
+    expect(text).toContain(
+      '+40 esencia hoy: 20 de los rituales y 20 por seguir la racha',
+    )
+  })
+
+  it('answers who can see what, administrators included', () => {
+    show()
+    expect(screen.getByText('¿Quién ve lo que hago?')).toBeInTheDocument()
+    expect(
+      screen.getByText(/Quien administra la app puede acceder/),
+    ).toBeInTheDocument()
+  })
+
+  it('names the author and links to the code', () => {
+    show()
+    expect(screen.getByText('Hecho por Rubén Torres')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Código en GitHub' }),
+    ).toHaveAttribute('href', 'https://github.com/n3brrr/RitualKiller')
+  })
+
   it('draws an example history that gets steadier towards the end', () => {
     const { container } = show()
     const cells = [...container.querySelectorAll('.aspect-square')]

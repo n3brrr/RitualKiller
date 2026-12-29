@@ -696,40 +696,73 @@ export const en: Record<TranslationKey, string> = {
   'landing.headline': 'Discipline is not promised.',
   'landing.headlineAccent': 'It is ritualised.',
   'landing.intro':
-    'An altar for your habits: daily rituals, essence, rank and a streak that only grows if you come back tomorrow.',
-  'landing.streakDays': '12-day streak',
+    'An app for building habits: mark what you get done each day, keep your streak and earn rewards inside the app.',
   'landing.ritual.meditate': 'Meditate for 10 minutes',
   'landing.ritual.read': 'Read 20 pages',
   'landing.ritual.train': 'Train for 30 minutes',
-  'landing.rituals.title': 'Three acts a day. Zero negotiation',
+  'landing.rituals.title': 'Start with a single ritual',
   'landing.rituals.copy':
-    'Define your rituals, complete them and watch the streak hold what you promised. If you fail, the altar knows.',
-  'landing.rituals.essenceToday': '+25 essence today',
-  'landing.goals.title': 'A goal without a bar is a wish',
+    'A ritual is a habit you repeat every day or every week. Mark it when you do it and keep its streak. Forgot to mark it? You can still complete yesterday.',
+  'landing.rituals.essenceToday':
+    '+{total} essence today: {base} from the rituals and {bonus} for keeping the streak',
+  'landing.goals.title': 'See how far you are from your goal',
   'landing.goals.copy':
-    'Tie each goal to your rituals and let progress compute itself. No ticking boxes by hand.',
-  'landing.goals.example': 'Read 12 books this year',
+    'Choose which rituals count and set a date. From then on, progress updates by itself each time you complete one.',
+  'landing.goals.example': 'Meditate 100 times',
   'landing.goals.due': 'Due in December',
-  'landing.goals.progress': '7 of 12',
-  'landing.coven.title': 'Your consistency shows outside too',
+  'landing.goals.progress': '58 of 100',
+  'landing.coven.title': 'Share your progress, if you like',
   'landing.coven.copy':
-    'A feed of acts done, not intentions. Follow those who keep the pace and let them follow you.',
-  'landing.coven.activity': 'completed “Meditate for 10 minutes”',
+    'Post whatever you want to tell and follow other people. Your profile and best streak are always visible; the names of your rituals are not.',
   'landing.coven.when': '2 h ago',
-  'landing.market.title': 'Essence is only earned by showing up',
+  'landing.market.title': 'Showing up has its reward',
   'landing.market.copy':
-    'Trade consistency for items that push your next streak. What you buy appears in your inventory, ready to use.',
-  'landing.market.elixirDescription':
-    '+50% essence from your rituals for one day.',
-  'landing.market.price': '500 essence',
-  'landing.analytics.title': 'The record does not lie',
+    "Every ritual you complete gives you essence, the app's currency. You earn it with habits, you cannot buy it with money, and you trade it for items.",
+  'landing.market.price': '1,000 essence',
+  'landing.analytics.title': 'Your year, day by day',
   'landing.analytics.copy':
-    'Ranks, streaks and consistency maps. When the month closes, only what you did remains.',
-  'landing.analytics.locked': 'Full month',
+    'Every day you show up lights up on the map. Over time you rise in rank and earn achievements.',
   'landing.analytics.lockedDetail': '30-day streak',
-  'landing.final': 'Enter the altar and let the streak speak for you',
+  'landing.ctaNote':
+    'Free. Works in your browser. All you need is an email, a username and a password.',
+  'landing.start.title': 'Starting is easy. Keeping going is the hard part',
+  'landing.start.copy':
+    'RitualKiller gives you more motivation than a list and fewer distractions than a game.',
+  'landing.start.account': 'Create your account',
+  'landing.start.accountDetail': 'An email, a username and a password.',
+  'landing.start.habit': 'Pick one small habit',
+  'landing.start.habitDetail': 'One is enough. You can add more later.',
+  'landing.start.mark': 'Mark it today and come back tomorrow',
+  'landing.start.markDetail': 'Every day in a row makes your streak longer.',
+  'landing.bestStreak': 'Best streak: 12 days',
+  'landing.coven.post':
+    'I did not feel like meditating today and did it anyway.',
+  'landing.market.potion':
+    'If you missed a daily ritual yesterday but did it the day before, use it today and keep the streak.',
+  'landing.faq.title': 'Frequently asked questions',
+  'landing.faq.price': 'Does it cost money?',
+  'landing.faq.priceAnswer':
+    'No. The app is free and essence is earned with habits: it cannot be bought.',
+  'landing.faq.install': 'Do I have to install anything?',
+  'landing.faq.installAnswer':
+    'No. It works in the browser on your phone and your computer.',
+  'landing.faq.miss': 'What if I miss a day?',
+  'landing.faq.missAnswer':
+    "You can mark yesterday until today ends. After that, that ritual's streak starts again, but you keep your history and your essence. Later on you can get a potion that saves a single missed day of your daily rituals.",
+  'landing.faq.privacy': 'Who can see what I do?',
+  'landing.faq.privacyAnswer':
+    'Anyone with an account can see your profile (username, photo, sign-up date, essence and rank, best streak, how many active rituals and achievements you have, followers and following) and whatever you post, comment on or like. The names of your rituals, your history and your goals are not shown to other people. Whoever runs the app can access them.',
+  'landing.faq.export': 'Can I take my history with me?',
+  'landing.faq.exportAnswer':
+    'Yes. In Settings you can download your rituals and the days you completed them.',
+  'landing.faq.author': 'Who is behind this?',
+  'landing.faq.authorAnswer':
+    'Rubén Torres. RitualKiller began as their final degree project and the code is public.',
+  'landing.author': 'Made by Rubén Torres',
+  'landing.source': 'Code on GitHub',
+  'landing.final': 'Tomorrow you will already have something to continue.',
   'meta.description':
-    'RitualKiller turns your habits into a daily ritual: complete rituals, earn essence, rank up and keep your streak.',
+    'RitualKiller is a free app for building habits: mark what you get done each day, keep your streak and earn rewards inside the app.',
   'habits.editTitle': 'Edit ritual',
   'habits.updated': 'Ritual updated',
   'habits.added': 'Ritual added to your grimoire',
@@ -776,7 +809,7 @@ export const en: Record<TranslationKey, string> = {
   'dashboard.remaining.other': '{count} rituals left today',
   'dashboard.doneOf': '{done} of {total}',
   'shop.ownedCount': 'You own {count}',
-  'landing.close.title': 'Set your first ritual',
+  'landing.close.title': 'Start with a single habit',
   'landing.example': 'Example',
   'landing.hero.alt':
     "RitualKiller's Altar with today's pending rituals, the month calendar and the consistency map",

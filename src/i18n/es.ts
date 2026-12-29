@@ -707,40 +707,72 @@ export const es = {
   'landing.headline': 'La disciplina no se promete.',
   'landing.headlineAccent': 'Se ritualiza.',
   'landing.intro':
-    'Un altar para tus hábitos: rituales diarios, esencia, rango y una racha que solo crece si vuelves mañana.',
-  'landing.streakDays': '12 días de racha',
+    'Una app para crear hábitos: marca lo que cumples cada día, mantén tu racha y gana recompensas dentro de la app.',
   'landing.ritual.meditate': 'Meditar 10 minutos',
   'landing.ritual.read': 'Leer 20 páginas',
   'landing.ritual.train': 'Entrenar 30 minutos',
-  'landing.rituals.title': 'Tres actos al día. Cero negociación',
+  'landing.rituals.title': 'Empieza con un solo ritual',
   'landing.rituals.copy':
-    'Define tus rituales, complétalos y mira cómo la racha sostiene lo que prometiste. Si fallas, el altar lo sabe.',
-  'landing.rituals.essenceToday': '+25 esencia hoy',
-  'landing.goals.title': 'Una meta sin barra es un deseo',
+    'Un ritual es un hábito que repites cada día o cada semana. Márcalo al cumplirlo y mantén su racha. ¿Se te olvidó marcarlo? Puedes completar también lo de ayer.',
+  'landing.rituals.essenceToday':
+    '+{total} esencia hoy: {base} de los rituales y {bonus} por seguir la racha',
+  'landing.goals.title': 'Mira cuánto te falta para tu meta',
   'landing.goals.copy':
-    'Ata cada objetivo a tus rituales y deja que el progreso se calcule solo. Nada de marcar casillas a mano.',
-  'landing.goals.example': 'Leer 12 libros este año',
+    'Elige qué rituales cuentan y pon una fecha. Desde ese momento, cada vez que completas uno el progreso se actualiza solo.',
+  'landing.goals.example': 'Meditar 100 veces',
   'landing.goals.due': 'Vence en diciembre',
-  'landing.goals.progress': '7 de 12',
-  'landing.coven.title': 'Tu constancia también se ve fuera',
+  'landing.goals.progress': '58 de 100',
+  'landing.coven.title': 'Comparte tus avances, si quieres',
   'landing.coven.copy':
-    'Un feed de actos cumplidos, no de intenciones. Sigue a quien sostiene el ritmo y deja que te sigan.',
-  'landing.coven.activity': 'completó «Meditar 10 minutos»',
+    'Publica lo que quieras contar y sigue a otras personas. Tu perfil y tu mejor racha se ven siempre; los nombres de tus rituales, no.',
   'landing.coven.when': 'Hace 2 h',
-  'landing.market.title': 'La esencia solo se gana cumpliendo',
+  'landing.market.title': 'Cumplir tiene recompensa',
   'landing.market.copy':
-    'Cambia constancia por objetos que empujan la siguiente racha. Lo comprado aparece en tu inventario, listo para usar.',
-  'landing.market.elixirDescription':
-    '+50% de esencia en tus rituales durante un día.',
-  'landing.market.price': '500 esencia',
-  'landing.analytics.title': 'El registro no miente',
+    'Cada ritual completado te da esencia, la moneda de la app. Se gana con hábitos, no se compra con dinero, y se cambia por objetos.',
+  'landing.market.price': '1.000 esencia',
+  'landing.analytics.title': 'Tu año, día a día',
   'landing.analytics.copy':
-    'Rangos, rachas y mapas de constancia. Cuando el mes se cierra, solo queda lo que hiciste.',
-  'landing.analytics.locked': 'Mes completo',
+    'Cada día que cumples se enciende en el mapa. Con el tiempo subes de rango y consigues logros.',
   'landing.analytics.lockedDetail': '30 días de racha',
-  'landing.final': 'Entra al altar y deja que la racha hable por ti',
+  'landing.ctaNote':
+    'Gratis. Funciona en el navegador. Solo necesitas un correo, un usuario y una contraseña.',
+  'landing.start.title': 'Empezar es fácil. Lo difícil es seguir',
+  'landing.start.copy':
+    'RitualKiller te da más motivación que una lista y menos distracciones que un juego.',
+  'landing.start.account': 'Crea tu cuenta',
+  'landing.start.accountDetail': 'Un correo, un usuario y una contraseña.',
+  'landing.start.habit': 'Elige un hábito pequeño',
+  'landing.start.habitDetail': 'Basta con uno. Ya añadirás más.',
+  'landing.start.mark': 'Márcalo hoy y vuelve mañana',
+  'landing.start.markDetail': 'Cada día seguido alarga tu racha.',
+  'landing.bestStreak': 'Mejor racha: 12 días',
+  'landing.coven.post': 'Hoy no me apetecía meditar y lo he hecho igual.',
+  'landing.market.potion':
+    'Si ayer se te pasó un ritual diario que hiciste anteayer, úsala hoy y conservas la racha.',
+  'landing.faq.title': 'Preguntas frecuentes',
+  'landing.faq.price': '¿Cuesta dinero?',
+  'landing.faq.priceAnswer':
+    'No. La app es gratis y la esencia se gana con hábitos: no se puede comprar.',
+  'landing.faq.install': '¿Tengo que instalar algo?',
+  'landing.faq.installAnswer':
+    'No. Funciona en el navegador del móvil y del ordenador.',
+  'landing.faq.miss': '¿Y si fallo un día?',
+  'landing.faq.missAnswer':
+    'Puedes marcar lo de ayer hasta que termine hoy. Si se te pasa el plazo, la racha de ese ritual vuelve a empezar, pero conservas tu historial y tu esencia. Más adelante puedes conseguir una poción que salva un día suelto de los rituales diarios.',
+  'landing.faq.privacy': '¿Quién ve lo que hago?',
+  'landing.faq.privacyAnswer':
+    'Quien tenga una cuenta puede ver tu perfil (usuario, foto, fecha de alta, esencia y rango, mejor racha, cuántos rituales activos y logros tienes, seguidores y seguidos) y lo que publiques, comentes o marques con me gusta. Los nombres de tus rituales, tu historial y tus objetivos no se muestran a otras personas. Quien administra la app puede acceder a ellos.',
+  'landing.faq.export': '¿Puedo llevarme mi historial?',
+  'landing.faq.exportAnswer':
+    'Sí. En Ajustes puedes descargar tus rituales y los días que los completaste.',
+  'landing.faq.author': '¿Quién está detrás?',
+  'landing.faq.authorAnswer':
+    'Rubén Torres. RitualKiller nació como su Trabajo de Fin de Grado y el código es público.',
+  'landing.author': 'Hecho por Rubén Torres',
+  'landing.source': 'Código en GitHub',
+  'landing.final': 'Mañana ya tendrás algo que continuar.',
   'meta.description':
-    'RitualKiller convierte tus hábitos en un ritual diario: completa rituales, gana esencia, sube de rango y sostén tu racha.',
+    'RitualKiller es una app gratis para crear hábitos: marca lo que cumples cada día, mantén tu racha y gana recompensas dentro de la app.',
   'habits.editTitle': 'Editar ritual',
   'habits.updated': 'Ritual actualizado',
   'habits.added': 'Ritual añadido a tu grimorio',
@@ -787,7 +819,7 @@ export const es = {
   'dashboard.remaining.other': 'Faltan {count} rituales hoy',
   'dashboard.doneOf': '{done} de {total}',
   'shop.ownedCount': 'Tienes {count}',
-  'landing.close.title': 'Define tu primer ritual',
+  'landing.close.title': 'Empieza con un solo hábito',
   'landing.example': 'Ejemplo',
   'landing.hero.alt':
     'El Altar de RitualKiller con los rituales pendientes de hoy, el calendario del mes y el mapa de constancia',
