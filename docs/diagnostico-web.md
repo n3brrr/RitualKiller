@@ -63,13 +63,13 @@ Gravedad: 0 = no es un problema, 1 = cosmético, 2 = menor, 3 = importante, 4 = 
 
 #### 3. Hay promesas y ejemplos que la app no cumple (3)
 
-| La landing dice                                | La app hace                                                                                  |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| «Un feed de actos cumplidos» y «Vex completó…» | El Coven muestra textos que cada persona escribe; no se ha encontrado publicación automática |
-| «Leer 12 libros», 7 de 12, calculado solo      | El objetivo cuenta rituales completados, no libros                                           |
-| «Nada de marcar casillas a mano»               | El objetivo se calcula solo, pero los rituales se marcan a mano                              |
-| Recompensas de +15 y +20                       | La base es 10, 25 o 50 (el triple en los semanales). La captura también muestra un +20       |
-| Logro «Mes completo»                           | Se llama «Señor del mes»                                                                     |
+| La landing dice                                | La app hace                                                                                                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| «Un feed de actos cumplidos» y «Vex completó…» | El Coven muestra textos que cada persona escribe; no se ha encontrado publicación automática                                                   |
+| «Leer 12 libros», 7 de 12, calculado solo      | El objetivo cuenta rituales completados, no libros                                                                                             |
+| «Nada de marcar casillas a mano»               | El objetivo se calcula solo, pero los rituales se marcan a mano                                                                                |
+| Recompensas de +15 y +20                       | En las listas de la app solo aparecen 10, 25 o 50 (el triple en los semanales). Continuar la racha suma 10 más, algo que la landing no explica |
+| Logro «Mes completo»                           | Se llama «Señor del mes»                                                                                                                       |
 
 - **Por qué importa:** quien se registre por una de estas promesas no encontrará lo que esperaba. Marcar los datos como «Ejemplo» no corrige una función que no existe.
 - **Cómo arreglarlo:** corregir los textos y los ejemplos, y rehacer las capturas con valores posibles. Para el Coven: «Comparte tus avances y sigue a otras personas».
@@ -253,6 +253,139 @@ Sin datos de tráfico no tiene sentido una prueba A/B. Conviene corregir para to
 - **Qué pasa:** el nombre, la esencia, la mejor racha y el número de rituales forman parte del perfil que ven otras personas, pero el registro no lo dice.
 - **Por qué importa:** alguien puede poner su nombre real sin saberlo.
 - **Cómo arreglarlo:** añadir «Lo verán otras personas» bajo el campo.
+
+### Tercera ronda: diferencia, recuerdo, confianza, letra y movimiento
+
+Hecha el 29-12-2026 con las seis guías pendientes. La numeración continúa.
+
+| Análisis       | Guía                   | Nota | Qué la baja                                                        |
+| -------------- | ---------------------- | ---- | ------------------------------------------------------------------ |
+| Diferencia     | `obviously-awesome`    | 2/10 | No dice frente a qué se compara ni por qué elegirla                |
+| Recuerdo       | `made-to-stick`        | 4/10 | Frases con fuerza, pero abstractas y sin ninguna escena            |
+| Confianza      | `influence-psychology` | 4/10 | Promesas inexactas y pruebas reales sin usar                       |
+| Letra          | `web-typography`       | 6/10 | Texto secundario pequeño y cortes al ampliar la letra              |
+| Momento propio | `top-design`           | 4/10 | Correcta y rápida, pero sin nada que se quede en la memoria        |
+| Respuesta      | `microinteractions`    | 4/10 | El botón no responde al pulsarlo y los ejemplos no se pueden tocar |
+
+Igual que antes, son notas a mi criterio. La guía de `top-design` premia efectos que este proyecto descarta (librerías de animación o de desplazamiento), así que su nota no debe perseguirse a cualquier precio.
+
+| N.º | Problema nuevo                                              | Gravedad |
+| --- | ----------------------------------------------------------- | -------- |
+| 23  | No se dice por qué elegir esta app                          | 3        |
+| 24  | El lema y los titulares no hacen imaginar un hábito         | 2        |
+| 25  | Hay motivos reales para confiar y no se cuentan             | 2        |
+| 26  | Con letra grande se cortan los títulos y se pierde «Entrar» | 2        |
+| 27  | No hay un momento memorable                                 | 2        |
+| 28  | Texto secundario pequeño y palabras sueltas                 | 1        |
+| 29  | El botón no confirma la pulsación                           | 1        |
+
+#### Diferencia frente a otras opciones
+
+**23. No se dice por qué elegir esta app (3).**
+
+- **Qué pasa:** rachas, puntos, recompensas y comunidad se presentan como si bastaran para distinguirla. No es así: Habitica ya combina tareas, juego y grupos, y Loop ofrece seguimiento gratuito y de código abierto en Android.
+- **Por qué importa:** quien ya probó otra app no encuentra motivo para empezar de nuevo.
+- **Cómo arreglarlo:** presentarla como «app de hábitos», que se entiende al instante, y explicar su diferencia con hechos.
+
+| Alternativa                          | Qué le falta a tu público                   | Qué puede ofrecer RitualKiller                        |
+| ------------------------------------ | ------------------------------------------- | ----------------------------------------------------- |
+| No usar nada, papel o notas          | Ver el avance y tener un motivo para volver | Racha, mapa del año y recompensas                     |
+| Seguimiento sencillo (Loop, Streaks) | Más motivación que marcar una casilla       | Esencia, rangos, objetos y logros                     |
+| Juego de rol (Habitica)              | Algo más sobrio, sin personaje que cuidar   | Tono solemne y pantallas centradas en lo que toca hoy |
+
+La columna central es una hipótesis: hay que preguntar a personas reales qué usaban antes. **No conviene decir «la única»:** también existen apps de hábitos con fantasía oscura, como Pixel Fantasy.
+
+- **Para quién encaja mejor (hipótesis):** quien ya abandonó una lista o una app, le atrae la estética oscura y prefiere algo sobrio a un juego completo.
+- **Para quién no:** quien busque una app de tienda para el móvil o un juego de rol con combates.
+- **Frase propuesta:** «Más motivación que una lista. Menos distracciones que un juego».
+
+Fuentes, consultadas en resultados de búsqueda y no probando las apps: [Habitica en Wikipedia](https://www.wikipedia.org/wiki/Habitica), [comparativa de Zapier](https://zapier.com/blog/best-habit-tracker-app/), [comparativa de Toggl](https://toggl.com/blog/best-habit-tracker-apps) y [Pixel Fantasy en App Store](https://apps.apple.com/us/app/id6759739198).
+
+#### Lema y titulares
+
+**24. El lema y los titulares no hacen imaginar un hábito (2).**
+
+- **Qué pasa:** el lema sorprende y suena propio, pero podría ser de un gimnasio o un libro. Los titulares repiten la sentencia solemne y ninguno muestra una situación concreta.
+- **Por qué importa:** se puede recordar la frase y olvidar para qué sirve la app.
+- **Cómo arreglarlo:** mantener el lema, siempre junto a la explicación, y hacer concretos los demás.
+
+| Titular actual                               | Valoración                      | Propuesta                                      |
+| -------------------------------------------- | ------------------------------- | ---------------------------------------------- |
+| «La disciplina no se promete. Se ritualiza.» | Conservar                       | Igual, con «Una app para crear hábitos» debajo |
+| «Tres actos al día. Cero negociación»        | Parece obligar a tres           | «Empieza con un solo ritual»                   |
+| «El registro no miente»                      | Suena a vigilancia              | «Tu año, día a día»                            |
+| «Una meta sin barra es un deseo»             | No se entiende sin ver la barra | «Mira cuánto te falta para tu meta»            |
+| «Tu constancia también se ve fuera»          | Ambiguo y toca la privacidad    | «Comparte tus avances, si quieres»             |
+| «La esencia solo se gana cumpliendo»         | Usa «esencia» sin explicarla    | «Cumplir tiene recompensa»                     |
+
+Lo único que debería recordar cualquiera: **«es una app donde marcas tus hábitos y ves crecer tu racha»**.
+
+#### Señales de confianza sin inventar nada
+
+**25. Hay motivos reales para confiar y no se cuentan (2).**
+
+- **Qué pasa:** el proyecto tiene pruebas comprobables que la landing omite.
+- **Por qué importa:** sin usuarios ni opiniones que enseñar, son lo mejor que hay.
+- **Cómo arreglarlo:** poner cada una donde surge la duda, sin crear una sección de insignias.
+
+| Hecho comprobable                           | Dónde                           |
+| ------------------------------------------- | ------------------------------- |
+| La esencia no se compra con dinero          | Junto al botón y en recompensas |
+| Puedes exportar tu historial                | Preguntas frecuentes            |
+| Puedes borrar tu cuenta desde la aplicación | Junto al registro               |
+| Nació como Trabajo de Fin de Grado          | Pie o «Quién está detrás»       |
+| El código es público                        | Pie, con enlace                 |
+
+Antes de publicar «puedes borrar tu cuenta», hay que comprobarlo en producción. Y si se añade el nombre del autor, lo decide el autor.
+
+**Qué no usar:** testimonios o cifras inventadas, «únete a miles», cuentas atrás ni plazas limitadas. Tampoco presentar una comunidad activa si aún no lo es.
+
+#### Tipografía
+
+**Lo que está bien:** Cinzel para títulos e Inter para leer se distinguen con claridad. Las líneas tienen entre 35 y 65 caracteres casi siempre, el interlineado va de 1,43 a 1,63 y las cuatro fuentes suman unos 86 KB. El texto se ve aunque la fuente tarde.
+
+**26. Con letra grande se cortan los títulos y se pierde «Entrar» (2).**
+
+- **Qué pasa:** con la letra del navegador al doble y 390 px, «Entrar» queda fuera de la pantalla y el titular se corta. Como la página bloquea el desplazamiento lateral, no hay forma de llegar. A 320 px, sin ampliar, «Entrar» ya se corta 19 px.
+- **Por qué importa:** deja sin acceso a quien necesita letra grande y se aparta del objetivo WCAG AA del proyecto.
+- **Cómo arreglarlo:** simplificar la cabecera (punto 13), limitar el tamaño del titular según el ancho y comprobarlo con la letra al 200 %.
+
+**28. Texto secundario pequeño y palabras sueltas (1).**
+
+- **Qué pasa:** los tres bloques finales usan 14 px y los ejemplos 12 px. Quedan solas en su línea «mano.», «hiciste.» y «ritual».
+- **Por qué importa:** cuesta más leerlo en el móvil y parece menos cuidado.
+- **Cómo arreglarlo:** subir los párrafos a 16 px y equilibrar las líneas de los títulos con `text-wrap: balance`, y de los párrafos con `pretty`.
+
+#### Momento memorable: «Un año de actos»
+
+**27. No hay un momento memorable (2).**
+
+- **Qué pasa:** la página enseña maquetas, pero no deja sentir la app. Nada se puede tocar salvo los enlaces.
+- **Por qué importa:** marcar algo y verlo encenderse explica el producto mejor que cinco párrafos.
+- **Cómo arreglarlo:** seguir con «Un año de actos» antes que con la portada ilustrada, porque muestra lo que hace la app. Con cuatro ajustes:
+
+1. **El protagonista es marcar, no la cuadrícula.** Un mapa de cuadros verdes por sí solo recuerda al de GitHub.
+2. **Explicación y «Crear mi cuenta» visibles desde el principio,** sin tener que jugar antes.
+3. **En móvil no cabe el año legible.** Las 53 semanas en 350 px dejan unos 6 px por día. Mejor enseñar las últimas semanas, o destacar mucho el día de hoy.
+4. **Funciona sin animación,** con teclado y con lector de pantalla.
+
+#### Respuesta al tocar
+
+**29. El botón no confirma la pulsación (1).**
+
+- **Qué pasa:** cambia al pasar el ratón, pero no al pulsar. Con una conexión lenta simulada, la pantalla siguió igual hasta que apareció el formulario, a los 0,75 s.
+- **Por qué importa:** en el móvil no existe el paso del ratón, así que no se sabe si ha funcionado.
+- **Cómo arreglarlo:** añadir un estado pulsado inmediato y cargar por adelantado la pantalla de registro.
+
+Propuesta para el ejemplo interactivo:
+
+| Momento        | Qué se ve                                                                            |
+| -------------- | ------------------------------------------------------------------------------------ |
+| Antes          | «Prueba: marca tu primer ritual» y «Meditar 10 minutos»                              |
+| Al marcar      | La casilla se rellena al instante, el día de hoy se enciende y aparece «+10 esencia» |
+| Después        | «Así empieza una racha. Esto es un ejemplo y no se guarda.» + «Crear mi cuenta»      |
+| Si se desmarca | Todo vuelve a su sitio, sin aviso                                                    |
+| Sin movimiento | Los mismos cambios, sin transición                                                   |
 
 ### Lo que funciona y conviene conservar
 
