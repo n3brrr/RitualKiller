@@ -53,7 +53,7 @@ Sin decidir. Hay que preguntar antes de hacerlas:
 
 Cada bloque es un PR hacia `dev`. El primero no depende del rediseño y se hace aparte; los demás son del agente que retome esto.
 
-1. **Camino al registro:** 1, 12, 17, 18, 19, 20 y 29. Rama `fix/signup-path`.
+1. **Camino al registro:** 1, 12, 17, 18, 19, 20 y 29. Rama `fix/signup-path`, [PR #48](https://github.com/n3brrr/RitualKiller/pull/48).
 2. **Textos veraces y claros:** 2, 3, 5, 7, 8, 16, 23, 24 y 25.
 3. **Privacidad y medición:** 6 y 11, antes de atraer visitas.
 4. **Boceto del rediseño,** en móvil y escritorio, para que lo apruebe el operador: 4, 9, 13, 21, 22, 26, 27 y 28.
