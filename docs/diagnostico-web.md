@@ -146,6 +146,114 @@ Gravedad: 0 = no es un problema, 1 = cosmético, 2 = menor, 3 = importante, 4 = 
 - **Por qué importa:** si falla la carga del código no se ve nada, y algunos buscadores pueden leer peor la página.
 - **Cómo arreglarlo:** generar la landing como HTML al construir la web. No es urgente.
 
+### Segunda ronda: mensaje, dudas, diseño y registro
+
+Hecha el 29-12-2026 con cuatro guías especializadas. Los problemas nuevos siguen la numeración anterior. El registro se probó en la web publicada con las respuestas del servidor simuladas: no se creó ninguna cuenta.
+
+| Análisis             | Guía                   | Nota | Qué la baja                                                          |
+| -------------------- | ---------------------- | ---- | -------------------------------------------------------------------- |
+| Mensaje              | `storybrand-messaging` | 2/10 | No nombra el problema de la persona, el resultado ni los pasos       |
+| Dudas antes de crear | `cro-methodology`      | 1/10 | Sin investigación, dudas sin responder y un recorrido con obstáculos |
+| Diseño visual        | `refactoring-ui`       | 9/10 | La mitad inferior no tiene prioridades claras                        |
+| Paso al registro     | `ux-heuristics`        | 4/10 | El botón lleva a la pantalla equivocada y los errores orientan poco  |
+
+Las notas salen de las listas de cada guía y dependen de mi criterio: sirven para comparar antes y después, no como medida exacta. La de dudas es baja en parte porque aún no hay datos.
+
+**Conclusión:** el aspecto no es lo que falla. Fallan el mensaje y el camino al registro.
+
+| N.º | Problema nuevo                                              | Gravedad |
+| --- | ----------------------------------------------------------- | -------- |
+| 16  | No se nombra el problema de la persona ni lo que conseguirá | 3        |
+| 17  | El registro rechaza nombres normales sin avisar antes       | 3        |
+| 18  | Los errores no señalan el campo                             | 2        |
+| 19  | Tras crear la cuenta, el formulario sigue abierto           | 2        |
+| 20  | No se avisa de que el nombre de usuario es público          | 2        |
+| 21  | Los cinco bloques inferiores pesan casi lo mismo            | 2        |
+| 22  | La captura parece utilizable y no lo es                     | 1        |
+
+#### Mensaje
+
+**16. No se nombra el problema de la persona ni lo que conseguirá (3).**
+
+- **Qué pasa:** se habla de la app y de sus funciones. No aparece la situación de quien llega («empiezo con ganas y lo dejo») ni cómo mejora su día a día.
+- **Por qué importa:** tu público busca motivación. Sin reconocerse en el texto, solo ve otra lista de funciones.
+- **Cómo arreglarlo:** ordenar la página así. Es una propuesta de texto, no el definitivo:
+
+| Bloque   | Texto propuesto                                                                                                                                                  |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Portada  | «La disciplina no se promete. Se ritualiza.» + «Una app para crear hábitos: marca lo que cumples cada día, mantén tu racha y gana recompensas dentro de la app.» |
+| Problema | «Empezar es fácil. Lo difícil es seguir cuando se pasan las ganas.»                                                                                              |
+| Pasos    | «1. Crea tu cuenta. 2. Elige un hábito pequeño. 3. Márcalo hoy y vuelve mañana.»                                                                                 |
+| Ayuda    | «¿Se te olvidó marcarlo? Puedes completar también lo de ayer.»                                                                                                   |
+| Cierre   | «Empieza con un solo hábito» + «Crear mi cuenta»                                                                                                                 |
+
+Frase para explicarla en voz alta: «RitualKiller es una app de hábitos para quien empieza con ganas y lo acaba dejando: marcas lo que cumples y ves crecer tu racha».
+
+#### Dudas antes de crear la cuenta
+
+Son hipótesis: nadie las ha confirmado con visitantes. Las respuestas sí corresponden a lo que hace hoy la app.
+
+| Duda probable              | ¿La responde? | Respuesta posible                                                 | Dónde                |
+| -------------------------- | ------------- | ----------------------------------------------------------------- | -------------------- |
+| ¿Qué es?                   | A medias      | «Una app para crear hábitos»                                      | Portada              |
+| ¿Cuesta dinero?            | No            | «Gratis. La esencia se gana con hábitos, no se compra»            | Junto al botón       |
+| ¿Me va a costar empezar?   | No            | «Basta con un hábito»                                             | Pasos                |
+| ¿Y si fallo un día?        | Solo amenaza  | Se puede completar lo de ayer; hay un objeto que protege la racha | Bloque de la racha   |
+| ¿Tengo que instalar algo?  | No            | «Funciona en el navegador»                                        | Junto al botón       |
+| ¿Quién ve lo que hago?     | No            | Explicar qué muestra el perfil público                            | Coven y registro     |
+| ¿Quién está detrás?        | No            | Nació como Trabajo de Fin de Grado                                | Preguntas frecuentes |
+| ¿Qué hacéis con mi correo? | No            | Falta la política de privacidad (punto 6)                         | Junto al registro    |
+
+**Dónde se puede perder gente:** entender la portada → pulsar el botón → encontrar «Regístrate» → superar el nombre de usuario → confirmar el correo, si se exige. No sabemos cuánta se pierde en cada paso. El tercero es el más claro y el más barato de arreglar.
+
+Sin datos de tráfico no tiene sentido una prueba A/B. Conviene corregir para todos, medir y preguntar a los primeros registrados: «¿Qué estuvo a punto de hacer que no te registraras?».
+
+#### Diseño visual
+
+**Lo que está bien, medido:** todos los textos comprobados superan el contraste exigido (el más bajo, 6,63:1; el mínimo es 4,5:1). Desenfocada y en gris, la portada sigue mostrando primero el titular y el botón. Los párrafos no son demasiado anchos y los espacios siguen una escala. El foco del teclado se ve.
+
+**Matiz sobre los CTA:** el botón no falla por color ni tamaño, así que hacerlo más llamativo no resolvería nada. Fallan su lugar en escritorio (9), su repetición (4), su nombre (12) y su destino (1).
+
+**21. Los cinco bloques inferiores pesan casi lo mismo (2).**
+
+- **Qué pasa:** todos repiten título, párrafo y caja con «Ejemplo». Rituales y registro usan un título mayor, pero objetivos, Coven y mercado aún ocupan unos 890 px en móvil, más de una pantalla.
+- **Por qué importa:** nada indica qué es esencial, y lo secundario retrasa el botón final.
+- **Cómo arreglarlo:** dar protagonismo a rituales y racha, y reducir el resto a una lista breve sin cajas.
+
+**22. La captura parece utilizable y no lo es (1).**
+
+- **Qué pasa:** muestra menú, botones de completar y calendario a tamaño casi real. En móvil ocupa 537 px, el 81 % de la pantalla.
+- **Por qué importa:** es fácil tocarla y que no pase nada.
+- **Cómo arreglarlo:** recortarla a lo importante y añadir un pie como «Así se ve tu día», o cambiarla por un ejemplo que sí se pueda marcar.
+
+#### Paso de la landing al registro
+
+**Más pruebas del punto 1:** si alguien nuevo rellena ese primer formulario, lee «Email o contraseña incorrectos», sin sugerencia de crear una cuenta. El registro tampoco tiene dirección propia: al recargar vuelve a «Bienvenido de nuevo», y la pestaña siempre dice «Entrar».
+
+**17. El registro rechaza nombres normales sin avisar antes (3).**
+
+- **Qué pasa:** «Rubén» y «Ana López» dan error, porque no se admiten tildes ni espacios. La regla solo aparece después de enviar.
+- **Por qué importa:** en español son nombres muy habituales, y es el último paso antes de tener cuenta.
+- **Cómo arreglarlo:** mostrar bajo el campo «De 2 a 30 letras sin tilde, números o guiones bajos. Ejemplo: ana_lopez».
+
+**18. Los errores no señalan el campo (2).**
+
+- **Qué pasa:** el aviso sale arriba y dice «Solo letras, números y guiones bajos», sin nombrar el usuario. El campo no se marca y el foco sigue en el botón.
+- **Por qué importa:** obliga a adivinar qué corregir, sobre todo con lector de pantalla. Además, el mensaje es inexacto: «é» también es una letra.
+- **Cómo arreglarlo:** poner el error junto al campo, marcarlo como inválido y llevar allí el foco.
+
+**19. Tras crear la cuenta, el formulario sigue abierto (2).**
+
+- **Qué pasa:** si hace falta confirmar el correo, sale el aviso, pero siguen los datos y el botón «Crear cuenta» activo.
+- **Por qué importa:** no parece terminado e invita a enviarlo otra vez.
+- **Cómo arreglarlo:** cambiar el formulario por «Revisa tu correo», con la dirección usada, un recordatorio de mirar el correo no deseado y la opción de reenviar.
+
+**20. No se avisa de que el nombre de usuario es público (2).**
+
+- **Qué pasa:** el nombre, la esencia, la mejor racha y el número de rituales forman parte del perfil que ven otras personas, pero el registro no lo dice.
+- **Por qué importa:** alguien puede poner su nombre real sin saberlo.
+- **Cómo arreglarlo:** añadir «Lo verán otras personas» bajo el campo.
+
 ### Lo que funciona y conviene conservar
 
 - El primer botón se ve sin desplazarse en los cuatro tamaños probados, y destaca.
@@ -157,11 +265,7 @@ Gravedad: 0 = no es un problema, 1 = cosmético, 2 = menor, 3 = importante, 4 = 
 
 ### Orden recomendado
 
-1. **Corregir lo que falla:** puntos 1, 3 y 12.
-2. **Aclarar y dar confianza:** puntos 2, 5, 6 y 9.
-3. **Guiar hasta el registro:** puntos 4, 7 y 8.
-4. **Medir y decidir:** el 11, a ser posible antes de publicar los cambios, y después el 10.
-5. **Detalles:** puntos 13, 14 y 15.
+El orden de trabajo y los análisis pendientes están en [`rediseno-landing.md`](rediseno-landing.md).
 
 ### Comprobación barata sin datos
 
@@ -177,5 +281,5 @@ Listón propuesto: cuatro de cinco explican que es una app de hábitos, y las ci
 ### Sin comprobar
 
 - Móviles reales, Safari y Firefox.
-- El registro completo y si producción exige confirmar el correo.
-- Lector de pantalla y navegación completa con teclado.
+- El registro con una cuenta real y si producción exige confirmar el correo.
+- Lector de pantalla.
