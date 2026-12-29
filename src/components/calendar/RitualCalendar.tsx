@@ -14,7 +14,7 @@ const WEEKDAYS: Record<Locale, string[]> = {
   en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
 }
 
-export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
+export default function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
   const { t, locale } = useI18n()
   const [cursor, setCursor] = useState(() => new Date())
   const year = cursor.getFullYear()
@@ -164,5 +164,3 @@ export function RitualCalendar({ rituals, logs }: RitualCalendarProps) {
     </section>
   )
 }
-
-export default RitualCalendar

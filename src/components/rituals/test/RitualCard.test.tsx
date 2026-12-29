@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { RitualCard } from '@/components/rituals/RitualCard'
+import RitualCard from '@/components/rituals/RitualCard'
 import { I18nProvider } from '@/i18n/I18nProvider'
 import type { Ritual } from '@/types'
 

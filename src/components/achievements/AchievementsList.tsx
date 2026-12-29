@@ -23,7 +23,7 @@ const CATEGORY_LABELS: Record<Achievement['category'], TranslationKey> = {
   special: 'achievements.category.special',
 }
 
-export function AchievementsList() {
+export default function AchievementsList() {
   const { achievements, unlockedCount, isLoading, error, refetch } =
     useAchievements()
   const { t, locale } = useI18n()
@@ -142,5 +142,3 @@ export function AchievementsList() {
     </div>
   )
 }
-
-export default AchievementsList

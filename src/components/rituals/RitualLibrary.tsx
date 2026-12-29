@@ -40,7 +40,7 @@ const CATEGORIES: Array<{ value: RitualCategory; labelKey: TranslationKey }> = [
 
 const DIFFICULTIES: Difficulty[] = ['novice', 'adept', 'master']
 
-export function RitualLibrary({
+export default function RitualLibrary({
   onImport,
   existingTitles,
 }: RitualLibraryProps) {
@@ -195,5 +195,3 @@ export function RitualLibrary({
     </section>
   )
 }
-
-export default RitualLibrary
